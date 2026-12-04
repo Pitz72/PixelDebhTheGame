@@ -3,16 +3,15 @@ import Hud from './components/Hud';
 import DomScene from './components/DomScene';
 import ScreenOverlay, { type OverlayKind } from './components/ScreenOverlay';
 import MenuList from './components/MenuList';
-import TrophyToast, { TOAST_MS } from './components/TrophyToast';
 import * as soundService from './services/soundService';
 import { getSettings, updateSettings, useSettings } from './services/settings';
 import { padControls, padStart } from './engine/gamepad';
 import { readPad, suppressMenuPad } from './services/gamepadService';
 import { t, useLanguage } from './services/i18n';
 import { createTrophyTracker, TrophyTracker } from './services/trophyService';
+import { announceTrophy } from './services/trophyToasts';
 import { endRun, saveRun } from './services/progress';
 import { devProbeAllowed } from './services/devAccess';
-import type { TrophyDef } from './trophies';
 import { levels } from './levels';
 import { GAME_WIDTH, GAME_HEIGHT, COMBO_WINDOW_MS } from './constants';
 import {
@@ -27,7 +26,7 @@ import {
 } from './engine';
 import { GameRenderer, Quality } from './renderer/GameRenderer';
 import { Boss, Difficulty, ItemType } from './types';
-import type { RunStats } from './engine/stats';
+import { createStats, type RunStats } from './engine/stats';
 
 /** How far this game screen (one LOOP) got, for the tournament: told with each of the three ways it can end. */
 export interface RunEnd {
@@ -172,23 +171,31 @@ const GameScreen: React.FC<GameScreenProps> = ({
   const [hud, setHud] = useState<HudData>(() => deriveHud(frameRef.current as Frame, getSettings().guide));
   const [domFrame, setDomFrame] = useState<Frame>(() => frameRef.current as Frame);
   const [isPaused, setIsPaused] = useState(false);
+  // An error inside the game loop stops the loop and is thrown again while drawing, so the error page (ErrorBoundary)
+  // shows it instead of a frozen picture.
+  const [crash, setCrash] = useState<{ error: unknown } | null>(null);
+  if (crash) throw crash.error;
   // The page open over the pause menu (options, trophies, how to play), and the "leave the game?" question
   const [overlay, setOverlay] = useState<OverlayKind | null>(null);
   const [confirmQuit, setConfirmQuit] = useState(false);
+  const overlayOpenRef = useRef(false);
+  overlayOpenRef.current = overlay !== null || confirmQuit;
   const settings = useSettings();
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
   useLanguage();
-  // Trophies earned and not yet announced: the banner shows them one at a time.
-  const [toasts, setToasts] = useState<TrophyDef[]>([]);
+  // Trophies earned go to the queue the app announces (services/trophyToasts.ts), so they outlive this screen.
   const trackerRef = useRef<TrophyTracker | null>(null);
   if (trackerRef.current === null) {
-    trackerRef.current = createTrophyTracker(worldRef.current, t => setToasts(q => [...q, t]));
+    trackerRef.current = createTrophyTracker(worldRef.current, announceTrophy);
   }
   // Why WebGL could not be used (shown briefly, and with F3, when the compatibility renderer takes over).
   const [renderError, setRenderError] = useState<string | null>(null);
   const [showCompat, setShowCompat] = useState(true);
   const pausedRef = useRef(false);
+  // START of the pad as it was at the last frame: only a new press pauses. Set again when the game resumes, because
+  // the START that closed the pause menu is still down then and must not open it again at once.
+  const startWasDownRef = useRef(false);
   const quality: Quality = settings.quality;
   const qualityRef = useRef<Quality>(quality);
   const debugRef = useRef(false);
@@ -262,15 +269,6 @@ const GameScreen: React.FC<GameScreenProps> = ({
 
   // The lifetime counters are written down when the screen goes away (game over, victory, quit).
   useEffect(() => () => trackerRef.current?.flush(), []);
-
-  // The trophy banner: one at a time, with its jingle, then the next.
-  const toastId = toasts[0]?.id;
-  useEffect(() => {
-    if (toastId === undefined) return;
-    soundService.playSound('trophy');
-    const id = window.setTimeout(() => setToasts(q => q.slice(1)), TOAST_MS + 200);
-    return () => window.clearTimeout(id);
-  }, [toastId]);
 
   const changeMode = (m: RenderMode) => {
     modeRef.current = m;
@@ -400,7 +398,9 @@ const GameScreen: React.FC<GameScreenProps> = ({
         setOverlay(null);
         setConfirmQuit(false);
         // a button still down from the menu (the A that chose "resume") must not turn into a jump
-        input.syncPad(padControls(readPad()));
+        const pad = readPad();
+        input.syncPad(padControls(pad));
+        startWasDownRef.current = padStart(pad);
         soundService.resumeMusic();
         soundService.playSound('resume');
       }
@@ -429,7 +429,8 @@ const GameScreen: React.FC<GameScreenProps> = ({
         return;
       }
 
-      if (pausedRef.current && !e.repeat) {
+      // the pages of the pause menu open from the menu itself, never over one another or over "leave the game?"
+      if (pausedRef.current && !e.repeat && !overlayOpenRef.current) {
         const k = e.key.toLowerCase();
         if (k === 'o') {
           setOverlay('options');
@@ -513,7 +514,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
     let alpha = 0;
     let hitStopUntil = 0;
     let slowUntil = 0;
-    let startWasDown = padStart(readPad());
+    startWasDownRef.current = padStart(readPad());
 
     const dispatchEvents = () => {
       const events = w.events.splice(0, w.events.length);
@@ -552,7 +553,18 @@ const GameScreen: React.FC<GameScreenProps> = ({
             callbacksRef.current.onGameOver(e.score, runEnd());
             break;
           case 'completed':
-            endRun(w.practice);
+            // A finished LOOP is saved as the start of the next one: closing the game on the victory screen loses
+            // nothing, and "Continue" takes it up from there. "Save and quit" banks the score and clears it.
+            if (!w.practice) {
+              saveRun({
+                levelIndex: 0,
+                score: e.score,
+                lives: e.lives,
+                loopCount: w.loopCount + 1,
+                difficulty: w.difficulty,
+                stats: createStats(),
+              });
+            }
             callbacksRef.current.onCompleted(e.score, e.lives, runEnd());
             break;
         }
@@ -560,14 +572,23 @@ const GameScreen: React.FC<GameScreenProps> = ({
     };
 
     const tick = (ts: number) => {
+      try {
+        advance(ts);
+        raf = requestAnimationFrame(tick);
+      } catch (error) {
+        setCrash({ error });
+      }
+    };
+
+    const advance = (ts: number) => {
       const delta = Math.min(ts - last, 100);
       last = ts;
 
       // the pad: Start pauses; the rest becomes the same controls as the keys
       const pad = readPad();
       const startDown = padStart(pad);
-      if (startDown && !startWasDown && !pausedRef.current) setPausedRef.current(true);
-      startWasDown = startDown;
+      if (startDown && !startWasDownRef.current && !pausedRef.current) setPausedRef.current(true);
+      startWasDownRef.current = startDown;
 
       const live = w.status === 'playing' || w.status === 'level-cleared';
       if (live && !pausedRef.current && modeRef.current !== 'loading') {
@@ -598,7 +619,6 @@ const GameScreen: React.FC<GameScreenProps> = ({
       }
 
       rendererRef.current?.render(frameRef.current as Frame, alpha, ts);
-      raf = requestAnimationFrame(tick);
     };
 
     raf = requestAnimationFrame(tick);
@@ -614,7 +634,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
     >
       {/* WebGL canvas (the DOM renderer below is only mounted when WebGL is unavailable) */}
       <div ref={mountRef} className="absolute inset-0 z-0" />
-      {mode === 'dom' && <DomScene frame={domFrame} />}
+      {mode === 'dom' && <DomScene frame={domFrame} shakeScale={settings.shake / 100} />}
 
       {hud.damageFlash && settings.flashes && <div className="absolute inset-0 bg-red-600/45 z-50 pointer-events-none" />}
 
@@ -709,8 +729,6 @@ const GameScreen: React.FC<GameScreenProps> = ({
       )}
 
       {isPaused && overlay && <ScreenOverlay kind={overlay} onClose={() => setOverlay(null)} />}
-
-      {toasts.length > 0 && <TrophyToast key={toasts[0].id} trophy={toasts[0]} />}
 
       {/* Level Cleared Banner */}
       {hud.status === 'level-cleared' && (

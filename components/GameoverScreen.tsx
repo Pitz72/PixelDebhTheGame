@@ -2,6 +2,9 @@ import React from 'react';
 import MenuList from './MenuList';
 import { t, useLanguage } from '../services/i18n';
 
+/** The jump held when the last life went must not choose "try again": the menu waits this long. */
+export const ARM_DELAY_MS = 1000;
+
 interface GameoverScreenProps {
   onRestart: () => void;
   /** Back to the title menu. */
@@ -27,6 +30,7 @@ const GameoverScreen: React.FC<GameoverScreenProps> = ({ onRestart, onTitle }) =
         ]}
         onSelect={id => (id === 'retry' ? onRestart() : onTitle())}
         onBack={onTitle}
+        armDelayMs={ARM_DELAY_MS}
       />
     </div>
   );

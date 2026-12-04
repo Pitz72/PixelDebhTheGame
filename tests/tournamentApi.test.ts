@@ -255,6 +255,14 @@ describe('the answers of the site', () => {
     expect((await sendEntry(entry())).message).toBe('Tournament: score recorded, you are in position 4.');
   });
 
+  it('a better score from a copy the site does not rank: recorded, with no place (never "position 0")', async () => {
+    setLanguage('en');
+    for (const posizione of [null, 0, -1, 2.5, undefined]) {
+      answer = () => ({ status: 200, json: { ok: true, migliorato: true, migliore: 123450, posizione } });
+      expect(await sendEntry(entry())).toMatchObject({ kind: 'ok', better: true, position: 0, message: 'Tournament: score recorded.' });
+    }
+  });
+
   it('not better: the record stays', async () => {
     setLanguage('en');
     answer = () => ({ status: 200, json: { ok: true, migliorato: false, migliore: 200000, posizione: 2, messaggio: '…' } });

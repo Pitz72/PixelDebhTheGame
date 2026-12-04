@@ -204,6 +204,11 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
 
   const rows = rowsFor(TABS[tab], settings, language, refresh, { state: tournament, openConsent, deleteData });
 
+  // a tab can lose rows while it is open (the tournament ones after "delete my data"): the lit row follows, to the last
+  useEffect(() => {
+    if (row > rows.length) setRow(rows.length);
+  }, [row, rows.length]);
+
   const live = useRef({ tab, row, slot, listening, rows, settings, consent });
   live.current = { tab, row, slot, listening, rows, settings, consent };
 
@@ -227,6 +232,11 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
         if (k === 'escape') {
           setListening(null);
           setMessage(null);
+          return;
+        }
+        // the pad's cross and A arrive here as arrows and Enter (services/gamepadService.ts), not as keys she pressed
+        if (!e.isTrusted) {
+          setMessage(t('options.ctrl.keyboardOnly'));
           return;
         }
         const key = normaliseKey(e);
@@ -270,6 +280,8 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
 
       const r = st.rows[st.row - 1];
       if (!r) return;
+      // a held arrow keeps moving a slider, but a switch, a choice or the key slot change once per press
+      if (e.repeat && r.kind !== 'slider') return;
       const dir = k === 'arrowleft' ? -1 : k === 'arrowright' ? 1 : 0;
       switch (r.kind) {
         case 'slider':

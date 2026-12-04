@@ -340,6 +340,16 @@ export function resumeMusic() {
   if (h) begin(h.key, h.loop, h.track, h.pos, 0.12);
 }
 
+/**
+ * The window went behind another one (or came back) while no game is running: all the sound waits where it is, the
+ * music of the title included, and goes on from the same spot. In a game the pause does this (GameScreen).
+ */
+export function setBackground(on: boolean) {
+  if (!ctx) return;
+  if (on) void ctx.suspend().catch(() => {});
+  else void ctx.resume().catch(() => {});
+}
+
 export function stopMusic() {
   loadToken++;
   wanted = null;

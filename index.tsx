@@ -4,6 +4,7 @@ import '@fontsource-variable/orbitron';
 import '@fontsource/press-start-2p';
 import './index.css';
 import App from './App';
+import ErrorBoundary from './components/ErrorBoundary';
 import { initStorage } from './services/storage';
 import { loadAudioSettings } from './services/soundService';
 import { isBrowserShortcut } from './services/browserKeys';
@@ -32,7 +33,9 @@ const start = async () => {
 
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
-      <App />
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
     </React.StrictMode>
   );
 };

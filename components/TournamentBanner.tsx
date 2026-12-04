@@ -24,7 +24,9 @@ const TournamentBanner: React.FC = () => {
   if (!tournamentAvailable() || !me.enabled || !info) return null;
   const now = Math.floor(Date.now() / 1000) + status.offset;
   if (info.state === 'chiuso' || now >= info.ends) return null;
-  const open = info.state === 'aperto' && now >= info.starts;
+  // the state last heard may be old: once the start time has passed it is open, whatever it said ("from" a day gone by
+  // would make no sense)
+  const open = info.state === 'aperto' || now >= info.starts;
 
   const headline = open
     ? t('tournament.banner.open', { date: tournamentDate(info.ends, language) })

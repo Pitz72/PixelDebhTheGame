@@ -54,9 +54,12 @@ describe('the release workflow', () => {
     expect(release!.with!.includeUpdaterJson).toBe(true);
     expect(String(release!.with!.args)).toContain('src-tauri/tauri.release.conf.json');
     expect(release!.if).toContain("inputs.mode != 'build-only'");
+    // the signing key goes to this step alone, never to the whole job (npm ci must not see it)
     const env = workflow.jobs.build.env as Record<string, string>;
-    expect(Object.keys(env)).toContain('TAURI_SIGNING_PRIVATE_KEY');
-    expect(Object.keys(env)).toContain('TAURI_SIGNING_PRIVATE_KEY_PASSWORD');
+    expect(Object.keys(env)).not.toContain('TAURI_SIGNING_PRIVATE_KEY');
+    expect(Object.keys(env)).not.toContain('TAURI_SIGNING_PRIVATE_KEY_PASSWORD');
+    expect(release!.env!.TAURI_SIGNING_PRIVATE_KEY).toBe('${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}');
+    expect(release!.env!.TAURI_SIGNING_PRIVATE_KEY_PASSWORD).toBe('${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}');
     expect(json('src-tauri/tauri.release.conf.json').bundle.createUpdaterArtifacts).toBe(true);
     // a draft is the default: only "publish" publishes
     expect(String(release!.with!.releaseDraft)).toContain("inputs.mode == 'draft'");
@@ -70,8 +73,13 @@ describe('the release workflow', () => {
   });
 
   it('gives the build the tournament key from its secret, and stops a release without a valid one', () => {
-    const env = workflow.jobs.build.env as Record<string, string>;
-    expect(env.VITE_PIXELDEBH_TORNEO_CHIAVE).toBe('${{ secrets.VITE_PIXELDEBH_TORNEO_CHIAVE }}');
+    // to the two steps that build the game (Vite reads it), not to the whole job
+    const building = (workflow.jobs.build.steps as { name?: string; env?: Record<string, string> }[]).filter(
+      s => s.name === 'Build (no release)' || s.name === 'Build and release'
+    );
+    expect(building).toHaveLength(2);
+    for (const s of building) expect(s.env!.VITE_PIXELDEBH_TORNEO_CHIAVE).toBe('${{ secrets.VITE_PIXELDEBH_TORNEO_CHIAVE }}');
+    expect(Object.keys(workflow.jobs.build.env)).not.toContain('VITE_PIXELDEBH_TORNEO_CHIAVE');
     const steps = workflow.jobs.check.steps as { name?: string; run?: string; env?: Record<string, string>; if?: string }[];
     const key = steps.find(s => s.name === 'The tournament key is there');
     expect(key).toBeDefined();
@@ -80,6 +88,14 @@ describe('the release workflow', () => {
     expect(key!.run).toContain('^[0-9a-f]{64}$');
     expect(key!.run).toContain('::error::');
     expect(key!.run).toMatch(/build-only[^\n]*::warning::/);
+  });
+
+  it('pins every outside action to a commit, in this workflow and in the one of the site', () => {
+    for (const file of ['.github/workflows/release.yml', '.github/workflows/pages.yml']) {
+      const uses = [...read(file).matchAll(/^\s*(?:-\s*)?uses:\s*(\S+)/gm)].map(m => m[1]);
+      expect(uses.length, file).toBeGreaterThan(0);
+      for (const u of uses) expect(u, file).toMatch(/^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/);
+    }
   });
 
   it('checks that the versions agree and tests before building', () => {
@@ -122,15 +138,32 @@ describe('the updater', () => {
   });
 });
 
-describe('one copy of the game at a time (Windows)', () => {
-  it('the single-instance plugin is there, only on Windows, and is the first plugin', () => {
+describe('one copy of the game at a time (Windows and Linux)', () => {
+  it('the single-instance plugin is there, on Windows and Linux, and is the first plugin', () => {
     const cargo = read('src-tauri/Cargo.toml').replace(/\r\n/g, '\n');
-    expect(cargo).toMatch(/\[target\.'cfg\(target_os = "windows"\)'\.dependencies\]\ntauri-plugin-single-instance = "2"/);
+    expect(cargo).toMatch(
+      /\[target\.'cfg\(any\(target_os = "windows", target_os = "linux"\)\)'\.dependencies\]\ntauri-plugin-single-instance = "2"/
+    );
     const lib = read('src-tauri/src/lib.rs');
     const first = lib.indexOf('.plugin(');
     expect(lib.slice(first)).toMatch(/^\.plugin\(tauri_plugin_single_instance::init\(/);
-    expect(lib.replace(/\r\n/g, '\n')).toContain('#[cfg(target_os = "windows")]\n    let builder = builder.plugin(tauri_plugin_single_instance::init(');
+    expect(lib.replace(/\r\n/g, '\n')).toContain(
+      '#[cfg(any(target_os = "windows", target_os = "linux"))]\n    let builder = builder.plugin(tauri_plugin_single_instance::init('
+    );
     expect(lib).toContain('window.set_focus()'); // a second start brings the first copy to the front
+  });
+});
+
+describe('the save is guarded before the page starts', () => {
+  it('the save-guard plugin comes before the store plugin (its own tests are in src-tauri/src/lib.rs)', () => {
+    const lib = read('src-tauri/src/lib.rs');
+    const guard = lib.indexOf('::new("save-guard")');
+    const store = lib.indexOf('.plugin(tauri_plugin_store::');
+    expect(guard).toBeGreaterThan(0);
+    expect(store).toBeGreaterThan(guard);
+    expect(lib).toContain('guard_save(&dir)');
+    expect(lib).toContain('const SAVE_FILE: &str = "save.json";');
+    expect(read('services/storage.ts')).toContain("const STORE_FILE = 'save.json';");
   });
 });
 

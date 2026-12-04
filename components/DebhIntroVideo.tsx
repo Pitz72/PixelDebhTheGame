@@ -5,6 +5,12 @@ import { t } from '../services/i18n';
 /** The 28-second animated intro of the Pixel Debh channel (rendered from the Remotion project, WebM VP9 + Opus). */
 export const INTRO_VIDEO = '/intro/pixeldebh-intro.webm';
 
+/**
+ * The video lasts 28 s: past this the intro gives up and goes on, whatever happened (a decoder that stops without an
+ * error, a file that never starts), so the game can never stay on a black screen here.
+ */
+export const INTRO_MAX_MS = 40_000;
+
 interface DebhIntroVideoProps {
   onDone: () => void;
 }
@@ -45,6 +51,7 @@ const DebhIntroVideo: React.FC<DebhIntroVideoProps> = ({ onDone }) => {
       v.play().catch(chiudi);
     });
     const showHint = window.setTimeout(() => setHint(true), 1500);
+    const giveUp = window.setTimeout(chiudi, INTRO_MAX_MS);
     const tasto = (e: KeyboardEvent) => {
       if ((e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') && performance.now() - montato > 600) {
         e.preventDefault();
@@ -55,6 +62,7 @@ const DebhIntroVideo: React.FC<DebhIntroVideoProps> = ({ onDone }) => {
     return () => {
       window.clearInterval(follow);
       window.clearTimeout(showHint);
+      window.clearTimeout(giveUp);
       window.removeEventListener('keydown', tasto);
     };
   }, [chiudi]);
@@ -78,9 +86,10 @@ const DebhIntroVideo: React.FC<DebhIntroVideoProps> = ({ onDone }) => {
           position: 'absolute',
           right: 28,
           bottom: 22,
-          font: '700 13px/1 Orbitron, sans-serif',
+          font: "700 20px/1 'Orbitron Variable', sans-serif",
           letterSpacing: '0.2em',
-          color: 'rgba(255,255,255,0.55)',
+          color: 'rgba(255,255,255,0.8)',
+          textShadow: '0 0 6px #000, 0 0 2px #000',
           opacity: hint ? 1 : 0,
           transition: 'opacity 600ms',
           pointerEvents: 'none',

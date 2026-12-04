@@ -67,7 +67,7 @@ const AiNotice: React.FC<AiNoticeProps> = ({ onDone }) => {
         </span>
         <h1
           className="text-6xl font-black text-white tracking-wider leading-tight"
-          style={{ textShadow: '0 0 28px #00e5ff, 5px 5px 0px #e8175d', fontFamily: "'Orbitron', sans-serif" }}
+          style={{ textShadow: '0 0 28px #00e5ff, 5px 5px 0px #e8175d', fontFamily: "'Orbitron Variable', sans-serif" }}
         >
           {t('notice.title')}
         </h1>

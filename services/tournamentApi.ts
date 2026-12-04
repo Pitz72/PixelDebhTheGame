@@ -330,7 +330,8 @@ export async function sendEntry(entry: Entry, offset: number = status?.offset ??
   const r = await request('POST', 'invia', entryBody(entry, offset));
   if (!r || r.http === 429 || r.http >= 500 || r.json.errore === 'servizio') return { kind: 'retry', message: t('tournament.queued') };
   if (r.json.ok === true) {
-    const position = typeof r.json.posizione === 'number' ? r.json.posizione : 0;
+    // a copy the site does not rank (left out of the standings) gets no place: never "you are in place 0"
+    const position = typeof r.json.posizione === 'number' && Number.isInteger(r.json.posizione) && r.json.posizione > 0 ? r.json.posizione : 0;
     const best = typeof r.json.migliore === 'number' ? r.json.migliore : entry.punteggio;
     const better = r.json.migliorato === true;
     const points = best.toLocaleString(getLanguage() === 'it' ? 'it-IT' : 'en-GB');
@@ -339,7 +340,11 @@ export async function sendEntry(entry: Entry, offset: number = status?.offset ??
       better,
       best,
       position,
-      message: better ? message('tournament.sent', r.json.messaggio, { pos: position }) : message('tournament.notBetter', r.json.messaggio, { points }),
+      message: better
+        ? position > 0
+          ? message('tournament.sent', r.json.messaggio, { pos: position })
+          : message('tournament.sentNoPlace', r.json.messaggio)
+        : message('tournament.notBetter', r.json.messaggio, { points }),
     };
   }
   const code = typeof r.json.errore === 'string' ? r.json.errore : 'dati';

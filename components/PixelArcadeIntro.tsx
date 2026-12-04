@@ -119,7 +119,7 @@ const PixelArcadeIntro: React.FC<PixelArcadeIntroProps> = ({ onIntroComplete }) 
         <h1
           className="text-7xl font-black tracking-wider text-white mb-1"
           style={{
-            fontFamily: "'Orbitron', sans-serif",
+            fontFamily: "'Orbitron Variable', sans-serif",
             textShadow: '0 0 25px #00e5ff, 4px 4px 0px #ff3d00',
           }}
         >

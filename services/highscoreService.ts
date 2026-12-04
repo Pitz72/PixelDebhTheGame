@@ -12,18 +12,34 @@ const createDefaultScores = (): HighscoreEntry[] => {
     }));
 };
 
+/**
+ * One saved entry, checked: initials (up to 3 characters), a whole score that is not negative, and a known difficulty
+ * or none. Anything else (a save edited by hand, written by an old version, damaged) is left out, never shown.
+ */
+function parseEntry(raw: unknown): HighscoreEntry | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.name !== 'string' || typeof r.score !== 'number' || !Number.isFinite(r.score) || r.score < 0) return null;
+  const name = r.name.trim().slice(0, 3).toUpperCase();
+  if (!name) return null;
+  const entry: HighscoreEntry = { name, score: Math.floor(r.score) };
+  if (r.difficulty === 'easy' || r.difficulty === 'normal' || r.difficulty === 'hard') entry.difficulty = r.difficulty;
+  return entry;
+}
+
 export function getHighscores(): HighscoreEntry[] {
   try {
     const scoresJSON = storage.getItem(HIGHSCORE_KEY);
     if (!scoresJSON) return createDefaultScores();
-    
-    const scores = JSON.parse(scoresJSON);
-    
-    // Ensure the retrieved data is an array before returning, otherwise return defaults
-    if (Array.isArray(scores) && scores.length > 0) {
-        return scores.sort((a, b) => b.score - a.score);
-    }
-    return createDefaultScores();
+
+    const scores: unknown = JSON.parse(scoresJSON);
+    const valid = Array.isArray(scores)
+      ? scores.map(parseEntry).filter((e): e is HighscoreEntry => e !== null)
+      : [];
+    if (valid.length === 0) return createDefaultScores();
+    const sorted = valid.sort((a, b) => b.score - a.score).slice(0, MAX_SCORES);
+    while (sorted.length < MAX_SCORES) sorted.push({ name: 'AAA', score: 0 });
+    return sorted;
 
   } catch (error) {
     console.error("Failed to retrieve highscores:", error);

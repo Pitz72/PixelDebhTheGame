@@ -11,10 +11,11 @@ const Player: React.FC<PlayerProps> = React.memo(({ player }) => {
   const isMoving = Math.abs(player.vx) > 0.2;
   const isJumping = !player.isOnGround;
 
-  const powerUpGlowColor = {
+  const glow: Record<string, string> = {
     'speed-boost': 'rgba(255, 238, 0, 0.55)',
     'super-throw': 'rgba(255, 110, 0, 0.65)',
-  }[player.activePowerUp || ''] || 'transparent';
+  };
+  const powerUpGlowColor = glow[player.activePowerUp || ''] || 'transparent';
 
   const hasGlow = player.activePowerUp === 'speed-boost' || player.activePowerUp === 'super-throw';
   const trailOffset = player.direction === 'right' ? '-14px' : '14px';

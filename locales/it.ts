@@ -32,7 +32,7 @@ export const it = {
   // Keys, as they are written on screen
   'key.space': 'SPAZIO',
   'key.enter': 'INVIO',
-  'key.backspace': 'CANC',
+  'key.backspace': 'BACKSPACE',
 
   // The title menu and the pause menu
   'menu.newGame': 'NUOVA PARTITA',
@@ -44,6 +44,10 @@ export const it = {
   'menu.quit': 'ESCI',
   'gameover.retry': 'RIPROVA',
   'gameover.title': 'AL TITOLO',
+  'error.title': 'IL GIOCO SI È FERMATO',
+  'error.body':
+    'Qualcosa è andato storto e il gioco non può continuare. Punteggi, trofei, impostazioni e la partita salvata all’inizio del livello sono al sicuro.',
+  'error.restart': 'RIAVVIA IL GIOCO',
   'highscore.empty': 'Nessun punteggio registrato!',
   'highscore.back': 'INVIO PER TORNARE AL MENU',
   'menu.hint': '↑ ↓ SCEGLI  ·  INVIO CONFERMA',
@@ -87,6 +91,7 @@ export const it = {
   'options.ctrl.listening': 'PREMI UN TASTO...   (ESC ANNULLA)',
   'options.ctrl.reserved': 'QUESTO TASTO SERVE AL GIOCO: SCEGLINE UN ALTRO',
   'options.ctrl.taken': "QUEL TASTO È L'UNICO DI UN ALTRO COMANDO: SCEGLINE UN ALTRO",
+  'options.ctrl.keyboardOnly': 'QUI SERVE UN TASTO DELLA TASTIERA (B DEL GAMEPAD ANNULLA)',
   'options.ctrl.pad': 'GAMEPAD: A salta · X o Y cattura · B, RB, RT o LT spara · croce e levetta muovono · START pausa',
   'options.language.label': 'LINGUA DEL GIOCO',
   'options.access.shake': 'SCUOTIMENTO DELLO SCHERMO',
@@ -124,7 +129,7 @@ export const it = {
   'howto.title': 'COME SI GIOCA',
   'howto.goal.title': 'OBIETTIVO',
   'howto.goal.text':
-    "Raccogli tutti gli oggetti retro del livello: si apre il portale d'uscita. Evita i nemici, attraversa i tre mondi, sconfiggi i boss, esci dal labirinto e affronta lo scontro finale. Hai tre vite.",
+    "Raccogli tutti gli oggetti retro del livello: si apre il portale d'uscita. Evita i nemici, attraversa i tre mondi, sconfiggi i boss, esci dal labirinto e affronta lo scontro finale. Le vite sono {easy} in Facile, {normal} in Normale e {hard} in Difficile.",
   'howto.controls.title': 'COMANDI',
   'howto.controls.keyboard': 'TASTIERA',
   'howto.controls.pad': 'GAMEPAD',
@@ -222,7 +227,7 @@ export const it = {
   'title.chip': 'CANALE YOUTUBE UFFICIALE • VECTOR ARCADE EDITION',
   'highscore.enterInitials': 'INSERISCI LE TUE INIZIALI',
   'highscore.enterKeys1': '[W / S] o [↑ / ↓] per cambiare lettera',
-  'highscore.enterKeys2': '[INVIO] per confermare',
+  'highscore.enterKeys2': '[INVIO] per confermare · [←] per tornare alla lettera prima',
   'completed.loop': 'LOOP {n} COMPLETATO!',
   'completed.faster': 'NEL LOOP {n} I NEMICI SARANNO PIÙ VELOCI DEL 20%!',
   'completed.maze': 'NEL LABIRINTO: PIÙ NEMICI E UN MINUTO IN MENO!',
@@ -262,6 +267,7 @@ export const it = {
   'tournament.banner.difficulty': 'NEL TORNEO VALE SOLO LA DIFFICOLTÀ NORMALE',
   'tournament.banner.update': 'PER QUESTO TORNEO AGGIORNA IL GIOCO',
   'tournament.sent': 'Torneo: punteggio registrato, sei al posto {pos}.',
+  'tournament.sentNoPlace': 'Torneo: punteggio registrato.',
   'tournament.notBetter': 'Torneo: il tuo record resta {points} punti.',
   'tournament.queued': 'Torneo: il sito non risponde, il punteggio partirà al prossimo avvio del gioco.',
   'tournament.unreachable': 'Torneo: il sito non risponde, questa partita non è stata inviata.',

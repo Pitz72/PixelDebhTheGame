@@ -833,7 +833,7 @@ export const GoalSprite = ({ unlocked = true, remaining = 0 }: { unlocked?: bool
         <ellipse cx="45" cy="85" rx="12" ry="22" fill="none" stroke="#ffffff" strokeWidth="2" strokeDasharray="6 4">
           <animateTransform attributeName="transform" type="rotate" from="360 45 85" to="0 45 85" dur="2s" repeatCount="indefinite" />
         </ellipse>
-        <text x="45" y="18" textAnchor="middle" fill="#00e676" fontSize="9" fontWeight="bold" fontFamily="Orbitron, sans-serif">
+        <text x="45" y="18" textAnchor="middle" fill="#00e676" fontSize="9" fontWeight="bold" fontFamily="'Orbitron Variable', sans-serif">
           EXIT OPEN
         </text>
       </g>
@@ -844,7 +844,7 @@ export const GoalSprite = ({ unlocked = true, remaining = 0 }: { unlocked?: bool
         <line x1="18" y1="110" x2="72" y2="110" stroke="#ff5252" strokeWidth="2" strokeDasharray="4 4" />
         <rect x="35" y="76" width="20" height="16" rx="3" fill="#ff1744" stroke="#fff" strokeWidth="1.5" />
         <path d="M 39 76 L 39 70 C 39 65, 51 65, 51 70 L 51 76" fill="none" stroke="#fff" strokeWidth="2.5" />
-        <text x="45" y="118" textAnchor="middle" fill="#ffeb3b" fontSize="11" fontWeight="bold" fontFamily="Orbitron, sans-serif">
+        <text x="45" y="118" textAnchor="middle" fill="#ffeb3b" fontSize="11" fontWeight="bold" fontFamily="'Orbitron Variable', sans-serif">
           -{remaining}
         </text>
       </g>

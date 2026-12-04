@@ -121,7 +121,10 @@ const TournamentConsent: React.FC<TournamentConsentProps> = ({ onDone, onCancel 
         return;
       }
       const id = ROWS[st.row];
-      if (id === 'age' && (k === 'arrowleft' || k === 'arrowright')) return act('age');
+      if (id === 'age' && (k === 'arrowleft' || k === 'arrowright')) {
+        if (!e.repeat) act('age'); // a held arrow does not flip the switch back and forth
+        return;
+      }
       if (id === 'initials' && (k === 'arrowleft' || k === 'arrowright')) {
         soundService.playSound('menuMove');
         setCursor(c => Math.max(0, Math.min(2, c + (k === 'arrowleft' ? -1 : 1))));

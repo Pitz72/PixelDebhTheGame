@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ItemSprite } from '../services/assetService';
-import { COLLECTIBLE_TYPES } from '../constants';
+import { COLLECTIBLE_TYPES, DIFFICULTY } from '../constants';
 import { keyLabel, useSettings } from '../services/settings';
 import { usePadConnected } from '../services/gamepadService';
 import { t, useLanguage } from '../services/i18n';
@@ -61,7 +61,7 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onClose }) => {
       <div className="mt-6 w-[1500px] space-y-4">
         <section className="rounded-2xl border border-cyan-500/30 bg-[#0b0420]/80 px-8 py-4">
           <h3 className="text-lg font-black tracking-[0.25em] text-cyan-300">{t('howto.goal.title')}</h3>
-          <p className="mt-1 text-xl leading-relaxed text-gray-100">{t('howto.goal.text')}</p>
+          <p className="mt-1 text-xl leading-relaxed text-gray-100">{t('howto.goal.text', { easy: DIFFICULTY.easy.lives, normal: DIFFICULTY.normal.lives, hard: DIFFICULTY.hard.lives })}</p>
         </section>
 
         <section className="rounded-2xl border border-cyan-500/30 bg-[#0b0420]/80 px-8 py-4">

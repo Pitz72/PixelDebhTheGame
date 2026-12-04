@@ -58,12 +58,23 @@ const EnterHighscoreScreen: React.FC<EnterHighscoreScreenProps> = ({ score, diff
           changeLetter(-1);
           break;
         case 'enter':
+        case ' ':
           e.preventDefault();
           if (!e.repeat) confirmLetter();
           break;
+        // back to the letter before, to change one already confirmed (the pad's B arrives as Escape)
+        case 'arrowleft':
+        case 'backspace':
+        case 'escape':
+          e.preventDefault();
+          if (!e.repeat && activeIndex > 0) {
+            soundService.playSound('menuMove');
+            setActiveIndex(activeIndex - 1);
+          }
+          break;
       }
     },
-    [changeLetter, confirmLetter]
+    [changeLetter, confirmLetter, activeIndex]
   );
 
   useEffect(() => {

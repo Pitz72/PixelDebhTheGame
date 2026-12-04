@@ -2,7 +2,9 @@
  * The progress of the player, saved in `save.json` (or localStorage in a browser):
  *  - `run`: the game in progress, as it stood at the start of the level she was in. "Continue" in the title
  *    menu takes it up again (score, lives, LOOP, difficulty and everything the trophies have counted so far).
- *    It is cleared by a game over and by finishing a LOOP; leaving from the pause menu keeps it.
+ *    It is cleared by a game over and by banking the score on the victory screen; leaving from the pause menu
+ *    keeps it, and a finished LOOP is saved as the start of the next one (closing on the victory screen loses
+ *    nothing).
  *  - `highestLevel`: the furthest level reached in a real game, which the level select opens (a practice game
  *    from the level select does not move it).
  * Reads are defensive: a damaged save gives an empty progress, never an exception.
@@ -116,14 +118,14 @@ export function saveRun(run: SavedRun, count: number = levelCount()): void {
   store({ highestLevel: Math.max(p.highestLevel, run.levelIndex), run });
 }
 
-/** A game over or a finished LOOP: nothing to continue. */
+/** A game over or a banked score: nothing to continue. */
 export function clearRun(count: number = levelCount()): void {
   const p = loadProgress(count);
   if (p.run) store({ highestLevel: p.highestLevel, run: null });
 }
 
 /**
- * The end of a game: a game over, or a finished LOOP. A real game has nothing left to continue; a practice game (the
+ * The end of a game: a game over, or the score banked after a LOOP. A real game has nothing left to continue; a practice game (the
  * level select) never touches the saved one, at its end as at its start.
  */
 export function endRun(practice: boolean, count: number = levelCount()): void {

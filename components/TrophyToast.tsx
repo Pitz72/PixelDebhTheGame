@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import type { TrophyDef } from '../trophies';
+import * as soundService from '../services/soundService';
+import { trophyShown, useTrophyQueue } from '../services/trophyToasts';
 import { trophyDescription, trophyName, tierLabel } from '../services/trophyText';
 import { t, useLanguage } from '../services/i18n';
 import TrophyIcon, { TIER_COLORS } from './TrophyIcon';
@@ -31,6 +33,19 @@ const TrophyToast: React.FC<{ trophy: TrophyDef }> = ({ trophy }) => {
       </div>
     </div>
   );
+};
+
+/** Shows the queue of trophies earned (services/trophyToasts.ts): one banner at a time, with its jingle, then the next. */
+export const TrophyToastHost: React.FC = () => {
+  const queue = useTrophyQueue();
+  const first = queue[0];
+  useEffect(() => {
+    if (!first) return;
+    soundService.playSound('trophy');
+    const id = window.setTimeout(trophyShown, TOAST_MS + 200);
+    return () => window.clearTimeout(id);
+  }, [first]);
+  return first ? <TrophyToast key={first.id} trophy={first} /> : null;
 };
 
 export default TrophyToast;

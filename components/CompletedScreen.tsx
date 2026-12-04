@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { t, useLanguage } from '../services/i18n';
+import { ARM_DELAY_MS } from './GameoverScreen';
 
 interface CompletedScreenProps {
   score: number;
@@ -10,9 +11,19 @@ interface CompletedScreenProps {
 
 const CompletedScreen: React.FC<CompletedScreenProps> = ({ score, loopCount, onNextLoop, onBank }) => {
   useLanguage();
+  // The jump held at the last blow must not start the next LOOP by itself: keys and clicks wait a moment.
+  const armedRef = useRef(false);
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      armedRef.current = true;
+      setArmed(true);
+    }, ARM_DELAY_MS);
+    return () => window.clearTimeout(id);
+  }, []);
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat) return;
+      if (e.repeat || !armedRef.current) return;
       if (e.key === 'Enter' || e.key === ' ') onNextLoop();
       else if (e.key === 'Escape') onBank();
     };
@@ -23,7 +34,7 @@ const CompletedScreen: React.FC<CompletedScreenProps> = ({ score, loopCount, onN
   return (
     <div
       className="w-full h-full bg-linear-to-b/srgb from-[#041a14] via-[#092b29] to-[#050114] flex flex-col justify-center items-center text-center cursor-pointer"
-      onClick={onNextLoop}
+      onClick={() => armedRef.current && onNextLoop()}
     >
       <h1
         className="text-8xl font-black text-emerald-400 mb-6 tracking-wider"
@@ -43,7 +54,11 @@ const CompletedScreen: React.FC<CompletedScreenProps> = ({ score, loopCount, onN
       <p className="text-xl font-bold text-pink-300/90 mb-12 tracking-wider">
         {t('completed.maze')}
       </p>
-      <p className="text-3xl font-black text-white bg-emerald-600/80 px-10 py-4 rounded-2xl border-2 border-emerald-300 animate-pulse">
+      <p
+        className={`text-3xl font-black text-white bg-emerald-600/80 px-10 py-4 rounded-2xl border-2 border-emerald-300 transition-opacity duration-300 ${
+          armed ? 'animate-pulse' : 'opacity-55'
+        }`}
+      >
         {t('completed.next', { n: loopCount + 1 })}
       </p>
       <p className="text-xl font-bold text-cyan-200/80 mt-8 tracking-wider">

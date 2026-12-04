@@ -10,17 +10,19 @@
  * Browsers (and the WebView) only report a pad after one of its buttons has been pressed once.
  */
 import { useSyncExternalStore } from 'react';
-import { MENU_KEY, MenuPadRepeater, padMenu, type PadSnapshot } from '../engine/gamepad';
+import { MENU_KEY, MenuPadRepeater, padMenu, type MenuKey, type PadSnapshot } from '../engine/gamepad';
 
-/** The first connected pad, as a snapshot, or null. */
+/**
+ * The pad to read, as a snapshot, or null: the first connected one with the standard layout (the one the button
+ * numbers in engine/gamepad.ts are written for), otherwise the first connected one at all. A wheel, a joystick or a
+ * virtual device listed before the real pad no longer takes its place.
+ */
 export function readPad(): PadSnapshot | null {
   if (typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function') return null;
-  for (const pad of navigator.getGamepads()) {
-    if (pad && pad.connected) {
-      return { buttons: pad.buttons.map(b => b.pressed || b.value > 0.55), axes: Array.from(pad.axes) };
-    }
-  }
-  return null;
+  const pads = Array.from(navigator.getGamepads()).filter((p): p is Gamepad => !!p && p.connected);
+  const pad = pads.find(p => p.mapping === 'standard') ?? pads[0];
+  if (!pad) return null;
+  return { buttons: pad.buttons.map(b => b.pressed || b.value > 0.55), axes: Array.from(pad.axes) };
 }
 
 let menuSuppressed = false;
@@ -33,15 +35,21 @@ export function suppressMenuPad(on: boolean): void {
 /** Starts turning the pad into menu keys. Returns the function that stops it. */
 export function startMenuPad(): () => void {
   const repeater = new MenuPadRepeater();
+  let held: Partial<Record<MenuKey, boolean>> = {};
   let raf = 0;
   const loop = (now: number) => {
     // always look, even when muted, so a button held when the menus come back does not count as a new press
-    const fire = repeater.step(padMenu(readPad()), now);
+    const menu = padMenu(readPad());
+    const fire = repeater.step(menu, now);
     if (!menuSuppressed) {
       for (const key of fire) {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: MENU_KEY[key], bubbles: true, cancelable: true }));
+        // a direction held down comes again and again, marked as a repeat like a held key: the screens that change
+        // something once per press (a switch, a letter confirmed) can tell it apart
+        const repeat = held[key] === true;
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: MENU_KEY[key], repeat, bubbles: true, cancelable: true }));
       }
     }
+    held = menu;
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);

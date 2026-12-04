@@ -23,7 +23,7 @@ import { Frame } from '../engine/frame';
  * The original DOM/SVG renderer. It is only used as a fallback when WebGL is not available
  * (some Linux setups), so the game still runs, just without lights and heavy particles.
  */
-const DomScene: React.FC<{ frame: Frame }> = ({ frame }) => {
+const DomScene: React.FC<{ frame: Frame; shakeScale?: number }> = ({ frame, shakeScale = 1 }) => {
   const { player, bosses } = frame;
   // the dark arena is for the last boss alone
   const isShadowHeadBoss = bosses.length === 1 && bosses[0].type === 'shadowHead';
@@ -38,8 +38,10 @@ const DomScene: React.FC<{ frame: Frame }> = ({ frame }) => {
     obj.y + obj.height >= cullMinY &&
     obj.y <= cullMaxY;
 
-  const shakeX = frame.screenShake > 0.2 ? (Math.random() - 0.5) * frame.screenShake * 1.8 : 0;
-  const shakeY = frame.screenShake > 0.2 ? (Math.random() - 0.5) * frame.screenShake * 1.8 : 0;
+  // as in the WebGL renderer: the "screen shake" option (0, 50 or 100 %) scales it, down to none
+  const shake = frame.screenShake > 0.2 ? frame.screenShake * 1.8 * Math.max(0, Math.min(1, shakeScale)) : 0;
+  const shakeX = shake ? (Math.random() - 0.5) * shake : 0;
+  const shakeY = shake ? (Math.random() - 0.5) * shake : 0;
 
   return (
     <>

@@ -14,6 +14,7 @@ import ScreenOverlay, { type OverlayKind } from './components/ScreenOverlay';
 import UpdateBanner, { UpdateStatus } from './components/UpdateBanner';
 import TournamentBanner from './components/TournamentBanner';
 import TournamentToast from './components/TournamentToast';
+import { TrophyToastHost } from './components/TrophyToast';
 import { Difficulty, GameState } from './types';
 import type { RunStats } from './engine/stats';
 import { GAME_WIDTH, GAME_HEIGHT } from './constants';
@@ -23,7 +24,7 @@ import { checkForUpdate, UpdateInfo } from './services/updateService';
 import { isTauri, openPage, quitApp, setFullscreen, toggleFullscreen } from './services/platform';
 import { startMenuPad } from './services/gamepadService';
 import { getSettings } from './services/settings';
-import { loadProgress } from './services/progress';
+import { endRun, loadProgress } from './services/progress';
 import { reportGame, startupCheck } from './services/tournamentApi';
 import { levels } from './levels';
 
@@ -129,10 +130,11 @@ function App() {
         void toggleAppFullscreen();
       } else if (key === 'm') {
         soundService.toggleMuted();
-      } else if (key === 'o' && (gameState === 'start' || gameState === 'highscore')) {
+      } else if (key === 'o' && !overlay && (gameState === 'start' || gameState === 'highscore')) {
+        // from the title only: never over another page already open (the credits, the trophies...)
         soundService.initAudio();
         setOverlay('options');
-      } else if (key === 't' && (gameState === 'start' || gameState === 'highscore')) {
+      } else if (key === 't' && !overlay && (gameState === 'start' || gameState === 'highscore')) {
         setOverlay('trophies');
       } else if (key === 'u' && update && !overlay && (gameState === 'start' || gameState === 'highscore')) {
         // only where the notice is in sight: not under the options, the credits or the tournament page
@@ -239,10 +241,12 @@ function App() {
 
   // "Save and quit" from the victory screen: bank the score instead of starting another loop. The LOOP's time is
   // already in `carry`, and she got to the last level.
+  // The finished LOOP was saved as the start of the next one (GameScreen): banked, it is over.
   const handleBankScore = useCallback(() => {
+    endRun(run.practice);
     finishRun(carry.score, 'start', { level: levels.length, playedMs: 0, cheats: false });
     setAttractScreen('highscore');
-  }, [carry.score, finishRun]);
+  }, [carry.score, finishRun, run.practice]);
 
   const handleHighscoreEntered = useCallback(() => {
     setAttractScreen('highscore');
@@ -333,6 +337,23 @@ function App() {
     };
   }, [gameState]);
 
+  // Outside a game, the window in the background stops the sound (in a game the pause takes care of it).
+  useEffect(() => {
+    if (gameState === 'playing' || gameState === 'level-cleared') return;
+    const away = () => soundService.setBackground(true);
+    const back = () => soundService.setBackground(false);
+    const onVisibility = () => (document.hidden ? away() : document.hasFocus() && back());
+    window.addEventListener('blur', away);
+    window.addEventListener('focus', back);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', away);
+      window.removeEventListener('focus', back);
+      document.removeEventListener('visibilitychange', onVisibility);
+      back();
+    };
+  }, [gameState]);
+
   const renderContent = () => {
     switch (gameState) {
       case 'notice':
@@ -341,7 +362,7 @@ function App() {
         return <PixelArcadeIntro onIntroComplete={handleIntroComplete} />;
       case 'start':
         if (attractScreen === 'highscore' && !overlay) {
-          return <HighscoreScreen onStart={() => setAttractScreen('start')} />;
+          return <HighscoreScreen attract onStart={() => setAttractScreen('start')} />;
         }
         return <StartScreen onSelect={handleTitleChoice} active={!overlay && !updating} />;
       case 'playing':
@@ -425,6 +446,7 @@ function App() {
           )}
           {(gameState === 'start' || gameState === 'highscore') && !overlay && <TournamentBanner />}
           <TournamentToast />
+          <TrophyToastHost />
         </div>
       </div>
     </div>

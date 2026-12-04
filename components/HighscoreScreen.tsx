@@ -10,9 +10,11 @@ interface HighscoreScreenProps {
   onStart: () => void;
   /** Shown as a page over the menu: it takes the keys it uses so the menu underneath stays still. */
   closing?: boolean;
+  /** Shown by itself while the title waits (attract mode): any key at all brings the menu back. */
+  attract?: boolean;
 }
 
-const HighscoreScreen: React.FC<HighscoreScreenProps> = ({ onStart, closing = false }) => {
+const HighscoreScreen: React.FC<HighscoreScreenProps> = ({ onStart, closing = false, attract = false }) => {
   useLanguage();
   const [scores, setScores] = useState<HighscoreEntry[]>([]);
 
@@ -29,6 +31,10 @@ const HighscoreScreen: React.FC<HighscoreScreenProps> = ({ onStart, closing = fa
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
+      if (attract) {
+        if (!e.repeat) onStart();
+        return;
+      }
       if (k === 'enter' || k === ' ' || (closing && k === 'escape')) {
         if (closing) {
           e.preventDefault();
@@ -38,7 +44,7 @@ const HighscoreScreen: React.FC<HighscoreScreenProps> = ({ onStart, closing = fa
         handleStart();
       }
     },
-    [handleStart, closing]
+    [handleStart, closing, attract, onStart]
   );
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { levels } from '../levels';
 import { createWorld, createStats, step, mulberry32 } from '../engine';
 import type { World, EngineEvent } from '../engine';
-import { BOSS_2_HP, BOSS_INITIAL_HP, DIFFICULTY, ENEMY_SPEED, FINAL_BOSS_HP_SHARE, INITIAL_LIVES } from '../constants';
+import { BOSS_2_HP, BOSS_INITIAL_HP, DIFFICULTY, ENEMY_SPEED, FINAL_BOSS_HP_SHARE, HIGHSCORE_KEY, INITIAL_LIVES } from '../constants';
 import { readFileSync } from 'node:fs';
 import { PROGRESS_KEY, clearRun, endRun, loadProgress, noteLevelReached, parseProgress, parseStats, saveRun, levelCount, type SavedRun } from '../services/progress';
 import { addHighscore, getHighscores } from '../services/highscoreService';
@@ -86,6 +86,30 @@ describe('difficulty', () => {
     expect(top[0]).toMatchObject({ name: 'ZZZ', difficulty: 'hard' });
     expect(top[1]).toMatchObject({ name: 'YYY', difficulty: 'normal' });
   });
+
+  it('a damaged leaderboard shows only the good entries, five of them, never garbage', () => {
+    memory.clear();
+    storage.setItem(
+      HIGHSCORE_KEY,
+      JSON.stringify([
+        { name: 'abc', score: 500.7, difficulty: 'hard' },
+        { name: 'NOPE', score: 900, difficulty: 'impossible' },
+        { name: 42, score: 1000 },
+        { name: 'NEG', score: -5 },
+        { name: 'NAN', score: 'many' },
+        null,
+        'text',
+        { name: '   ', score: 10 },
+      ])
+    );
+    const top = getHighscores();
+    expect(top).toHaveLength(5);
+    expect(top[0]).toEqual({ name: 'NOP', score: 900 });
+    expect(top[1]).toEqual({ name: 'ABC', score: 500, difficulty: 'hard' });
+    expect(top.slice(2)).toEqual([{ name: 'AAA', score: 0 }, { name: 'AAA', score: 0 }, { name: 'AAA', score: 0 }]);
+    storage.setItem(HIGHSCORE_KEY, '{"not":"a list"}');
+    expect(getHighscores()).toHaveLength(5);
+  });
 });
 
 describe('practice', () => {
@@ -160,11 +184,15 @@ describe('the saved progress', () => {
     expect(loadProgress().run).toEqual(sample());
     endRun(false);
     expect(loadProgress()).toEqual({ highestLevel: 4, run: null });
-    // the game screen ends every game through it, and "try again" after a practice game is that practice again
+    // a game over ends the game through it; "try again" after a practice game is that practice again
     const screen = readFileSync('GameScreen.tsx', 'utf8');
-    expect(screen.match(/endRun\(w\.practice\)/g)).toHaveLength(2);
+    expect(screen.match(/endRun\(w\.practice\)/g)).toHaveLength(1);
     expect(screen).not.toMatch(/clearRun\(/);
-    expect(readFileSync('App.tsx', 'utf8')).toContain('onRestart={run.practice ? () => handlePlayLevel(run.levelIndex) : startFresh}');
+    const app = readFileSync('App.tsx', 'utf8');
+    expect(app).toContain('onRestart={run.practice ? () => handlePlayLevel(run.levelIndex) : startFresh}');
+    // a finished LOOP is saved as the start of the next one (never in practice), and banking the score ends it
+    expect(screen).toMatch(/case 'completed':[\s\S]*?if \(!w\.practice\) \{\s*saveRun\(\{\s*levelIndex: 0,[\s\S]*?loopCount: w\.loopCount \+ 1/);
+    expect(app).toMatch(/handleBankScore = useCallback\(\(\) => \{\s*endRun\(run\.practice\);/);
   });
 
   it('notes a level reached in a real game, and only goes forward', () => {

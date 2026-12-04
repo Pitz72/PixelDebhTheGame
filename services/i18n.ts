@@ -23,16 +23,23 @@ export function systemLanguage(): Language {
 let current: Language | null = null;
 const listeners = new Set<() => void>();
 
+/** The page says which language it is in (`<html lang>`), so a screen reader reads it with the right voice. */
+function markPage(lang: Language): void {
+  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+}
+
 export function getLanguage(): Language {
   if (current === null) {
     const saved = storage.getItem(LANGUAGE_KEY);
     current = saved === 'it' || saved === 'en' ? saved : systemLanguage();
+    markPage(current);
   }
   return current;
 }
 
 export function setLanguage(lang: Language): void {
   current = lang;
+  markPage(lang);
   storage.setItem(LANGUAGE_KEY, lang);
   for (const l of listeners) l();
 }
