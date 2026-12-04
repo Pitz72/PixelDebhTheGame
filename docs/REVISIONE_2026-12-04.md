@@ -19,6 +19,7 @@ aggiornamento, trofei, impostazioni, lingua, gamepad, audio per sommi capi), il 
 (`installer-hooks.nsh`) e il rilascio (`release.yml`).
 **NON letto, per scelta di Simone («poi ci occuperemo della grafica»):** `renderer/`, `characters/`, `components/bosses/`,
 `services/assetService.tsx`, `services/enemyArt.tsx`, il ripiego DOM, le intro animate (`intro/`). Nemmeno `site/` e `tools/`.
+(La grafica è stata rivista più tardi lo stesso giorno: `docs/REVISIONE_GRAFICA_2026-12-04.md`.)
 
 Stato di partenza: `tsc --noEmit` pulito, 864 test verdi, `npm audit` del gioco a zero, nessun segreto nel repository (le
 stringhe lunghe in `tests/tournamentApi.test.ts` sono i vettori di prova pubblici di HMAC). Niente è stato modificato nel codice.

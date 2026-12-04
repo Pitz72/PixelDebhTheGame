@@ -1,4 +1,11 @@
-# Decisioni e cose da fare per arrivare al 100% (stato al 2026-10-18, v1.18.2)
+# Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, verso la 1.20.0)
+
+> **4 dicembre 2026, notte: revisione della grafica fatta, niente corretto ancora.** Relazione in
+> `docs/REVISIONE_GRAFICA_2026-12-04.md`. Nessun difetto rotto; da rifinire soprattutto la leggibilità in gioco: le
+> piattaforme hanno quasi la stessa luminosità del cielo (contrasto da 1,02 a 1,31), Debh senza contorno, l'HUD che copre
+> Debh in cima ai livelli, scritte da 12 punti, il caveau affollato. Poi alcune incoerenze, tra cui due sottotitoli
+> diversi tra titolo e menu. Un difetto tecnico che conta per la versione web (C1): il gioco abbassa da solo la qualità e
+> se la salva per sempre. Ordine consigliato e cose da far decidere a Simone in fondo alla relazione.
 
 > **4 dicembre 2026, sera: le correzioni della revisione sono fatte (verso la 1.20.0).** Tutto il catalogo di
 > `docs/REVISIONE_2026-12-04.md` è corretto comprese le tre decisioni di Simone. N6 (vita extra): il tetto segue la difficoltà
