@@ -31,3 +31,6 @@ dist-ssr
 
 # The release exes, copied here by `npm run exe` to hand out (never committed)
 exe/
+
+# The browser version of the game on the website: built by the Website workflow from the latest release (never committed)
+site/gioca/

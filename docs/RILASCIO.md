@@ -54,6 +54,8 @@ pubblicare una versione nuova. Chi smonta il gioco la puo' trovare: e' una difes
 6.  **Pubblicare**: apri la bozza su GitHub (Releases), controlla i file e le note, premi **Publish release**. Da quel momento diventa la «Latest» e i giochi installati la offrono. (Oppure lancia direttamente `mode = publish`.)
 7.  **La landing del gioco nel catalogo Ecosystem**: nel repo `C:\Users\Utente\Documents\GitHub\SITI-WEB\ECOSYSTEM` aggiorna la scheda `pixeldebh-retro-rescue` in `src/data/products.json` (versione, nomi dei file nei link di download, riga «Versione» della scheda tecnica), poi `npm run build`, la voce nel CHANGELOG del sito e il deploy. I link puntano a una versione precisa: se non li aggiorni, il sito offre la release vecchia.
 
+8.  **Il gioco nel browser sul sito** (https://pitz72.github.io/PixelDebhTheGame/gioca/): lo costruisce il workflow «Website» (`.github/workflows/pages.yml`) dall'**ultima release pubblicata**, senza la chiave del torneo. Con `mode = publish` parte da solo alla fine del rilascio; anche una bozza pubblicata a mano da GitHub lo fa partire. Se serve, si avvia a mano: Actions > Website > Run workflow, oppure `gh workflow run pages.yml`. Le schermate e i testi della pagina sono in `site/`.
+
 Da riga di comando: `gh workflow run release.yml -f mode=draft` e poi `gh run watch`.
 
 ## Dopo la pubblicazione

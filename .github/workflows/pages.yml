@@ -1,7 +1,16 @@
-# Publish the project website (the `site/` folder) with GitHub Pages: https://pitz72.github.io/PixelDebhTheGame/
+# Publish the project website with GitHub Pages: https://pitz72.github.io/PixelDebhTheGame/
 #
-# It runs when something under `site/` changes on `main`, or by hand from the "Actions" tab ("Website" -> "Run
-# workflow"). It only copies static files: nothing is built and nothing from the game is published.
+# The website has two parts:
+#  - the page itself: the `site/` folder of `main`, copied as it is;
+#  - the game to play in the browser, at /gioca/: built here from the LATEST PUBLISHED RELEASE (its tag), never from
+#    `main`, so the browser always has the version the players download. It is built WITHOUT the tournament key (this
+#    workflow is given no secret): in a browser the key would be readable by anyone, and the tournaments of
+#    www.pixeldebh.it stay with the Windows and Linux copies. With no key the game has no tournament switch at all
+#    (services/tournament.ts). The build has relative paths (vite.config.ts), so it works from the /gioca/ folder.
+#
+# It runs when something under `site/` changes on `main`, when a release is published (a release published by the
+# "Build and release" workflow starts it from there, because GitHub does not let a workflow's own token start other
+# workflows through events), or by hand from the "Actions" tab ("Website" -> "Run workflow").
 # The Pages setting of the repository must be "Source: GitHub Actions" (Settings -> Pages).
 name: Website
 
@@ -11,6 +20,8 @@ on:
     paths:
       - 'site/**'
       - '.github/workflows/pages.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +41,43 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+
+      - name: The latest published release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          test -n "$TAG" || { echo "::error::No published release to build the browser version from"; exit 1; }
+          echo "The browser version is built from $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          path: game
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+
+      - name: Build the game for the browser (no tournament key)
+        working-directory: game
+        env:
+          VITE_PIXELDEBH_TORNEO_CHIAVE: ''
+        run: |
+          npm ci
+          npx vite build --outDir ../site/gioca --emptyOutDir
+          if grep -Eq '(src|href)="/[^/]' ../site/gioca/index.html; then
+            echo "::error::The game's index.html asks for a file with a path from the root: it would not load from /gioca/"
+            exit 1
+          fi
+          echo "Files: $(find ../site/gioca -type f | wc -l), size: $(du -sh ../site/gioca | cut -f1)"
+
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:

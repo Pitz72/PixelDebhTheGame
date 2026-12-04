@@ -12,7 +12,8 @@
 #               `latest.json`. A draft is invisible to players and to the games that look for updates: read
 #               it, then press "Publish release" on GitHub when you are happy.
 #   publish     same, but the release is published straight away: it becomes the "Latest" release and every
-#               installed game that looks for updates will offer it.
+#               installed game that looks for updates will offer it. The website is then built again, with the
+#               browser version of the game made from this release (the "Website" workflow, pages.yml).
 #
 # What is built:
 #   Windows  the installer (NSIS, the file ending in `-setup.exe`) and the portable exe
@@ -196,3 +197,18 @@ jobs:
             src-tauri/target/release/bundle/rpm/*.rpm
             src-tauri/target/release/bundle/appimage/*.AppImage
             src-tauri/target/release/pixeldebh.exe
+
+  # After a published release, the website is built again: its browser version of the game (/gioca/) comes from the
+  # latest release (.github/workflows/pages.yml). A release made with this workflow's own token does not start other
+  # workflows by itself (a GitHub rule), so it is started from here.
+  website:
+    needs: build
+    if: inputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Build the website again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

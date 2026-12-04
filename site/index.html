@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PixelDebh: Retro-Rescue! - il gioco</title>
-  <meta name="description" content="PixelDebh: Retro-Rescue! è un platform retro 2D gratuito per Windows e Linux: cattura i nemici, lanciali, raccogli tutto il retro-gaming. / A free retro 2D platformer for Windows and Linux.">
+  <meta name="description" content="PixelDebh: Retro-Rescue! è un platform retro 2D gratuito per Windows e Linux, che si gioca anche nel browser: cattura i nemici, lanciali, raccogli tutto il retro-gaming. / A free retro 2D platformer for Windows and Linux, also playable in the browser.">
   <meta name="theme-color" content="#0b0620">
   <link rel="icon" type="image/png" href="img/icona-32.png">
   <link rel="canonical" href="https://pitz72.github.io/PixelDebhTheGame/">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PixelDebh: Retro-Rescue!">
   <meta property="og:title" content="PixelDebh: Retro-Rescue!">
-  <meta property="og:description" content="Cattura. Lancia. Raccogli tutto. Un platform retro 2D gratuito per Windows e Linux.">
+  <meta property="og:description" content="Cattura. Lancia. Raccogli tutto. Un platform retro 2D gratuito per Windows e Linux, da giocare anche nel browser.">
   <meta property="og:url" content="https://pitz72.github.io/PixelDebhTheGame/">
   <meta property="og:image" content="https://pitz72.github.io/PixelDebhTheGame/img/social.png">
   <meta property="og:image:width" content="1280">
@@ -115,6 +115,8 @@
     }
     .btn:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
     .btn.primary { background: linear-gradient(90deg, #ff3d8b, #ff8a2a); border-color: #ffd9a8; color: #fff; }
+    .btn.play { background: linear-gradient(90deg, #1fb7d6, #5b5cff); border-color: #b8f4ff; color: #fff; }
+    .edition { margin: 18px 0 0; font: 700 0.85rem/1.4 'Orbitron', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
     .badges { margin: 22px 0 0; font: 700 0.78rem/1.4 'Orbitron', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 
     /* Sections */
@@ -177,13 +179,15 @@
         <span class="t1">PIXELDEBH</span>
         <span class="t2">RETRO-RESCUE!</span>
       </h1>
+      <p class="edition"><span data-l="it">Vector HD Edition · versione 1.20.0</span><span data-l="en">Vector HD Edition · version 1.20.0</span></p>
       <p class="slogan"><span data-l="it">Cattura. Lancia. Raccogli tutto.</span><span data-l="en">Capture. Launch. Collect it all.</span></p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/Pitz72/PixelDebhTheGame/releases/latest"><span data-l="it">Scarica gratis</span><span data-l="en">Download for free</span></a>
+        <a class="btn play" href="gioca/"><span data-l="it">Gioca nel browser</span><span data-l="en">Play in the browser</span></a>
         <a class="btn" href="https://ecosystem.runtimeradio.com/it/multimedia/pixeldebh-retro-rescue/" data-l="it">Pagina del gioco</a>
         <a class="btn" href="https://ecosystem.runtimeradio.com/en/multimedia/pixeldebh-retro-rescue/" data-l="en">Game page</a>
       </div>
-      <p class="badges"><span data-l="it">Gratis · Windows · Linux</span><span data-l="en">Free · Windows · Linux</span></p>
+      <p class="badges"><span data-l="it">Gratis · Windows · Linux · Browser</span><span data-l="en">Free · Windows · Linux · Browser</span></p>
     </div>
   </div>
 
@@ -218,7 +222,7 @@
   <section id="immagini" class="alt">
     <div class="wrap">
       <h2><span data-l="it">Dal gioco</span><span data-l="en">From the game</span></h2>
-      <p class="lead"><span data-l="it">Schermate catturate dal gioco vero.</span><span data-l="en">Screenshots taken from the real game.</span></p>
+      <p class="lead"><span data-l="it">Schermate catturate dal gioco vero, nella versione 1.20.0.</span><span data-l="en">Screenshots taken from the real game, version 1.20.0.</span></p>
       <ul class="shots">
         <li><img src="img/schermata-titolo.webp" alt="La schermata del titolo con il menu e i personaggi" width="1280" height="720" loading="lazy"><span data-l="it">Il titolo</span><span data-l="en">The title screen</span></li>
         <li><img src="img/schermata-neon.webp" alt="Il primo mondo: una città al neon" width="1280" height="720" loading="lazy"><span data-l="it">Mondo 1: la città al neon</span><span data-l="en">World 1: the neon city</span></li>
@@ -233,7 +237,18 @@
     </div>
   </section>
 
-  <section id="scarica">
+  <section id="browser">
+    <div class="wrap">
+      <h2><span data-l="it">Gioca nel browser</span><span data-l="en">Play in the browser</span></h2>
+      <p class="lead">
+        <span data-l="it">Il gioco completo, senza installare niente: si apre in una scheda del browser, su un computer. Serve una tastiera o un gamepad: non è fatto per il telefono. Salvataggi, trofei e classifica restano nel browser che usi. I tornei di <a href="https://www.pixeldebh.it/gioco">pixeldebh.it</a> ci sono solo nelle copie per Windows e Linux.</span>
+        <span data-l="en">The full game, with nothing to install: it opens in a browser tab, on a computer. You need a keyboard or a gamepad: it is not made for phones. Saves, trophies and the leaderboard stay in the browser you use. The <a href="https://www.pixeldebh.it/gioco">pixeldebh.it</a> tournaments are only in the Windows and Linux copies.</span>
+      </p>
+      <p><a class="btn play" href="gioca/"><span data-l="it">Gioca ora</span><span data-l="en">Play now</span></a></p>
+    </div>
+  </section>
+
+  <section id="scarica" class="alt">
     <div class="wrap">
       <h2><span data-l="it">Scarica</span><span data-l="en">Download</span></h2>
       <p class="lead"><span data-l="it">Il gioco è gratuito. I file si trovano nell'ultima versione pubblicata su GitHub: scegli quello per il tuo sistema.</span><span data-l="en">The game is free. The files are in the latest release on GitHub: pick the one for your system.</span></p>
@@ -255,7 +270,7 @@
     </div>
   </section>
 
-  <section id="licenza" class="alt">
+  <section id="licenza">
     <div class="wrap">
       <h2><span data-l="it">Licenza e crediti</span><span data-l="en">Licence and credits</span></h2>
       <p class="lead"><span data-l="it">Il gioco è gratuito. Il repository ha tre regimi, scelti dall'autore; il dettaglio è in <a href="https://github.com/Pitz72/PixelDebhTheGame/blob/main/LICENZE.md">LICENZE.md</a>.</span><span data-l="en">The game is free. The repository has three regimes, chosen by the author; the details are in <a href="https://github.com/Pitz72/PixelDebhTheGame/blob/main/LICENZE.md">LICENZE.md</a> (in Italian).</span></p>
@@ -287,6 +302,7 @@
     <p>
       <a href="https://github.com/Pitz72/PixelDebhTheGame">GitHub</a> ·
       <a href="https://github.com/Pitz72/PixelDebhTheGame/releases/latest"><span data-l="it">Versioni</span><span data-l="en">Releases</span></a> ·
+      <a href="gioca/"><span data-l="it">Gioca nel browser</span><span data-l="en">Play in the browser</span></a> ·
       <a href="https://ecosystem.runtimeradio.com/it/multimedia/pixeldebh-retro-rescue/" data-l="it">Pagina del gioco</a><a href="https://ecosystem.runtimeradio.com/en/multimedia/pixeldebh-retro-rescue/" data-l="en">Game page</a>
     </p>
     <p><span data-l="it">I caratteri Press Start 2P e Orbitron sono sotto licenza SIL Open Font License 1.1.</span><span data-l="en">The Press Start 2P and Orbitron fonts are under the SIL Open Font License 1.1.</span></p>
