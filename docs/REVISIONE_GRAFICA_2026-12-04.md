@@ -8,7 +8,7 @@ e `tests/maze.test.ts`. Le foto prima e dopo, a 1280×720 in qualità Alta, sono
 - C1: l'abbassamento automatico della qualità vale solo per la partita in corso (`GameScreen.tsx`).
 - A1: corpo delle piattaforme più chiaro e filo luminoso di 6 px (`renderer/palette.ts`); i muri del labirinto
   restano come prima.
-- A2: contorno bianco di 4 px intorno alla figura di Debh. Senza `clipToViewport = false`, dentro il bagliore della
+- A2: contorno bianco sottile (2 px, tenue) intorno alla figura di Debh; quello di 4 px era troppo spesso per Simone, che non è sicuro serva: da decidere se tenerlo, toglierlo o farne un interruttore. Senza `clipToViewport = false`, dentro il bagliore della
   scena il filtro veniva saltato senza errori.
 - A3: nei livelli più alti dello schermo, la camera sale fino a 120 px sopra il livello (`HUD_SAFE_TOP`).
 - A5: oggetti degli scaffali del caveau più scuri e meno colorati; barre dei boss su una striscia scura.

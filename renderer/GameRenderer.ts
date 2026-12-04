@@ -357,8 +357,9 @@ class PlayerView {
     this.holder.scale.set(RIG_SCALE);
     this.holder.addChild(this.shifted);
     // A thin light outline, so Debh stands out on the dark and busy worlds as the items do with their halo (graphics
-    // review of 4 Dec 2026). The filter works in game pixels: 4 px at 1920x1080, scaled with the rest on smaller screens.
-    const outline = new OutlineFilter({ thickness: 4, color: 0xfff8ec, alpha: 0.9, quality: 0.25 });
+    // review of 4 Dec 2026). The filter works in game pixels: 2 px at 1920x1080, scaled with the rest on smaller screens
+    // (4 px was too heavy for Simone).
+    const outline = new OutlineFilter({ thickness: 2, color: 0xfff8ec, alpha: 0.75, quality: 0.25 });
     outline.resolution = 1;
     // Inside the bloom of the whole scene, clipping to the viewport measured the wrong area and Pixi skipped the filter
     // without a word: Debh is always on screen, so the clip is not needed.
