@@ -1,5 +1,13 @@
 # Decisioni e cose da fare per arrivare al 100% (stato al 2026-10-18, v1.18.2)
 
+> **4 dicembre 2026: revisione totale fatta, prossimo lavoro la 1.20.0 e Itch.io.** Catalogo in
+> `docs/REVISIONE_2026-12-04.md`. Le voci aperte del 18 novembre sono tutte ancora aperte (nessuna corretta di nascosto).
+> Nessun gravissimo; un grave (G3, `save.json` rovinato = tutto perso); medi M2, M3, M4, M5, M7, M8, M13, M14 più N1 (nessuna
+> rete di sicurezza per gli errori) e N2 (due copie su Linux); i lievi; tre comportamenti da far decidere a Simone (N4 tempo
+> del labirinto, N5 doppio salto dal bordo, N6 vita extra). Per Itch.io il gioco gira già nel browser (36 file, 20 MB), ma
+> serve `base: './'` e percorsi relativi (I1, bloccante per la versione web) e una versione web senza la chiave del torneo
+> (I2, da decidere). Grafica (`renderer/`, `characters/`, boss) NON revisionata: Simone la vuole dopo. Niente corretto ancora.
+
 > **AGGIORNAMENTO del 19 novembre 2026 (sera), dalla sessione di Ecosystem, su OK di Simone: la landing è alla 1.19.2 e la
 > `v1.19.1` è eliminata.** La scheda di PixelDebh: Retro-Rescue! (sito Ecosystem v0.37.2, commit `ae7b391`, deployata e
 > pushata) ha versione, riga «Versione», i 5 link `v1.19.2` (tutti 200), il nome del portable e 864 test; nelle pagine
