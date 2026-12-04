@@ -218,6 +218,8 @@ function doJump(w: World): void {
     p.jumpCount = 1;
     p.jumpBufferTimer = 0;
   } else if (p.jumpCount < MAX_JUMPS) {
+    // Walking off an edge (no jump from the ground) leaves both jumps for the air: two jumps in all either way. Kept
+    // on purpose, to forgive a missed edge (Simone's choice, 4 December 2026).
     sound(w, 'doubleJump');
     spawnParticles(w, p.x + p.width / 2, p.y + p.height, '#ffea00', 12);
     spawnShockwave(w, p.x + p.width / 2, p.y + p.height, '#ffea00', 64, 3.5);

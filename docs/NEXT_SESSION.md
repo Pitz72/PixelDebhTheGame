@@ -1,11 +1,11 @@
 # Decisioni e cose da fare per arrivare al 100% (stato al 2026-10-18, v1.18.2)
 
 > **4 dicembre 2026, sera: le correzioni della revisione sono fatte (verso la 1.20.0).** Tutto il catalogo di
-> `docs/REVISIONE_2026-12-04.md` è corretto tranne due decisioni di Simone (N5 doppio salto dal bordo, N6 vita extra). N4 è
-> deciso e fatto: nel labirinto il tempo scaduto costa una vita e il labirinto ricomincia (game over solo senza vite).
+> `docs/REVISIONE_2026-12-04.md` è corretto tranne una decisione di Simone (N6 vita extra). N5 (doppio salto dal bordo): resta
+> così, deciso da Simone. N4 è deciso e fatto: nel labirinto il tempo scaduto costa una vita e il labirinto ricomincia (game over solo senza vite).
 > La versione web senza chiave del torneo è confermata da Simone. Itch.io: versione web pronta e provata da una
 > sottocartella (`node tools/itch/build_web.mjs --serve`, guida in `docs/ITCH.md`), senza chiave del torneo; la pagina si
-> fa con Simone. Da fare: le decisioni N5 e N6, poi il numero di versione 1.20.0 con il suo log, la bozza della release
+> fa con Simone. Da fare: la decisione N6, poi il numero di versione 1.20.0 con il suo log, la bozza della release
 > (`gh workflow run release.yml -f mode=draft`) e la prova sul PC di Simone, la pubblicazione solo con il suo OK. Le
 > librerie: prese solo le correzioni di sicurezza (falle a zero); Tauri 2.13 (porta gtk 0.19 su Linux) resta da fare a
 > parte, con una prova su Linux.
