@@ -64,6 +64,7 @@ import {
   triggerShake,
   addScore,
   advanceLevel,
+  loadLevel,
   cameraFor,
   bumpCombo,
   breakCombo,
@@ -154,12 +155,12 @@ export function step(w: World): void {
   }
   const zeroG = isZeroG(w);
 
-  // 1. Level timer
+  // 1. Level timer (the labyrinth): time running out costs a life, see timeUp
   if (w.timeRemaining !== null) {
     w.timeRemaining -= STEP_MS / 1000;
     if (w.timeRemaining <= 0) {
       w.timeRemaining = 0;
-      triggerGameOver(w);
+      timeUp(w);
       return;
     }
   }
@@ -591,6 +592,34 @@ function triggerGameOver(w: World): void {
   sound(w, 'gameOver');
   w.status = 'gameover';
   emit(w, { type: 'gameOver', score: w.score });
+}
+
+/**
+ * The clock of a timed level (the labyrinth) ran out. It costs a life, as a hit does (Simone's choice, 4 December
+ * 2026: before, it ended the game even with lives left): with lives left the level starts again from its beginning,
+ * with every item, enemy and the whole clock back; with none left it is a game over like any other. The level's own
+ * counts of hits and lives lost go on across the restart, so a trophy for a clean level stays honest.
+ */
+function timeUp(w: World): void {
+  breakCombo(w);
+  releaseCapturedEnemy(w);
+  sound(w, 'damage');
+  if (!w.isGodMode) {
+    w.stats.livesLost += 1;
+    w.stats.levelLivesLost += 1;
+    w.lives -= 1;
+    if (w.lives <= 0) {
+      triggerGameOver(w);
+      return;
+    }
+  }
+  const { levelHits, levelLivesLost } = w.stats;
+  loadLevel(w, w.currentLevelIndex);
+  w.stats.levelHits = levelHits;
+  w.stats.levelLivesLost = levelLivesLost;
+  w.damageFlash = 200;
+  const p = w.player;
+  spawnFloatingText(w, p.x + p.width / 2, p.y - 12, 'TIME UP!', '#ff1744', 1.4);
 }
 
 /** Hands a held enemy back to the world (at its spawn point) when the player is hit or falls. */

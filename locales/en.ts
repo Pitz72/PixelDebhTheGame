@@ -133,7 +133,7 @@ export const en: Record<TextKey, string> = {
   'howto.tips.title': 'TIPS',
   'howto.tip1': 'Capture an enemy and throw it at another: double K.O.!',
   'howto.tip2': 'A super throw blast takes down every enemy nearby.',
-  'howto.tip3': 'In the labyrinth Debh moves freely: collect everything before time runs out.',
+  'howto.tip3': 'In the labyrinth Debh moves freely: collect everything before time runs out, or you lose a life and the labyrinth starts again.',
   'howto.tip4': 'The final fight has all three bosses together: keep moving.',
   'howto.tip5': 'Defeats in quick succession build a chain: every third one raises the points multiplier.',
   'howto.tip6': 'Green spring pads throw you very high, and lifts carry you up: look for the optional shelves.',

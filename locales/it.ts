@@ -145,7 +145,7 @@ export const it = {
   'howto.tips.title': 'CONSIGLI',
   'howto.tip1': 'Cattura un nemico e lancialo contro un altro: doppio K.O.!',
   'howto.tip2': 'Con il super lancio la botta abbatte tutti i nemici vicini.',
-  'howto.tip3': 'Nel labirinto Debh si muove libera: raccogli tutto prima che scada il tempo.',
+  'howto.tip3': 'Nel labirinto Debh si muove libera: raccogli tutto prima che scada il tempo, o perdi una vita e il labirinto ricomincia.',
   'howto.tip4': 'Lo scontro finale ha tutti e tre i boss insieme: stai in movimento.',
   'howto.tip5': 'Più K.O. di fila formano una catena: ogni terzo alza il moltiplicatore dei punti.',
   'howto.tip6': 'Le molle verdi ti lanciano altissimo e gli ascensori ti portano su: cerca le mensole facoltative.',

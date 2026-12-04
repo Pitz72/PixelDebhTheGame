@@ -18,7 +18,7 @@ Simone, un passo per volta, e si pubblica solo con il suo OK).
 La versione web è costruita **senza la chiave del torneo**: nel browser la chiave sarebbe leggibile da chiunque nel codice
 della pagina. Senza chiave il gioco non mostra l'interruttore del torneo; i tornei di www.pixeldebh.it restano nelle copie
 per Windows e Linux. Nella pagina va detto: «I tornei si giocano con la versione da scaricare».
-(Scelta prudente fatta nella sessione del 4 dicembre: se Simone decide diversamente, se ne riparla.)
+(Scelta confermata da Simone il 4 dicembre 2026.)
 
 Il resto nel browser funziona già: i salvataggi stanno nel browser (`localStorage`, uno per sito), «Esci» e
 l'aggiornamento non compaiono, il gamepad funziona dopo il primo tasto premuto.

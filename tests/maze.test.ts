@@ -386,3 +386,49 @@ describe('the labyrinth gets harder with each LOOP, but stays the same labyrinth
     expect(plain.timeRemaining).toBeNull();
   });
 });
+
+describe('when the clock of the labyrinth runs out', () => {
+  // Simone's choice (4 December 2026): it costs a life, as a hit does; the game ends only with no life left
+  const ready = (lives: number) => {
+    const w = createWorld({ levels: [labyrinth], lives, rng: mulberry32(3) });
+    w.items.splice(0, 3); // some items already taken
+    w.stats.levelHits = 2;
+    w.events.splice(0, w.events.length);
+    w.timeRemaining = 0.001; // runs out at the next step
+    return w;
+  };
+
+  it('with lives left: one life less, and the labyrinth starts again with its items and the whole clock', () => {
+    const w = ready(3);
+    step(w);
+    expect(w.status).toBe('playing');
+    expect(w.lives).toBe(2);
+    expect(w.timeRemaining).toBe(labyrinth.timeLimit);
+    expect(w.items).toHaveLength(labyrinth.items.length);
+    expect(w.stats.livesLost).toBe(1);
+    // the level's own counts go on across the restart (a clean-level trophy stays honest)
+    expect(w.stats.levelLivesLost).toBe(1);
+    expect(w.stats.levelHits).toBe(2);
+    const types = w.events.map(e => e.type);
+    expect(types).not.toContain('gameOver');
+    // the level starts again, so "Continue" takes it up from here, as at the start of any level
+    expect(w.events).toContainEqual({ type: 'level', index: 0 });
+  });
+
+  it('on the last life: game over, like any other last life lost', () => {
+    const w = ready(1);
+    step(w);
+    expect(w.status).toBe('gameover');
+    expect(w.lives).toBe(0);
+    expect(w.events.map(e => e.type)).toContain('gameOver');
+  });
+
+  it('in god mode: no life lost, the labyrinth starts again', () => {
+    const w = ready(2);
+    w.isGodMode = true;
+    step(w);
+    expect(w.status).toBe('playing');
+    expect(w.lives).toBe(2);
+    expect(w.timeRemaining).toBe(labyrinth.timeLimit);
+  });
+});

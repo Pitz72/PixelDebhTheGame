@@ -3,8 +3,8 @@
 > **Stato delle correzioni, 4 dicembre 2026 sera (verso la 1.20.0).** Corretti nel codice, con le prove: G3, M2, M3, M4,
 > M5, M7, M8, M13, M14, N1, N2, N3, N7 (solo le librerie con avvisi: `cargo audit` e `npm audit` a zero falle), N8 e
 > tutti i lievi, compresa la musica in memoria (restano gli ultimi 3 brani). Itch.io: I1 (percorsi relativi, provata da
-> una sottocartella nel browser), I3 (`tools/itch/build_web.mjs`, guida in `docs/ITCH.md`), I4; I2 fatto nel modo
-> prudente (versione web senza chiave del torneo). **Restano:** le tre decisioni di Simone (N4, N5, N6), la pagina di
+> una sottocartella nel browser), I3 (`tools/itch/build_web.mjs`, guida in `docs/ITCH.md`), I4; I2: versione web senza
+> chiave del torneo, confermato da Simone. N4 deciso da Simone e fatto (il tempo scaduto costa una vita). **Restano:** le decisioni N5 e N6, la pagina di
 > Itch.io (I5, con Simone), il numero di versione e il log della 1.20.0, la release (con l'OK di Simone). Tauri 2.13 e il
 > nuovo gtk di Linux NON sono stati presi: troppo grandi da provare senza Linux, si fanno a parte.
 
@@ -89,7 +89,9 @@ Nuovi:
 
 ## 6. Da decidere (comportamenti, non errori sicuri)
 
-- **N4** Nel labirinto, quando il tempo finisce la partita finisce, anche con vite ancora disponibili; e un game over cancella «Continua». Si perde una partita arrivata al livello 13 di 14. Il testo di Come si gioca dice solo «raccogli tutto prima che scada il tempo». Alternativa: il tempo scaduto costa una vita e ricomincia il labirinto. `engine/step.ts:158-164`. [CODICE]
+- **N4 — DECISO da Simone il 4 dicembre: il tempo scaduto costa una vita, «Continua» come nel resto del gioco. FATTO**
+  (`timeUp` in `engine/step.ts`: con vite rimaste il labirinto ricomincia da capo, senza vite è game over; prove in
+  `tests/maze.test.ts`). Prima: Nel labirinto, quando il tempo finisce la partita finisce, anche con vite ancora disponibili; e un game over cancella «Continua». Si perde una partita arrivata al livello 13 di 14. Il testo di Come si gioca dice solo «raccogli tutto prima che scada il tempo». Alternativa: il tempo scaduto costa una vita e ricomincia il labirinto. `engine/step.ts:158-164`. [CODICE]
 - **N5** Cadendo da un bordo senza saltare si hanno due salti in aria (invece di uno). Può essere voluto, per generosità. `engine/step.ts:219-225,532`. [CODICE]
 - **N6** La vita extra a punti arriva solo se le vite sono meno di 3: in Facile (5 vite) quasi mai. E il «pieno» prima dello scontro finale porta a 3 vite anche in Difficile, che parte da 2. `engine/world.ts:383-391,482-486`. [CODICE]
 
