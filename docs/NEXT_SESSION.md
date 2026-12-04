@@ -1,4 +1,19 @@
-# Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, 1.20.0 pronta da costruire)
+# Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, 1.20.0 pubblicata)
+
+> **4 dicembre 2026, sera tardi: 1.20.0 PUBBLICATA e gioco nel browser sul sito.** Su richiesta di Simone («niente
+> bozza. Passa direttamente al rilascio») la release è stata pubblicata subito con `mode = publish` (corsa
+> 47418139068): `v1.20.0` è la «Latest», tag su `c667d31`, 10 file, `latest.json` a 1.20.0 con 6 piattaforme
+> (verificato da fuori). Aggiornati README, `PRESENTAZIONE.md`, `docs/RILASCIO.md` (passo 8) e il log.
+> **GitHub Pages:** oltre alla pagina c'è ora il gioco, in https://pitz72.github.io/PixelDebhTheGame/gioca/ (come chiesto
+> da Simone, «come accade nel github pages de Il Viaggiatore»). Il workflow «Website» (`pages.yml`) lo costruisce
+> dall'ultima release pubblicata, senza chiave del torneo; dopo ogni `mode = publish` parte da solo (job `website` in
+> `release.yml`), e anche quando una release viene pubblicata a mano. La pagina ha il pulsante «Gioca nel browser», la
+> sezione omonima, «Vector HD Edition · versione 1.20.0» e nove schermate nuove della 1.20.0. Provato dal vivo: intro,
+> menu e livello 1 partono, nessun errore, nessun file mancante, nessuna chiave nel codice pubblicato.
+> **Non provato:** l'aggiornamento vero dalla 1.19.2 sul PC di Simone, Linux nativo, il gamepad, Itch.io.
+> **Da chiedere a Simone prima di toccarle:** la landing Ecosystem (`products.json`, ancora alla 1.19.2: i suoi link
+> puntano ai file della `v1.19.2`) e www.pixeldebh.it/gioco; la `v1.19.2` va tenuta finché la landing non passa alla
+> 1.20.0. La pagina di Itch.io si fa insieme a Simone (`docs/ITCH.md`).
 
 > **4 dicembre 2026, notte fonda: il progetto è chiuso e la versione è 1.20.0** (package.json, tauri.conf.json,
 > Cargo.toml, Cargo.lock) con il suo log `log/1.20.0.md`. Anche le braccia della rana sono fatte. Simone: «possiamo
