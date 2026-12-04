@@ -277,17 +277,24 @@ const Bomby = ({ state }: { state: State }) => {
   const c = state === 'captured';
   const id = `bm-${state}`;
   const edge = '#101a1f';
-  const domeHi = c ? '#d1b3ff' : '#cfd8dc';
-  const domeMid = c ? '#7c4dff' : '#607d8b';
-  const domeLo = c ? '#2a1466' : '#263238';
+  // Captured, Bomby turns purple all over (dome, mortar, cap, stripes, treads) like the other enemies: with the purple on
+  // the dome alone it hardly looked different (graphics review of 4 Dec 2026).
+  const domeHi = c ? '#e6ccff' : '#cfd8dc';
+  const domeMid = c ? '#9b5cff' : '#607d8b';
+  const domeLo = c ? '#3d1a8c' : '#263238';
+  const barrel = c ? ['#3d1a8c', '#a880ff', '#2a1466'] : ['#263238', '#78909c', '#1c262b'];
+  const cap = c ? '#b04dff' : '#e65100';
+  const capHi = c ? '#e6ccff' : '#ffcc80';
+  const stripe = c ? '#ff6ef0' : '#ffb300';
+  const tread = c ? ['#8c6bd6', '#3d1a8c', '#1a0d40'] : ['#546e7a', '#263238', '#10171a'];
   const eye = state === 'stunned' ? '#ff9100' : '#ff1744';
   return (
     <svg viewBox="0 0 50 50" className="w-full h-full">
       <defs>
         <linearGradient id={`${id}-barrel`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#263238" />
-          <stop offset="0.4" stopColor="#78909c" />
-          <stop offset="1" stopColor="#1c262b" />
+          <stop offset="0" stopColor={barrel[0]} />
+          <stop offset="0.4" stopColor={barrel[1]} />
+          <stop offset="1" stopColor={barrel[2]} />
         </linearGradient>
         <radialGradient id={`${id}-dome`} cx="34%" cy="25%" r="85%">
           <stop offset="0" stopColor={domeHi} />
@@ -295,9 +302,9 @@ const Bomby = ({ state }: { state: State }) => {
           <stop offset="1" stopColor={domeLo} />
         </radialGradient>
         <linearGradient id={`${id}-tread`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#546e7a" />
-          <stop offset="0.5" stopColor="#263238" />
-          <stop offset="1" stopColor="#10171a" />
+          <stop offset="0" stopColor={tread[0]} />
+          <stop offset="0.5" stopColor={tread[1]} />
+          <stop offset="1" stopColor={tread[2]} />
         </linearGradient>
         <radialGradient id={`${id}-eye`} cx="50%" cy="50%" r="50%">
           <stop offset="0" stopColor="#ffffff" />
@@ -316,15 +323,15 @@ const Bomby = ({ state }: { state: State }) => {
       <rect x="18.5" y="5" width="13" height="16" rx="2.6" fill={`url(#${id}-barrel)`} stroke={edge} strokeWidth="1.5" />
       <rect x="21" y="9" width="8" height="1.4" fill="#000" opacity="0.35" />
       <rect x="21" y="13" width="8" height="1.4" fill="#000" opacity="0.35" />
-      <rect x="15.5" y="2.4" width="19" height="5.4" rx="2.4" fill="#e65100" stroke={edge} strokeWidth="1.4" />
-      <rect x="17.5" y="3.2" width="15" height="1.4" rx="0.7" fill="#ffcc80" opacity="0.8" />
+      <rect x="15.5" y="2.4" width="19" height="5.4" rx="2.4" fill={cap} stroke={edge} strokeWidth="1.4" />
+      <rect x="17.5" y="3.2" width="15" height="1.4" rx="0.7" fill={capHi} opacity="0.8" />
       <ellipse cx="25" cy="3.6" rx="5.5" ry="1" fill="#1b0d05" opacity="0.8" />
       {/* the dome */}
       <path d="M 4 38 C 4 14.5, 46 14.5, 46 38 Z" fill={`url(#${id}-dome)`} />
       <g clipPath={`url(#${id}-clip)`}>
         {/* hazard stripes along the base of the dome */}
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => (
-          <polygon key={i} points={`${3 + i * 4.8},38 ${6.4 + i * 4.8},38 ${8.6 + i * 4.8},33.4 ${5.2 + i * 4.8},33.4`} fill="#ffb300" opacity="0.9" />
+          <polygon key={i} points={`${3 + i * 4.8},38 ${6.4 + i * 4.8},38 ${8.6 + i * 4.8},33.4 ${5.2 + i * 4.8},33.4`} fill={stripe} opacity="0.9" />
         ))}
         <path d="M 6 33.4 L 44 33.4" stroke={edge} strokeWidth="0.8" opacity="0.7" />
         {/* a panel seam */}

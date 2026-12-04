@@ -1,7 +1,8 @@
 # Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, verso la 1.20.0)
 
-> **4 dicembre 2026, sera tardi: dalla revisione della grafica sono fatti C1, A1, A3, A5; A2 deciso da Simone: niente
-> contorno intorno a Debh** (stato in cima alla relazione). Restano A4 (scritte più grandi) e il gruppo B; poi il numero 1.20.0 e la bozza della release.
+> **4 dicembre 2026, sera tardi: dalla revisione della grafica sono fatti C1, A1, A3, A5, B5, B7; A2 deciso da Simone:
+> niente contorno intorno a Debh; B3 resta così per scelta** (stato in cima alla relazione). Restano A4 (scritte più
+> grandi), B2, B8 e le decisioni di Simone su B1 e B6; poi il numero 1.20.0 e la bozza della release.
 >
 > **4 dicembre 2026, notte: revisione della grafica fatta, niente corretto ancora.** Relazione in
 > `docs/REVISIONE_GRAFICA_2026-12-04.md`. Nessun difetto rotto; da rifinire soprattutto la leggibilità in gioco: le

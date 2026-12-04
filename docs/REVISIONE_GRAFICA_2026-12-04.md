@@ -3,7 +3,7 @@
 Chiesta da Simone dopo la revisione del codice dello stesso giorno («un controllo di tutto il reparto grafico per vedere
 se qualcosa può essere rifinito»). Si decide insieme cosa fare, un punto per volta.
 
-**Stato (4 dicembre, sera tardi): FATTI C1, A1, A3, A5; A2 deciso (niente contorno)** («inizia secondo logica»). Prove in `tests/graphics.test.ts`
+**Stato (4 dicembre, sera tardi): FATTI C1, A1, A3, A5, B5, B7; A2 deciso (niente contorno); B3 resta così, per scelta** («inizia secondo logica», poi «b5 e b7 ok»). Prove in `tests/graphics.test.ts`
 e `tests/maze.test.ts`. Le foto prima e dopo, a 1280×720 in qualità Alta, sono in `exe/grafica/confronti/`, fuori da git.
 - C1: l'abbassamento automatico della qualità vale solo per la partita in corso (`GameScreen.tsx`).
 - A1: corpo delle piattaforme più chiaro e filo luminoso di 6 px (`renderer/palette.ts`); i muri del labirinto
@@ -14,8 +14,13 @@ e `tests/maze.test.ts`. Le foto prima e dopo, a 1280×720 in qualità Alta, sono
   `clipToViewport = false`, altrimenti viene saltato senza errori.
 - A3: nei livelli più alti dello schermo, la camera sale fino a 120 px sopra il livello (`HUD_SAFE_TOP`).
 - A5: oggetti degli scaffali del caveau più scuri e meno colorati; barre dei boss su una striscia scura.
+- B3: **resta così, per scelta di Simone.** Debh tagliata nella fila del menu era già stata decisa: «a figura intera si
+  sproporzionava, lei microscopica e gli altri a grandezza normale».
+- B5: Bomby catturato diventa viola dappertutto: cupola, cannone, tappo, strisce e cingoli (`services/enemyArt.tsx`).
+- B7: con un solo boss il nome del livello è scritto solo sopra la barra del boss, non più anche in alto a sinistra
+  (`components/Hud.tsx`); nel caveau, dove le barre portano i nomi dei boss, il nome del livello resta in alto.
 
-Restano da fare A4 e tutto il gruppo B; da decidere B1 e B6.
+Restano da fare A4, B2, B8, e se si vuole B4, B9, B10 e C3; da decidere B1 e B6.
 
 ## Come l'ho fatta
 
@@ -91,7 +96,7 @@ viene dopo ha solo uno sfondo sfumato, quindi il passaggio sembra un salto all'i
 un po' scurito, anche dietro il menu. *Lavoro piccolo.*
 
 **B3. Nella fila dei personaggi del menu, Debh è tagliata alle ginocchia**; gli altri cinque sono interi. *Lavoro
-minimo.*
+minimo.* → **Resta così:** scelta già fatta, perché a figura intera Debh diventava minuscola accanto agli altri.
 
 **B4. Due stili vicini.** Debh è disegnata piatta, con linee sottili, stile cartone. Nemici e oggetti sono lucidi, con
 riflessi e sfumature. Accanto ai nemici Debh sembra di un altro gioco. Lo stesso vale, in piccolo, per:
@@ -103,13 +108,13 @@ medio-grande*, perché Debh ha una ventina di pose: è il punto più costoso del
 (CapocciaNelBuio, il boss del livello 12, è l'unico in pixel art: se è un omaggio voluto, va bene così.)
 
 **B5. Bomby «catturato» quasi non cambia.** Gli altri nemici catturati diventano viola per intero; Bomby ha solo una
-fascia viola sottile. *Rimedio:* più viola sulla scocca (`services/enemyArt.tsx`). *Lavoro minimo.*
+fascia viola sottile. *Rimedio:* più viola sulla scocca (`services/enemyArt.tsx`). *Lavoro minimo.* → **Fatto.**
 
 **B6. L'HUD è in inglese anche in italiano**: SCORE, LIVES, STAGE, MAP, TIME REMAINING e i nomi dei livelli. Nei giochi
 arcade è un'abitudine, e può restare; dillo tu.
 
 **B7. Nei livelli dei boss il nome del livello compare due volte**: in alto a sinistra e sopra la barra del boss.
-*Lavoro minimo.*
+*Lavoro minimo.* → **Fatto.**
 
 **B8. Il game over non dice niente della partita**: né il punteggio né il livello raggiunto. Una riga con questi dati
 renderebbe la schermata meno vuota. *Lavoro piccolo.*

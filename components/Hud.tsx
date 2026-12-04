@@ -147,14 +147,17 @@ const Hud: React.FC<HudProps> = React.memo(({
             )}
           </div>
 
-          {/* Bottom Row: Level Title & Vector Map Progress Radar */}
+          {/* Bottom Row: Level Title & Vector Map Progress Radar. With a single boss the title is over its health bar
+              instead, big, so it is not written twice (graphics review of 4 Dec 2026). */}
           <div className="flex items-center space-x-5 pl-1">
-            <p
-              className="text-cyan-300 text-xl font-bold tracking-wider uppercase"
-              style={{ textShadow: '0 0 10px rgba(0, 229, 255, 0.5)' }}
-            >
-              {levelName}
-            </p>
+            {bosses.length !== 1 && (
+              <p
+                className="text-cyan-300 text-xl font-bold tracking-wider uppercase"
+                style={{ textShadow: '0 0 10px rgba(0, 229, 255, 0.5)' }}
+              >
+                {levelName}
+              </p>
+            )}
             {bosses.length === 0 && levelWidth > 2000 && (
               <div className="flex items-center space-x-2">
                 <span className="text-xs text-cyan-400/80 font-bold tracking-widest">MAP</span>
