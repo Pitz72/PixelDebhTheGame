@@ -44,6 +44,8 @@ export const it = {
   'menu.quit': 'ESCI',
   'gameover.retry': 'RIPROVA',
   'gameover.title': 'AL TITOLO',
+  'gameover.level': 'LIVELLO {n} DI {total}',
+  'gameover.levelLoop': 'LIVELLO {n} DI {total} · LOOP {loop}',
   'error.title': 'IL GIOCO SI È FERMATO',
   'error.body':
     'Qualcosa è andato storto e il gioco non può continuare. Punteggi, trofei, impostazioni e la partita salvata all’inizio del livello sono al sicuro.',
@@ -224,7 +226,7 @@ export const it = {
   // Other screens
   'intro.chip': 'IL VIDEOGIOCO UFFICIALE DEL CANALE YOUTUBE',
   'intro.press': 'PREMI UN TASTO O CLICCA PER INIZIARE',
-  'title.chip': 'CANALE YOUTUBE UFFICIALE • VECTOR ARCADE EDITION',
+  'title.chip': 'IL VIDEOGIOCO UFFICIALE DEL CANALE YOUTUBE • VECTOR HD EDITION',
   'highscore.enterInitials': 'INSERISCI LE TUE INIZIALI',
   'highscore.enterKeys1': '[W / S] o [↑ / ↓] per cambiare lettera',
   'highscore.enterKeys2': '[INVIO] per confermare · [←] per tornare alla lettera prima',

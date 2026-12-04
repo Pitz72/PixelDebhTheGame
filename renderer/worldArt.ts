@@ -282,11 +282,22 @@ function industrialFar(p: ThemePalette, rng: Rng): HTMLCanvasElement {
   softBlob(ctx, FAR_W * 0.25, FAR_H, 360, 120, p.neon, 0.28);
   softBlob(ctx, FAR_W * 0.75, FAR_H, 360, 120, '#ff5722', 0.22);
 
-  const things = row(rng, FAR_W, 150, 250, 20);
-  things.forEach(({ x, w }, i) => {
+  // The kinds come in a shuffled order, never the same twice running, with widths and places that vary a lot: in a
+  // fixed tower-stack-tanks beat the refinery looked stamped out (graphics review of 4 Dec 2026, B10).
+  const things = row(rng, FAR_W, 110, 300, 34);
+  let lastKind = -1;
+  const kinds = things.map(() => {
+    let k = Math.floor(rng() * 3);
+    if (k === lastKind) k = (k + 1 + Math.floor(rng() * 2)) % 3;
+    lastKind = k;
+    return k;
+  });
+  const shifts = things.map(({ w }) => range(rng, -w * 0.18, w * 0.18));
+  things.forEach(({ x: slotX, w }, i) => {
+    const x = slotX + shifts[i];
     wrapped(FAR_W, dx => {
       const cx = x + w / 2 + dx;
-      const kind = i % 3;
+      const kind = kinds[i];
       if (kind === 0) {
         // a cooling tower: a hyperbola, wide at the base, pinched at the waist, flared at the lip
         const h = range(rng, 190, 260);
@@ -564,18 +575,23 @@ function industrialNear(p: ThemePalette, rng: Rng): { near: HTMLCanvasElement; l
 
 function etherealFar(p: ThemePalette, rng: Rng): HTMLCanvasElement {
   const [c, ctx] = canvas(FAR_W, FAR_H, ART_SCALE);
-  const slots = row(rng, FAR_W, 190, 300, 30);
+  // Islands of different sizes, with stretches of open sky between them, drawn paler and with a fainter rim than the
+  // platforms: in an even row of look-alikes with a bright rim they passed for platforms (graphics review of 4 Dec 2026, B10).
+  const slots = row(rng, FAR_W, 120, 320, 60);
   // a sea of cloud at the bottom, far behind everything
   for (let i = 0; i < 14; i++) {
     const x = (i / 14) * FAR_W + range(rng, -20, 20);
     wrapped(FAR_W, dx => softBlob(ctx, x + dx, FAR_H - range(rng, 8, 50), range(rng, 120, 220), range(rng, 22, 40), '#9fd8ff', 0.1));
   }
   slots.forEach(({ x, w }, i) => {
-    const cy = range(rng, 70, 190);
+    const skip = rng() < 0.25;
+    const cy = range(rng, 60, 210);
+    const size = range(rng, 0.5, 1);
+    if (skip) return;
     wrapped(FAR_W, dx => {
       const cx = x + w / 2 + dx;
-      const rx = w * 0.46;
-      const depth = range(rng, 60, 110);
+      const rx = w * 0.46 * size;
+      const depth = range(rng, 60, 110) * size;
       // the rock underneath: a ragged cone of stalactites
       ctx.beginPath();
       ctx.moveTo(cx - rx, cy);
@@ -588,34 +604,34 @@ function etherealFar(p: ThemePalette, rng: Rng): HTMLCanvasElement {
       ctx.lineTo(cx + rx, cy);
       ctx.closePath();
       const rock = ctx.createLinearGradient(0, cy, 0, cy + depth);
-      rock.addColorStop(0, mix('#0b1a35', p.skyBot, 0.3));
+      rock.addColorStop(0, mix('#0b1a35', p.skyBot, 0.55));
       rock.addColorStop(1, '#050b1c');
       ctx.fillStyle = rock;
       ctx.fill();
       // the top: a grassy mound with a glowing rim
       ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, 14, 0, Math.PI, 0);
+      ctx.ellipse(cx, cy, rx, 14 * size, 0, Math.PI, 0);
       ctx.lineTo(cx + rx, cy + 6);
       ctx.lineTo(cx - rx, cy + 6);
       ctx.closePath();
       const top = ctx.createLinearGradient(0, cy - 14, 0, cy + 6);
-      top.addColorStop(0, mix('#0c2a4d', p.neon, 0.25));
+      top.addColorStop(0, mix(mix('#0c2a4d', p.neon, 0.12), p.skyBot, 0.35));
       top.addColorStop(1, '#0a1a38');
       ctx.fillStyle = top;
       ctx.fill();
-      ctx.strokeStyle = hexA(p.neon, 0.5);
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = hexA(p.neon, 0.2);
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, 14, 0, Math.PI, 0);
+      ctx.ellipse(cx, cy, rx, 14 * size, 0, Math.PI, 0);
       ctx.stroke();
       // little crystal trees on top
       for (let t = 0; t < 4; t++) {
         const tx = cx + range(rng, -rx * 0.7, rx * 0.7);
-        const th = range(rng, 14, 30);
-        ctx.fillStyle = hexA(i % 2 ? '#b388ff' : p.neon, 0.55);
+        const th = range(rng, 14, 30) * size;
+        ctx.fillStyle = hexA(i % 2 ? '#b388ff' : p.neon, 0.4);
         poly(ctx, [[tx - 3.5, cy - 4], [tx, cy - 4 - th], [tx + 3.5, cy - 4]]);
         ctx.fill();
-        glowDot(ctx, tx, cy - 4 - th, 7, i % 2 ? '#b388ff' : p.neon, 0.5);
+        glowDot(ctx, tx, cy - 4 - th, 7, i % 2 ? '#b388ff' : p.neon, 0.3);
       }
       // a thin waterfall from the edge, fading as it falls
       if (i % 2 === 0) {

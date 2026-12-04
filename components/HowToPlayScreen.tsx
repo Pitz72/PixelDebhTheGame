@@ -67,11 +67,11 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onClose }) => {
         <section className="rounded-2xl border border-cyan-500/30 bg-[#0b0420]/80 px-8 py-4">
           <h3 className="text-lg font-black tracking-[0.25em] text-cyan-300">
             {t('howto.controls.title')}
-            {padConnected && <span className="ml-4 text-sm text-emerald-300">● GAMEPAD</span>}
+            {padConnected && <span className="ml-4 text-base text-emerald-300">● GAMEPAD</span>}
           </h3>
           <table className="mt-2 w-full border-collapse text-left text-xl">
             <thead>
-              <tr className="text-sm tracking-[0.2em] text-gray-400">
+              <tr className="text-base tracking-[0.2em] text-gray-400">
                 <th className="w-[44%] p-px font-bold" />
                 <th className="w-[28%] p-px font-bold">{t('howto.controls.keyboard')}</th>
                 <th className="p-px font-bold">{t('howto.controls.pad')}</th>
@@ -92,7 +92,7 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onClose }) => {
         <div className="grid grid-cols-2 gap-4">
           <section className="rounded-2xl border border-cyan-500/30 bg-[#0b0420]/80 px-8 py-4">
             <h3 className="text-lg font-black tracking-[0.25em] text-cyan-300">{t('howto.items.title')}</h3>
-            <p className="mt-1 text-base text-gray-200">{t('howto.items.collect')}</p>
+            <p className="mt-1 text-lg text-gray-200">{t('howto.items.collect')}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {COLLECTIBLE_TYPES.map(type => (
                 <div key={type} className="h-12 w-12">
@@ -100,7 +100,7 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onClose }) => {
                 </div>
               ))}
             </div>
-            <p className="mt-2 text-base text-gray-200">{t('howto.items.power')}</p>
+            <p className="mt-2 text-lg text-gray-200">{t('howto.items.power')}</p>
             <div className="mt-2 flex gap-2">
               {['speed-boost', 'shield', 'super-throw'].map(type => (
                 <div key={type} className="h-12 w-12">
@@ -124,7 +124,7 @@ const HowToPlayScreen: React.FC<HowToPlayScreenProps> = ({ onClose }) => {
         </div>
       </div>
 
-      <p className="mt-6 text-sm font-bold tracking-widest text-cyan-200">{t('howto.close')}</p>
+      <p className="mt-6 text-lg font-bold tracking-widest text-cyan-200">{t('howto.close')}</p>
     </div>
   );
 };

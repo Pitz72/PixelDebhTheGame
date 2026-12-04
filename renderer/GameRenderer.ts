@@ -210,20 +210,68 @@ class WallView {
   }
 }
 
-/** The floor of the labyrinth: a dark tile with a faint grid, repeated over the whole level. */
+/**
+ * The floor of the labyrinth: a dark tile with a faint grid and, barely visible, the traces and chips of a circuit
+ * board, so the labyrinth is no longer the one bare world (graphics review of 4 Dec 2026, B9). The tile is large
+ * (512) and its traces are laid out at random once, with a fixed seed: the pattern does not repeat at a short beat,
+ * and it stays faint enough not to compete with the walls when reading the corridors.
+ */
 function makeFloorTexture(): Texture {
-  const size = 128;
+  const size = 512;
+  const cell = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const g = canvas.getContext('2d') as CanvasRenderingContext2D;
   g.fillStyle = '#05031a';
   g.fillRect(0, 0, size, size);
+  // the grid of before, one square every 128
   g.strokeStyle = 'rgba(0, 229, 255, 0.07)';
   g.lineWidth = 2;
-  g.strokeRect(1, 1, size - 2, size - 2);
-  g.fillStyle = 'rgba(0, 229, 255, 0.13)';
-  g.fillRect(size / 2 - 2, size / 2 - 2, 4, 4);
+  for (let x = 0; x < size; x += cell) for (let y = 0; y < size; y += cell) g.strokeRect(x + 1, y + 1, cell - 2, cell - 2);
+  let seed = 1234567;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const at = (lo: number, hi: number) => lo + Math.floor(rnd() * ((hi - lo) / 16 + 1)) * 16;
+  // chips: dark rectangles with a faint edge
+  for (let i = 0; i < 5; i++) {
+    const w = at(48, 112);
+    const h = at(32, 80);
+    const x = at(24, size - 24 - w);
+    const y = at(24, size - 24 - h);
+    g.fillStyle = 'rgba(124, 77, 255, 0.05)';
+    g.fillRect(x, y, w, h);
+    g.strokeStyle = 'rgba(124, 77, 255, 0.14)';
+    g.lineWidth = 1.5;
+    g.strokeRect(x, y, w, h);
+  }
+  // traces: a straight run, a 45 degree bend, another run, and a pad at each end; kept inside the tile, so the
+  // tile joins its neighbours without a seam
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  for (let i = 0; i < 16; i++) {
+    const x0 = at(32, size - 32);
+    const y0 = at(32, size - 32);
+    const horizontal = rnd() < 0.5;
+    const run1 = at(32, 128) * (rnd() < 0.5 ? -1 : 1);
+    const bend = at(16, 64) * (rnd() < 0.5 ? -1 : 1);
+    const run2 = at(16, 96) * Math.sign(run1);
+    const pts = horizontal
+      ? [[x0, y0], [x0 + run1, y0], [x0 + run1 + Math.sign(run1) * Math.abs(bend), y0 + bend], [x0 + run1 + Math.sign(run1) * Math.abs(bend) + run2, y0 + bend]]
+      : [[x0, y0], [x0, y0 + run1], [x0 + bend, y0 + run1 + Math.sign(run1) * Math.abs(bend)], [x0 + bend, y0 + run1 + Math.sign(run1) * Math.abs(bend) + run2]];
+    if (pts.some(([x, y]) => x < 12 || y < 12 || x > size - 12 || y > size - 12)) continue;
+    g.strokeStyle = 'rgba(124, 77, 255, 0.16)';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (const [x, y] of pts.slice(1)) g.lineTo(x, y);
+    g.stroke();
+    g.fillStyle = 'rgba(0, 229, 255, 0.2)';
+    for (const [x, y] of [pts[0], pts[3]]) {
+      g.beginPath();
+      g.arc(x, y, 3.5, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
   return Texture.from(canvas);
 }
 

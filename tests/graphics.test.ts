@@ -4,6 +4,12 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PALETTES } from '../renderer/palette';
 import { EnemySprite } from '../services/assetService';
+import GameoverScreen from '../components/GameoverScreen';
+import { FrogDefs, FrogLegShape } from '../components/bosses/FrogArt';
+import { ChickenEyeBossArt, EYE_REST } from '../components/bosses/ChickenEyeArt';
+import { setLanguage } from '../services/i18n';
+import { it as itTexts } from '../locales/it';
+import { en as enTexts } from '../locales/en';
 
 // The fixes of the graphics review of 4 December 2026 (docs/REVISIONE_GRAFICA_2026-12-04.md).
 
@@ -67,5 +73,84 @@ describe('graphics review of 4 December 2026', () => {
     const hud = readFileSync('components/Hud.tsx', 'utf8');
     expect(hud).toMatch(/\{bosses\.length !== 1 && \(\s*<p[\s\S]*?\{levelName\}\s*<\/p>\s*\)\}/);
     expect(hud).toMatch(/\{many \? BOSS_NAME\[boss\.type\] : levelName\}/);
+  });
+  it('B1: one subtitle everywhere, "Vector HD Edition", and the same line about the YouTube channel', () => {
+    for (const texts of [itTexts, enTexts] as Record<string, string>[]) {
+      expect(texts['title.chip']).toContain('VECTOR HD EDITION');
+      expect(texts['title.chip'].startsWith(texts['intro.chip'])).toBe(true);
+    }
+    expect(readFileSync('components/PixelArcadeIntro.tsx', 'utf8')).toContain('VECTOR HD EDITION');
+    expect(readFileSync('index.html', 'utf8')).toContain('Vector HD Edition');
+    for (const file of ['locales/it.ts', 'locales/en.ts', 'index.html', 'components/PixelArcadeIntro.tsx']) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(/arcade edition|hd vector edition/i);
+    }
+  });
+
+  it('B2: the menu has the landscape of the "press a key" screen, darker and still', () => {
+    expect(readFileSync('components/PixelArcadeIntro.tsx', 'utf8')).toMatch(/<SynthBackdrop \/>/);
+    expect(readFileSync('components/StartScreen.tsx', 'utf8')).toMatch(/<SynthBackdrop still dim=\{0\.\d+\} \/>/);
+  });
+
+  it('B4: the frog has full, shaded legs and the closed eye of the hen has light and shadow', () => {
+    const leg = renderToStaticMarkup(React.createElement('svg', null, React.createElement(FrogDefs), React.createElement(FrogLegShape)));
+    expect(leg).toContain('url(#fg-round)');
+    expect(leg).toContain('<ellipse');
+    const closed = renderToStaticMarkup(React.createElement(ChickenEyeBossArt, { pose: { ...EYE_REST, blink: true } }));
+    expect(closed).toContain('url(#ce-lid)');
+    expect(closed).not.toContain('fill="#d9a066"');
+  });
+
+  it('B8: the game over screen shows the score and the level reached', () => {
+    setLanguage('it');
+    const html = renderToStaticMarkup(React.createElement(GameoverScreen, { score: 12450, level: 6, loop: 1, onRestart: () => {}, onTitle: () => {} }));
+    expect(html).toContain('00012450');
+    expect(html).toContain('LIVELLO 6 DI 14');
+    const later = renderToStaticMarkup(React.createElement(GameoverScreen, { score: 1, level: 3, loop: 2, onRestart: () => {}, onTitle: () => {} }));
+    expect(later).toContain('LOOP 2');
+  });
+
+  it('B9: the floor of the labyrinth is a large tile with a faint circuit board on it', () => {
+    const renderer = readFileSync('renderer/GameRenderer.ts', 'utf8');
+    const floor = renderer.match(/function makeFloorTexture\(\)[\s\S]*?\n\}/)?.[0] ?? '';
+    expect(floor).toMatch(/const size = 512;/);
+    expect(floor).toMatch(/traces/);
+    // faint: no stroke or fill of the pattern above a fifth of opacity
+    const alphas = Array.from(floor.matchAll(/rgba\(\d+, \d+, \d+, (0\.\d+)\)/g)).map(m => Number(m[1]));
+    expect(alphas.length).toBeGreaterThan(3);
+    for (const a of alphas) expect(a).toBeLessThanOrEqual(0.2);
+  });
+
+  it('B10: the refinery does not follow a fixed beat, and the far islands are paler than the platforms', () => {
+    const art = readFileSync('renderer/worldArt.ts', 'utf8');
+    const refinery = art.match(/function industrialFar[\s\S]*?\n\}/)?.[0] ?? '';
+    expect(refinery).not.toMatch(/i % 3/);
+    expect(refinery).toMatch(/kinds\[i\]/);
+    const islands = art.match(/function etherealFar[\s\S]*?\n\}/)?.[0] ?? '';
+    expect(islands).toMatch(/hexA\(p\.neon, 0\.2\)/);
+    expect(islands).toMatch(/size = range\(rng, 0\.5, 1\)/);
+  });
+
+  it("the red bosses' world has lighter platforms than before (decided by Simone)", () => {
+    expect(contrast(PALETTES.boss.platformTop, PALETTES.boss.skyBot)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('A4: no text of the game screens is smaller than 16 points, and the options are at 24', () => {
+    const screens = [
+      'components/Hud.tsx', 'components/StartScreen.tsx', 'components/PixelArcadeIntro.tsx', 'components/CreditLine.tsx',
+      'components/OptionsScreen.tsx', 'components/HowToPlayScreen.tsx', 'components/CreditsScreen.tsx',
+      'components/LevelSelectScreen.tsx', 'components/TrophyScreen.tsx', 'components/HighscoreScreen.tsx',
+      'components/AiNotice.tsx', 'components/TrophyToast.tsx', 'components/GameoverScreen.tsx',
+      'components/TournamentBanner.tsx', 'components/UpdateBanner.tsx',
+    ];
+    for (const file of screens) expect(readFileSync(file, 'utf8'), file).not.toMatch(/text-(xs|sm)|text-\[(\d|1[0-5])px\]/);
+    const options = readFileSync('components/OptionsScreen.tsx', 'utf8');
+    expect(options).toMatch(/w-\[700px\] whitespace-nowrap text-2xl/);
+    expect(options).not.toMatch(/text-lg font-black/);
+  });
+
+  it('C3: the dev page of the screens loads the fonts of the game', () => {
+    const sheet = readFileSync('services/uiSheet.tsx', 'utf8');
+    expect(sheet).toContain("import '@fontsource-variable/orbitron';");
+    expect(sheet).toContain("import '@fontsource/press-start-2p';");
   });
 });

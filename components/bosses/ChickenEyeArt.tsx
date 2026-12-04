@@ -27,6 +27,12 @@ export const EyeDefs: React.FC = () => (
       <stop offset="0%" stopColor="#241446" />
       <stop offset="100%" stopColor="#05020c" />
     </radialGradient>
+    {/* the closed lid: skin lit from the top left, darker towards the edge, like the glossy eye under it */}
+    <radialGradient id="ce-lid" cx="40%" cy="30%" r="78%">
+      <stop offset="0%" stopColor="#f6cf9a" />
+      <stop offset="55%" stopColor="#d9a066" />
+      <stop offset="100%" stopColor="#94592b" />
+    </radialGradient>
     <clipPath id="ce-eye-clip">
       <ellipse cx="120" cy="120" rx="104" ry="90" />
     </clipPath>
@@ -147,7 +153,11 @@ export const ChickenEyeBossArt: React.FC<{ pose?: EyePose; hit?: boolean; hideHe
       {/* a closed eye: the lid comes down over everything but the glass */}
       {pose.blink && (
         <g>
-          <ellipse cx="120" cy="120" rx="106" ry="92" fill="#d9a066" stroke={OUT} strokeWidth="5" />
+          {/* light and shadow on the lid, so it is no longer a flat disc (graphics review of 4 Dec 2026, B4) */}
+          <ellipse cx="120" cy="120" rx="106" ry="92" fill="url(#ce-lid)" stroke={OUT} strokeWidth="5" />
+          <path d="M 22 124 C 70 158, 170 158, 218 124 L 230 230 L 10 230 Z" fill="#5a3214" opacity="0.28" clipPath="url(#ce-eye-clip)" />
+          <path d="M 30 116 C 74 146, 166 146, 210 116" fill="none" stroke="#ffe7c4" strokeWidth="5" strokeLinecap="round" opacity="0.45" />
+          <path d="M 62 52 C 92 36, 148 36, 178 52" fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" opacity="0.32" />
           <path d="M 22 124 C 70 158, 170 158, 218 124" fill="none" stroke={OUT} strokeWidth="4.4" strokeLinecap="round" />
           <g stroke={OUT} strokeWidth="3" strokeLinecap="round">
             <path d="M 46 140 L 36 152 M 74 150 L 68 164 M 104 155 L 102 170 M 136 155 L 138 170 M 166 150 L 172 164 M 194 140 L 204 152" />

@@ -326,7 +326,7 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
       className="absolute inset-0 z-70 flex items-center justify-center bg-[#050114] text-white"
       onClick={e => e.stopPropagation()}
     >
-      <div className="w-[1180px] rounded-3xl border-2 border-cyan-400/60 bg-[#0b0420] px-10 py-8 shadow-[0_0_45px_rgba(0,229,255,0.25)]">
+      <div className="w-[1440px] rounded-3xl border-2 border-cyan-400/60 bg-[#0b0420] px-10 py-8 shadow-[0_0_45px_rgba(0,229,255,0.25)]">
         <h2 className="mb-5 text-center text-5xl font-black tracking-widest text-cyan-300" style={{ textShadow: '0 0 20px #00e5ff' }}>
           {t('options.title')}
         </h2>
@@ -337,7 +337,7 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
             <button
               key={id}
               onClick={() => { setTab(i); setRow(0); }}
-              className={`rounded-xl px-5 py-2 text-lg font-black tracking-widest ${
+              className={`rounded-xl px-5 py-2 text-xl font-black tracking-widest ${
                 i === tab ? 'bg-cyan-400/25 text-yellow-300 border border-yellow-300/70' : 'border border-transparent text-cyan-200/80 hover:text-white'
               }`}
             >
@@ -357,7 +357,7 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
                   active ? 'border-yellow-300 bg-white/10' : 'border-transparent bg-white/5'
                 }`}
               >
-                <span className={`w-[470px] whitespace-nowrap text-lg font-bold tracking-wider ${active ? 'text-yellow-300' : 'text-cyan-200'}`}>
+                <span className={`w-[700px] whitespace-nowrap text-2xl font-bold tracking-wider ${active ? 'text-yellow-300' : 'text-cyan-200'}`}>
                   {r.label}
                 </span>
                 {r.kind === 'slider' && (
@@ -372,13 +372,13 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
                       className="h-2 flex-1 cursor-pointer accent-cyan-400"
                       aria-label={r.label}
                     />
-                    <span className="w-14 text-right font-mono text-lg">{r.value}%</span>
+                    <span className="w-20 text-right font-mono text-2xl">{r.value}%</span>
                   </>
                 )}
                 {r.kind === 'toggle' && (
                   <button
                     onClick={() => r.set(!r.value)}
-                    className={`rounded-lg border-2 px-6 py-0.5 text-lg font-black tracking-widest ${
+                    className={`rounded-lg border-2 px-6 py-0.5 text-2xl font-black tracking-widest ${
                       r.value ? 'border-cyan-400 text-cyan-300' : 'border-pink-400 text-pink-300'
                     }`}
                   >
@@ -391,7 +391,7 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
                       <button
                         key={o.value}
                         onClick={() => r.set(o.value)}
-                        className={`rounded-lg border-2 px-5 py-0.5 text-lg font-black tracking-widest ${
+                        className={`rounded-lg border-2 px-5 py-0.5 text-2xl font-black tracking-widest ${
                           o.value === r.value ? 'border-yellow-300 bg-yellow-300/15 text-yellow-300' : 'border-white/20 text-gray-300 hover:text-white'
                         }`}
                       >
@@ -401,7 +401,7 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
                   </div>
                 )}
                 {r.kind === 'action' && (
-                  <button onClick={r.run} className="rounded-lg border-2 border-cyan-400 px-6 py-0.5 text-lg font-black tracking-widest text-cyan-300">
+                  <button onClick={r.run} className="rounded-lg border-2 border-cyan-400 px-6 py-0.5 text-2xl font-black tracking-widest text-cyan-300">
                     ↵
                   </button>
                 )}
@@ -415,7 +415,7 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
                         <button
                           key={sl}
                           onClick={() => { setRow(i + 1); setSlot(sl as 0 | 1); setListening({ control: r.control, slot: sl as 0 | 1 }); }}
-                          className={`min-w-[130px] rounded-lg border-2 px-4 py-0.5 text-lg font-black tracking-widest ${
+                          className={`min-w-[150px] rounded-lg border-2 px-4 py-0.5 text-2xl font-black tracking-widest ${
                             isListening
                               ? 'border-pink-400 bg-pink-500/20 text-pink-200 animate-pulse'
                               : isSlot
@@ -434,14 +434,14 @@ const OptionsScreen: React.FC<OptionsScreenProps> = ({ onClose }) => {
           })}
 
           {TABS[tab] === 'controls' && (
-            <p className="px-2 pt-2 text-sm leading-relaxed text-gray-300">{t('options.ctrl.pad')}</p>
+            <p className="px-2 pt-2 text-lg leading-relaxed text-gray-300">{t('options.ctrl.pad')}</p>
           )}
         </div>
 
-        <p className={`mt-3 h-6 text-center text-sm font-bold tracking-wider ${message || listening ? 'text-pink-300' : 'text-gray-400'}`}>
+        <p className={`mt-3 min-h-14 text-center text-lg leading-snug font-bold tracking-wide ${message || listening ? 'text-pink-300' : 'text-gray-400'}`}>
           {listening ? message ?? t('options.ctrl.listening') : message ?? focusedRow?.help ?? (TABS[tab] === 'controls' ? t('options.ctrl.help') : '')}
         </p>
-        <p className="mt-2 text-center text-sm text-gray-300">{t('options.hint')}</p>
+        <p className="mt-2 text-center text-lg text-gray-300">{t('options.hint')}</p>
       </div>
       {consent && (
         <TournamentConsent

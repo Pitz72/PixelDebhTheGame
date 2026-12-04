@@ -35,6 +35,8 @@ export const en: Record<TextKey, string> = {
   'menu.quit': 'QUIT',
   'gameover.retry': 'TRY AGAIN',
   'gameover.title': 'TO THE TITLE',
+  'gameover.level': 'LEVEL {n} OF {total}',
+  'gameover.levelLoop': 'LEVEL {n} OF {total} · LOOP {loop}',
   'error.title': 'THE GAME HAS STOPPED',
   'error.body':
     'Something went wrong and the game cannot go on. Scores, trophies, settings and the game saved at the start of the level are safe.',
@@ -209,7 +211,7 @@ export const en: Record<TextKey, string> = {
 
   'intro.chip': 'THE OFFICIAL VIDEO GAME OF THE YOUTUBE CHANNEL',
   'intro.press': 'PRESS A KEY OR CLICK TO START',
-  'title.chip': 'OFFICIAL YOUTUBE CHANNEL • VECTOR ARCADE EDITION',
+  'title.chip': 'THE OFFICIAL VIDEO GAME OF THE YOUTUBE CHANNEL • VECTOR HD EDITION',
   'highscore.enterInitials': 'ENTER YOUR INITIALS',
   'highscore.enterKeys1': '[W / S] or [↑ / ↓] to change the letter',
   'highscore.enterKeys2': '[ENTER] to confirm · [←] to go back a letter',

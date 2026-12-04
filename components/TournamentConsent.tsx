@@ -230,10 +230,10 @@ const TournamentConsent: React.FC<TournamentConsentProps> = ({ onDone, onCancel 
           })}
         </div>
 
-        <p className={`mt-3 h-6 text-center text-sm font-bold tracking-wider ${message ? 'text-pink-300' : 'text-gray-400'}`}>
+        <p className={`mt-3 min-h-7 text-center text-lg leading-snug font-bold tracking-wide ${message ? 'text-pink-300' : 'text-gray-400'}`}>
           {message ?? help[ROWS[row]] ?? ''}
         </p>
-        <p className="mt-2 text-center text-sm text-gray-300">{editing ? t('tournament.hintEdit') : t('tournament.hint')}</p>
+        <p className="mt-2 text-center text-lg text-gray-300">{editing ? t('tournament.hintEdit') : t('tournament.hint')}</p>
       </div>
     </div>
   );

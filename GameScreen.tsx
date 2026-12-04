@@ -238,6 +238,11 @@ const GameScreen: React.FC<GameScreenProps> = ({
         w.player.vx = 0;
         w.player.vy = 0;
       },
+      /** Sets the lives (to reach the game over screen quickly). */
+      lives: (n: number) => {
+        cheatedRef.current = true;
+        w.lives = n;
+      },
       /** Brings every boss down to at most this much life (to reach the end of a fight quickly). */
       bossHp: (n: number) => {
         cheatedRef.current = true;
@@ -736,7 +741,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
               onBack={() => setPausedRef.current(false)}
             />
           )}
-          <p className="mt-10 text-sm text-gray-300">{t('pause.keys')}</p>
+          <p className="mt-10 text-xl text-gray-300">{t('pause.keys')}</p>
           {import.meta.env.DEV && (
             <p className="mt-2 text-sm text-gray-400">
               DEBUG: <strong className="text-cyan-400">[L]</strong> skip level •{' '}

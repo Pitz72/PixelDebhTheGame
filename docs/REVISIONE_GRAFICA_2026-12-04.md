@@ -3,7 +3,7 @@
 Chiesta da Simone dopo la revisione del codice dello stesso giorno («un controllo di tutto il reparto grafico per vedere
 se qualcosa può essere rifinito»). Si decide insieme cosa fare, un punto per volta.
 
-**Stato (4 dicembre, sera tardi): FATTI C1, A1, A3, A5, B5, B7; A2 deciso (niente contorno); B3 resta così, per scelta** («inizia secondo logica», poi «b5 e b7 ok»). Prove in `tests/graphics.test.ts`
+**Stato (4 dicembre, notte): la revisione è chiusa. FATTI C1, C3, A1, A3, A4, A5, B1, B2, B4 (solo rana e gallina), B5, B7, B8, B9, B10 e le piattaforme del mondo rosso; decisi A2 (niente contorno), B3 (resta così) e B6 (l'HUD resta in inglese)** («inizia secondo logica», «b5 e b7 ok», poi le risposte al questionario: «facciamo tutto insieme e fammi domande a questionario su tutto quello che devo decidere»). Prove in `tests/graphics.test.ts`
 e `tests/maze.test.ts`. Le foto prima e dopo, a 1280×720 in qualità Alta, sono in `exe/grafica/confronti/`, fuori da git.
 - C1: l'abbassamento automatico della qualità vale solo per la partita in corso (`GameScreen.tsx`).
 - A1: corpo delle piattaforme più chiaro e filo luminoso di 6 px (`renderer/palette.ts`); i muri del labirinto
@@ -20,7 +20,32 @@ e `tests/maze.test.ts`. Le foto prima e dopo, a 1280×720 in qualità Alta, sono
 - B7: con un solo boss il nome del livello è scritto solo sopra la barra del boss, non più anche in alto a sinistra
   (`components/Hud.tsx`); nel caveau, dove le barre portano i nomi dei boss, il nome del livello resta in alto.
 
-Restano da fare A4, B2, B8, e se si vuole B4, B9, B10 e C3; da decidere B1 e B6.
+Le decisioni del questionario (4 dicembre, notte):
+- B1: **«Vector HD Edition»** e **«Il videogioco ufficiale del canale YouTube»** ovunque (schermata iniziale, menu,
+  descrizione della pagina web).
+- B6: **l'HUD resta in inglese**, come nei giochi arcade.
+- A4: **scritte più grandi per tutti**, senza interruttore.
+- B4: **solo rana e gallina**; lo stile di Debh resta com'è. Le braccia della rana restano sottili: le zampe sì, piene.
+- B9 sì (sfondo appena visibile), B10 sì, piattaforme del mondo rosso più chiare sì.
+
+Fatto il 4 dicembre, notte (foto prima e dopo in `exe/grafica/confronti/`, nomi `a4-*`, `b1-*`, `b2-*`, `b4-*`, `b8-*`,
+`b9-*`, `b10-*`, `mondo-rosso.png`):
+- A4: nessuna scritta delle schermate del gioco è più sotto i 16 punti. Opzioni a 24 punti, con il riquadro più largo
+  (1440); etichette dell'HUD, nomi sotto i personaggi del menu, numero di versione, riga dei tasti in pausa, crediti,
+  trofei, istruzioni e avvisi ingranditi. Una prova controlla che non tornino `text-xs` e `text-sm`.
+- B1: il sottotitolo del menu ora è quello della schermata iniziale (`locales/`, `index.html`).
+- B2: il paesaggio della schermata iniziale è un componente unico (`components/SynthBackdrop.tsx`); il menu lo usa più
+  scuro e con la griglia ferma.
+- B4: zampe della rana tonde, con luce e ombra (`components/bosses/FrogArt.tsx`); palpebra della gallina sfumata, con
+  un riflesso e la parte bassa in ombra (`components/bosses/ChickenEyeArt.tsx`).
+- B8: il game over mostra il punteggio e «LIVELLO n DI 14» (con il LOOP dal secondo in poi).
+- B9: il fondo del labirinto è una piastrella grande (512) con le piste di un circuito stampato, tenui
+  (`makeFloorTexture` in `renderer/GameRenderer.ts`).
+- B10: nella raffineria torri, ciminiere e serbatoi in ordine sparso e di larghezze diverse; nel cielo isole lontane di
+  grandezze diverse, con tratti di cielo vuoto, più sbiadite e con il bordo più tenue (`renderer/worldArt.ts`).
+- Mondo rosso: piattaforme più chiare (`renderer/palette.ts`).
+- C3: la pagina di prova delle schermate carica i caratteri del gioco (`services/uiSheet.tsx`).
+- Per le foto: la sonda di prova ha un comando in più, `lives(n)`, per arrivare in fretta al game over.
 
 ## Come l'ho fatta
 
@@ -75,7 +100,7 @@ quindi non cambia il gioco né il torneo. *Lavoro piccolo.*
 In una finestra di 1280×720 la scena si rimpicciolisce: 18 punti diventano 12 pixel, e 12 punti diventano 8 pixel, che
 quasi non si leggono.
 *Rimedio:* minimo 16-18 punti per le etichette dell'HUD, 22-24 per le voci dei menu. In più, volendo, un interruttore
-«Testo grande» in Accessibilità. *Lavoro medio* (tante schermate, ma modifiche semplici).
+«Testo grande» in Accessibilità. *Lavoro medio* (tante schermate, ma modifiche semplici). → **Fatto, per tutti.**
 
 **A5. Il caveau finale è affollato.** Gli scaffali dietro i tre boss sono pieni degli stessi oggetti da collezione del
 gioco, giganti. Il codice li scurisce del 52%, ma restano molto presenti, e sembrano oggetti da raccogliere. A questo si
@@ -86,14 +111,14 @@ barre dei boss stanno uno sopra l'altro, e i nomi dei boss si leggono male sopra
 
 ## B. Coerenza e rifinitura
 
-**B1. Due sottotitoli diversi.** La schermata «Premi un tasto» dice «Il videogioco ufficiale del canale YouTube» e
+**B1. Due sottotitoli diversi.** → **Fatto: «Vector HD Edition» ovunque.** La schermata «Premi un tasto» dice «Il videogioco ufficiale del canale YouTube» e
 «Retro-Rescue! · Vector **HD** Edition». Il menu subito dopo dice «Canale YouTube ufficiale · Vector **Arcade** Edition».
 Il titolo della pagina web dice «Vector HD Edition». Conviene sceglierne uno, prima di fare le schermate per Itch.io.
 *Lavoro minimo* (testi in `locales/` e `components/PixelArcadeIntro.tsx`).
 
 **B2. Il menu perde il paesaggio.** La schermata «Premi un tasto» ha le montagne al neon, la griglia e il sole; il menu che
 viene dopo ha solo uno sfondo sfumato, quindi il passaggio sembra un salto all'indietro. *Rimedio:* lo stesso paesaggio,
-un po' scurito, anche dietro il menu. *Lavoro piccolo.*
+un po' scurito, anche dietro il menu. *Lavoro piccolo.* → **Fatto.**
 
 **B3. Nella fila dei personaggi del menu, Debh è tagliata alle ginocchia**; gli altri cinque sono interi. *Lavoro
 minimo.* → **Resta così:** scelta già fatta, perché a figura intera Debh diventava minuscola accanto agli altri.
@@ -104,26 +129,27 @@ riflessi e sfumature. Accanto ai nemici Debh sembra di un altro gioco. Lo stesso
 - l'occhio chiuso del boss della gallina, un disco color pelle senza ombre.
 
 *Rimedio:* un'ombra e una luce sulla maglietta, sui capelli e sulla pelle di Debh, e zampe più piene per la rana. *Lavoro
-medio-grande*, perché Debh ha una ventina di pose: è il punto più costoso della lista.
+medio-grande*, perché Debh ha una ventina di pose: è il punto più costoso della lista. → **Fatto solo per rana e
+gallina, per scelta di Simone; Debh resta com'è.**
 (CapocciaNelBuio, il boss del livello 12, è l'unico in pixel art: se è un omaggio voluto, va bene così.)
 
 **B5. Bomby «catturato» quasi non cambia.** Gli altri nemici catturati diventano viola per intero; Bomby ha solo una
 fascia viola sottile. *Rimedio:* più viola sulla scocca (`services/enemyArt.tsx`). *Lavoro minimo.* → **Fatto.**
 
 **B6. L'HUD è in inglese anche in italiano**: SCORE, LIVES, STAGE, MAP, TIME REMAINING e i nomi dei livelli. Nei giochi
-arcade è un'abitudine, e può restare; dillo tu.
+arcade è un'abitudine, e può restare; dillo tu. → **Resta in inglese, per scelta di Simone.**
 
 **B7. Nei livelli dei boss il nome del livello compare due volte**: in alto a sinistra e sopra la barra del boss.
 *Lavoro minimo.* → **Fatto.**
 
 **B8. Il game over non dice niente della partita**: né il punteggio né il livello raggiunto. Una riga con questi dati
-renderebbe la schermata meno vuota. *Lavoro piccolo.*
+renderebbe la schermata meno vuota. *Lavoro piccolo.* → **Fatto.**
 
 **B9. Il labirinto è spoglio**: fondo blu scuro e muri blu, senza niente dietro. Aiuta a leggere i corridoi, ma rispetto
-agli altri mondi è povero. Basterebbe uno sfondo appena visibile. *Facoltativo.*
+agli altri mondi è povero. Basterebbe uno sfondo appena visibile. *Facoltativo.* → **Fatto.**
 
 **B10. Ripetizioni negli sfondi.** Le isole del mondo del cielo e le torri della raffineria si ripetono a distanze
-uguali, e le isole sullo sfondo somigliano a piattaforme vere. *Facoltativo.*
+uguali, e le isole sullo sfondo somigliano a piattaforme vere. *Facoltativo.* → **Fatto.**
 
 ## C. Tecnica
 
@@ -145,7 +171,7 @@ la scheda video. È una scelta sensata, e la lascerei così.
 
 **C3. La pagina di prova del menu (`ui-sheet.html`) non carica il carattere del gioco** e mostra le scritte con un altro
 carattere: chi la usa per un controllo viene ingannato. Nel gioco vero il carattere c'è. *Lavoro minimo*, solo per lo
-sviluppo.
+sviluppo. → **Fatto.**
 
 ## Cosa non serve toccare
 

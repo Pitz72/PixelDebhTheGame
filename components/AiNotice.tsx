@@ -62,7 +62,7 @@ const AiNotice: React.FC<AiNoticeProps> = ({ onDone }) => {
       />
 
       <div className="z-10 flex flex-col items-center transition-opacity duration-700" style={{ opacity: visible ? 1 : 0 }}>
-        <span className="inline-block px-4 py-1 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-300 text-sm font-bold tracking-[0.3em] mb-5">
+        <span className="inline-block px-4 py-1 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-300 text-base font-bold tracking-[0.3em] mb-5">
           {t('notice.chip')}
         </span>
         <h1
@@ -82,7 +82,7 @@ const AiNotice: React.FC<AiNoticeProps> = ({ onDone }) => {
           {t('notice.greeting')}
         </p>
         <p className="mt-6 text-xl font-bold text-cyan-200/90 tracking-[0.25em] animate-blink">{t('notice.continue')}</p>
-        <p className="mt-6 text-sm font-bold tracking-[0.3em] text-gray-400 uppercase">{t('credit.by')}</p>
+        <p className="mt-6 text-base font-bold tracking-[0.3em] text-gray-400 uppercase">{t('credit.by')}</p>
       </div>
     </div>
   );

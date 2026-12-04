@@ -40,8 +40,8 @@ const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({ onClose, onPlay }
         onSelect={id => onPlay(Number(id))}
         onBack={onClose}
       />
-      <p className="mt-4 max-w-[1100px] text-center text-base text-gray-300">{t('levels.note')}</p>
-      <p className="mt-2 text-sm font-bold tracking-widest text-cyan-200">{t('levels.close')}</p>
+      <p className="mt-4 max-w-[1100px] text-center text-lg text-gray-300">{t('levels.note')}</p>
+      <p className="mt-2 text-lg font-bold tracking-widest text-cyan-200">{t('levels.close')}</p>
     </div>
   );
 };

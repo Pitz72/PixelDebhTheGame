@@ -11,9 +11,9 @@ const CreditLine: React.FC<CreditLineProps> = ({ version = false }) => {
   useLanguage();
   return (
     <div className="absolute bottom-3 left-0 right-0 text-center z-20 pointer-events-none">
-      <div className="text-orange-300/90 text-sm font-extrabold tracking-[0.28em] uppercase">{t('credit.by')}</div>
+      <div className="text-orange-300/90 text-base font-extrabold tracking-[0.28em] uppercase">{t('credit.by')}</div>
       {version && (
-        <div className="text-cyan-300/60 text-xs tracking-widest font-bold mt-1">V.{__APP_VERSION__}</div>
+        <div className="text-cyan-300/70 text-base tracking-widest font-bold mt-1">V.{__APP_VERSION__}</div>
       )}
     </div>
   );

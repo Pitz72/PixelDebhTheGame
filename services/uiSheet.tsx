@@ -8,6 +8,8 @@
  * `&torneo=on`, `&stato=aperto` or `&stato=in_arrivo` makes up an answer of the site (the banner on the title), and
  * `&avviso=good|info|bad` shows the message after a game.
  */
+import '@fontsource-variable/orbitron';
+import '@fontsource/press-start-2p';
 import type { ReactElement } from 'react';
 import ReactDOM from 'react-dom/client';
 import StartScreen from '../components/StartScreen';
@@ -69,7 +71,7 @@ const screens: Record<string, ReactElement> = {
   trophies: <TrophyScreen onClose={noop} />,
   options: <OptionsScreen onClose={noop} />,
   highscore: <HighscoreScreen onStart={noop} />,
-  gameover: <GameoverScreen onRestart={noop} onTitle={noop} />,
+  gameover: <GameoverScreen score={12450} level={6} loop={1} onRestart={noop} onTitle={noop} />,
   completed: <CompletedScreen score={123456} loopCount={2} onNextLoop={noop} onBank={noop} />,
   enterscore: <EnterHighscoreScreen score={98765} onHighscoreEntered={noop} />,
   levels: <LevelSelectScreen onClose={noop} onPlay={noop} />,

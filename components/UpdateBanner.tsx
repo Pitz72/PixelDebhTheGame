@@ -52,7 +52,7 @@ const UpdateBanner: React.FC<UpdateBannerProps> = ({ update, status, error, prog
         <p className="text-lg font-black tracking-wider text-emerald-300">
           {status === 'failed' ? t('update.failed', { error: error ?? '' }) : t('update.available', { version: update.version })}
         </p>
-        <p className="text-sm font-bold tracking-[0.2em] text-yellow-300">{action}</p>
+        <p className="text-base font-bold tracking-[0.2em] text-yellow-300">{action}</p>
       </div>
     </div>
   );

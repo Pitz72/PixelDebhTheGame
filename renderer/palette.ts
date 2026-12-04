@@ -94,8 +94,10 @@ export const PALETTES: Record<MusicTheme, ThemePalette> = {
     mountain: '#1a020c',
     neon: '#ff1744',
     neonHex: 0xff1744,
-    platformTop: '#963352',
-    platformBot: '#5a1430',
+    // lighter than the other worlds need: the dim red light of the bosses' world darkens them more (graphics
+    // review of 4 Dec 2026, decided by Simone)
+    platformTop: '#c4496e',
+    platformBot: '#7e2346',
     wallTop: '#3b0a1e',
     wallBot: '#1a030c',
     rail: '#ff1744',

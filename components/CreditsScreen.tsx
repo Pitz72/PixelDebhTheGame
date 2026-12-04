@@ -62,23 +62,23 @@ const CreditsScreen: React.FC<CreditsScreenProps> = ({ onClose }) => {
       <p className="mt-3 text-3xl font-black tracking-wider text-white" style={{ textShadow: '0 0 20px #00e5ff' }}>
         PixelDebh: Retro-Rescue!
       </p>
-      <p className="mt-1 text-sm font-bold tracking-[0.25em] text-orange-300">{t('credits.channel')}</p>
+      <p className="mt-1 text-base font-bold tracking-[0.25em] text-orange-300">{t('credits.channel')}</p>
 
       <div className="mt-8 grid w-[1400px] grid-cols-2 gap-x-14 gap-y-5 text-left">
         {SECTIONS.map(s => (
           <div key={s.role} className="rounded-xl border border-cyan-500/30 bg-[#0b0420]/80 px-6 py-3">
-            <p className="text-sm font-black tracking-[0.25em] text-cyan-300">{t(s.role)}</p>
+            <p className="text-base font-black tracking-[0.25em] text-cyan-300">{t(s.role)}</p>
             <p className="mt-1 text-xl text-gray-100">{s.plain ?? (s.text ? t(s.text) : '')}</p>
-            {s.extra && <p className="mt-1 text-sm leading-snug text-gray-400">{s.extra}</p>}
+            {s.extra && <p className="mt-1 text-base leading-snug text-gray-400">{s.extra}</p>}
           </div>
         ))}
       </div>
 
-      <p className="mt-8 font-mono text-sm tracking-wider text-gray-400">
+      <p className="mt-8 font-mono text-base tracking-wider text-gray-400">
         {t('credits.version', { version: __APP_VERSION__ })} · {REPO_URL.replace('https://', '')}
       </p>
-      <p className="mt-2 text-sm font-bold tracking-[0.25em] text-orange-300/90">By Simone Pizzi - Runtime Multimedia</p>
-      <p className="mt-5 text-sm font-bold tracking-widest text-cyan-200">{t('credits.close')}</p>
+      <p className="mt-2 text-base font-bold tracking-[0.25em] text-orange-300/90">By Simone Pizzi - Runtime Multimedia</p>
+      <p className="mt-5 text-lg font-bold tracking-widest text-cyan-200">{t('credits.close')}</p>
     </div>
   );
 };

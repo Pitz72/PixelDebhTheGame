@@ -47,7 +47,7 @@ const TournamentBanner: React.FC = () => {
       <span className="text-3xl" aria-hidden="true">🏆</span>
       <div className="text-left">
         <p className="text-base font-black tracking-wider text-yellow-300">{headline}</p>
-        <p className={`text-sm font-bold tracking-[0.15em] ${oldVersion || wrongDifficulty ? 'text-pink-300' : 'text-cyan-200'}`}>{detail}</p>
+        <p className={`text-base font-bold tracking-[0.15em] ${oldVersion || wrongDifficulty ? 'text-pink-300' : 'text-cyan-200'}`}>{detail}</p>
       </div>
     </div>
   );

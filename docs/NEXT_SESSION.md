@@ -1,8 +1,9 @@
 # Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, verso la 1.20.0)
 
-> **4 dicembre 2026, sera tardi: dalla revisione della grafica sono fatti C1, A1, A3, A5, B5, B7; A2 deciso da Simone:
-> niente contorno intorno a Debh; B3 resta così per scelta** (stato in cima alla relazione). Restano A4 (scritte più
-> grandi), B2, B8 e le decisioni di Simone su B1 e B6; poi il numero 1.20.0 e la bozza della release.
+> **4 dicembre 2026, notte: la revisione della grafica è chiusa.** Fatti C1, C3, A1, A3, A4, A5, B1, B2, B4 (solo rana
+> e gallina), B5, B7, B8, B9, B10 e le piattaforme del mondo rosso; decisi da Simone col questionario A2 (niente
+> contorno), B3 (resta così), B6 (HUD in inglese), B1 («Vector HD Edition»). Dettagli in cima alla relazione. Prossimo
+> passo: il numero 1.20.0 con il suo log e la bozza della release (chiedere a Simone prima).
 >
 > **4 dicembre 2026, notte: revisione della grafica fatta, niente corretto ancora.** Relazione in
 > `docs/REVISIONE_GRAFICA_2026-12-04.md`. Nessun difetto rotto; da rifinire soprattutto la leggibilità in gioco: le

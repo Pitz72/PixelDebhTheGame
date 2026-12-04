@@ -60,6 +60,18 @@ export const FrogDefs: React.FC = () => (
       <stop offset="50%" stopColor="#a0701f" />
       <stop offset="100%" stopColor="#d32f2f" />
     </linearGradient>
+    {/* the roundness of the leg muscles: lit from the top left like the sphere, in shadow on the other side */}
+    <radialGradient id="fg-round" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
+      <stop offset="34%" stopColor="#ffffff" stopOpacity="0" />
+      <stop offset="72%" stopColor="#000000" stopOpacity="0" />
+      <stop offset="100%" stopColor="#000000" stopOpacity="0.42" />
+    </radialGradient>
+    <linearGradient id="fg-web" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor="#ff8a50" />
+      <stop offset="55%" stopColor={WEB} />
+      <stop offset="100%" stopColor="#8f2a0c" />
+    </linearGradient>
     <clipPath id="fg-clip">
       <circle cx="120" cy="104" r="77" />
     </clipPath>
@@ -125,13 +137,20 @@ export const FrogArmShape: React.FC = () => (
   </g>
 );
 
-/** A small leg with a webbed foot. The hip is the origin, the leg points down; the right leg is mirrored. */
+/**
+ * A small leg with a webbed foot. The hip is the origin, the leg points down; the right leg is mirrored. Thigh and shin
+ * are full, rounded muscles with light and shadow, so the legs match the glossy eye above them; they used to be flat
+ * sticks (graphics review of 4 Dec 2026, B4).
+ */
 export const FrogLegShape: React.FC = () => (
   <g>
-    <Seg d="M 0 0 L -14 22" w={7.4} color={LEG} light={LIMB_LIGHT} />
-    <Seg d="M -14 22 L -4 46" w={6} color={LEG} light={LIMB_LIGHT} />
-    <path d="M -4 46 L -26 58 L -8 66 L 14 58 Z" fill={WEB} stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
+    <path d="M -4 46 L -26 58 L -8 66 L 14 58 Z" fill="url(#fg-web)" stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
     <path d="M -4 46 L -26 58 M -4 46 L -8 66 M -4 46 L 14 58" fill="none" stroke={OUT} strokeWidth="1.4" strokeLinecap="round" />
+    <path d="M -19 56 L -6 50 L 8 56" fill="none" stroke="#ffccbc" strokeWidth="1.4" strokeLinecap="round" opacity="0.55" />
+    <ellipse cx="-9" cy="34" rx="7" ry="14.5" transform="rotate(-22.6 -9 34)" fill={LEG} stroke={OUT} strokeWidth="2.2" />
+    <ellipse cx="-9" cy="34" rx="7" ry="14.5" transform="rotate(-22.6 -9 34)" fill="url(#fg-round)" />
+    <ellipse cx="-7" cy="10" rx="9.5" ry="15.5" transform="rotate(32.5 -7 10)" fill={LEG} stroke={OUT} strokeWidth="2.2" />
+    <ellipse cx="-7" cy="10" rx="9.5" ry="15.5" transform="rotate(32.5 -7 10)" fill="url(#fg-round)" />
     <circle cx="-26" cy="58" r="2.6" fill="#ffab91" stroke={OUT} strokeWidth="1" />
     <circle cx="-8" cy="66" r="2.6" fill="#ffab91" stroke={OUT} strokeWidth="1" />
     <circle cx="14" cy="58" r="2.6" fill="#ffab91" stroke={OUT} strokeWidth="1" />

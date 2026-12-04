@@ -83,7 +83,7 @@ const TrophyScreen: React.FC<TrophyScreenProps> = ({ onClose }) => {
                       <p className={`text-lg font-black leading-tight ${got ? 'text-white' : 'text-gray-500'}`}>
                         {trophyName(tr)}
                       </p>
-                      <p className={`text-sm leading-snug ${got ? 'text-gray-300' : 'text-gray-500'}`}>
+                      <p className={`text-base leading-snug ${got ? 'text-gray-300' : 'text-gray-500'}`}>
                         {trophyDescription(tr)}
                       </p>
                     </div>
@@ -95,7 +95,7 @@ const TrophyScreen: React.FC<TrophyScreenProps> = ({ onClose }) => {
         })}
       </div>
 
-      <p className="mt-4 text-sm text-gray-300">
+      <p className="mt-4 text-lg text-gray-300">
         {t('trophy.close')}
       </p>
     </div>

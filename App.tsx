@@ -44,6 +44,8 @@ function App() {
   const [attractScreen, setAttractScreen] = useState<'start' | 'highscore'>('start');
   const [gameId, setGameId] = useState(1);
   const [finalScore, setFinalScore] = useState(0);
+  /** What the game over screen shows: the score, and the level and LOOP the game ended in. */
+  const [lastRun, setLastRun] = useState({ score: 0, level: 1, loop: 1 });
   const [loopCount, setLoopCount] = useState(1);
   // Score and lives travel with the player from one loop (New Game+) to the next.
   const [carry, setCarry] = useState<Carry>(freshCarry);
@@ -209,6 +211,7 @@ function App() {
    */
   const finishRun = useCallback((score: number, fallback: GameState, end: RunEnd) => {
     soundService.stopMusic();
+    setLastRun({ score, level: end.level, loop: loopCount });
     void reportGame({
       score,
       level: end.level,
@@ -395,6 +398,9 @@ function App() {
         // "try again" after a practice game is the same practice again, not a new real game over the saved one
         return (
           <GameoverScreen
+            score={lastRun.score}
+            level={lastRun.level}
+            loop={lastRun.loop}
             onRestart={run.practice ? () => handlePlayLevel(run.levelIndex) : startFresh}
             onTitle={() => setGameState('start')}
           />

@@ -97,7 +97,7 @@ const Hud: React.FC<HudProps> = React.memo(({
             <div className="flex items-center space-x-3 bg-[#0c0726]/80 px-4 py-1.5 rounded-xl border border-purple-500/40">
               <span className="text-yellow-400 text-lg font-extrabold tracking-widest">STAGE</span>
               <span className="text-white text-3xl font-black">{level}</span>
-              <span className="text-xs px-2 py-0.5 rounded-sm bg-pink-600/80 text-white font-bold tracking-wider">
+              <span className="text-base px-2 py-0.5 rounded-sm bg-pink-600/80 text-white font-bold tracking-wider">
                 LOOP {loopCount}
               </span>
             </div>
@@ -126,7 +126,7 @@ const Hud: React.FC<HudProps> = React.memo(({
                     <svg width="30" height="30" viewBox="-15 -15 30 30" style={{ transform: `rotate(${guide.angle}deg)` }}>
                       <path d="M -11 -5 L 3 -5 L 3 -11 L 13 0 L 3 11 L 3 5 L -11 5 Z" fill="#ffd54f" stroke="#2A1810" strokeWidth="1.6" strokeLinejoin="round" />
                     </svg>
-                    <span className="text-amber-200 text-sm font-black font-mono">{guide.metres}m</span>
+                    <span className="text-amber-200 text-lg font-black font-mono">{guide.metres}m</span>
                   </span>
                 )}
               </div>
@@ -136,9 +136,9 @@ const Hud: React.FC<HudProps> = React.memo(({
             {combo && combo.count >= 2 && (
               <div className="flex flex-col px-4 py-1 rounded-xl border border-orange-400/70 bg-[#1a0a05]/85 shadow-[0_0_16px_rgba(255,145,0,0.35)]">
                 <div className="flex items-baseline space-x-2">
-                  <span className="text-orange-300 text-sm font-extrabold tracking-widest">COMBO</span>
+                  <span className="text-orange-300 text-lg font-extrabold tracking-widest">COMBO</span>
                   <span className="text-white text-2xl font-black">×{combo.mult}</span>
-                  <span className="text-xs text-orange-200/80 font-bold">{combo.count} K.O.</span>
+                  <span className="text-base text-orange-200/80 font-bold">{combo.count} K.O.</span>
                 </div>
                 <div className="mt-0.5 h-1.5 w-full rounded-full bg-slate-900/90 overflow-hidden">
                   <div className="h-full bg-linear-to-r/srgb from-orange-500 to-yellow-300" style={{ width: `${combo.pct}%` }} />
@@ -160,14 +160,14 @@ const Hud: React.FC<HudProps> = React.memo(({
             )}
             {bosses.length === 0 && levelWidth > 2000 && (
               <div className="flex items-center space-x-2">
-                <span className="text-xs text-cyan-400/80 font-bold tracking-widest">MAP</span>
+                <span className="text-base text-cyan-400/80 font-bold tracking-widest">MAP</span>
                 <div className="w-56 h-3 bg-slate-900/90 rounded-full border border-cyan-500/40 overflow-hidden relative">
                   <div
                     className="h-full bg-linear-to-r/srgb from-cyan-400 via-purple-400 to-pink-500 transition-all duration-150"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
-                <span className="text-xs text-white/80 font-mono">{Math.round(progressPct)}%</span>
+                <span className="text-base text-white/80 font-mono">{Math.round(progressPct)}%</span>
               </div>
             )}
           </div>
@@ -176,7 +176,7 @@ const Hud: React.FC<HudProps> = React.memo(({
         {/* Countdown timer (Labyrinth): under the bar, on the right, clear of the counters */}
         {timeRemaining !== null && timeRemaining !== undefined && (
           <div className="absolute right-6 top-24 flex flex-col items-center bg-[#0c0726]/90 px-6 py-2 rounded-2xl border-2 border-yellow-400/60 shadow-[0_0_20px_rgba(250,204,21,0.25)]">
-            <p className="text-yellow-400 text-xs font-bold tracking-widest">TIME REMAINING</p>
+            <p className="text-yellow-400 text-base font-bold tracking-widest">TIME REMAINING</p>
             <p
               className={`text-4xl font-black font-mono ${
                 timeRemaining < 45 ? 'text-red-500 animate-pulse' : 'text-white'
@@ -199,7 +199,7 @@ const Hud: React.FC<HudProps> = React.memo(({
               <div className="w-9 h-9">
                 <ItemSprite type={activePowerUp} />
               </div>
-              <span className="text-yellow-300 text-sm font-bold uppercase tracking-wider">
+              <span className="text-yellow-300 text-lg font-bold uppercase tracking-wider">
                 {activePowerUp}
               </span>
             </div>
@@ -221,12 +221,12 @@ const Hud: React.FC<HudProps> = React.memo(({
               <div key={i} className={many ? 'flex-1 min-w-0' : 'w-full'} style={{ opacity: boss.hp > 0 ? 1 : 0.25 }}>
                 <div className="flex justify-between items-baseline mb-1 px-2">
                   <p
-                    className={`${many ? 'text-base' : 'text-2xl'} font-black text-red-400 tracking-wider uppercase truncate`}
+                    className={`${many ? 'text-lg' : 'text-2xl'} font-black text-red-400 tracking-wider uppercase truncate`}
                     style={{ textShadow: '0 0 12px rgba(255,23,68,0.6)' }}
                   >
                     {many ? BOSS_NAME[boss.type] : levelName}
                   </p>
-                  <p className={`${many ? 'text-sm' : 'text-lg'} font-mono text-white/90 font-bold`}>
+                  <p className={`${many ? 'text-base' : 'text-lg'} font-mono text-white/90 font-bold`}>
                     {boss.hp > 0 ? `HP ${boss.hp} / ${boss.maxHp}` : 'DOWN'}
                   </p>
                 </div>

@@ -25,7 +25,7 @@ const TrophyToast: React.FC<{ trophy: TrophyDef }> = ({ trophy }) => {
     >
       <TrophyIcon tier={trophy.tier} size={72} />
       <div className="text-left">
-        <p className="text-xs font-black tracking-[0.3em]" style={{ color: c.text }}>
+        <p className="text-base font-black tracking-[0.3em]" style={{ color: c.text }}>
           {t('trophy.unlocked')} • {tierLabel(trophy.tier)}
         </p>
         <p className="text-3xl font-black tracking-wider text-white">{trophyName(trophy)}</p>

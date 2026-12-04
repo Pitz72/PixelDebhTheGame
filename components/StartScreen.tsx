@@ -8,6 +8,7 @@ import { publicFile } from '../services/publicFile';
 import { t, useLanguage } from '../services/i18n';
 import CreditLine from './CreditLine';
 import MenuList, { type MenuItem } from './MenuList';
+import SynthBackdrop from './SynthBackdrop';
 import { EnemyType } from '../types';
 import { bakeParade, paradeIfReady, PARADE_RUN_FRAMES, type DebhParadeFrames } from '../characters/debh/paradeFrames';
 
@@ -117,16 +118,9 @@ const StartScreen: React.FC<StartScreenProps> = ({ onSelect, active = true }) =>
   };
 
   return (
-    <div className="w-full h-full relative bg-linear-to-b/srgb from-[#050114] via-[#140732] to-[#260c4d] flex flex-col justify-center items-center text-center overflow-hidden">
-      {/* Decorative Vector Grid Glow */}
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 50% 35%, rgba(0, 229, 255, 0.35), transparent 65%), linear-gradient(rgba(0,229,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.12) 1px, transparent 1px)',
-          backgroundSize: '100% 100%, 64px 64px, 64px 64px',
-        }}
-      />
+    <div className="w-full h-full relative bg-[#050114] flex flex-col justify-center items-center text-center overflow-hidden">
+      {/* The landscape of the "press a key" screen, darker and still, so the menu does not look like a step back */}
+      <SynthBackdrop still dim={0.45} />
 
       <div className="z-10 flex flex-col items-center">
         {/* Official Logo Badge + Title Header */}
@@ -138,7 +132,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onSelect, active = true }) =>
             draggable={false}
           />
           <div className="text-left">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-300 text-xs font-bold tracking-[0.25em] mb-1">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-300 text-base font-bold tracking-[0.12em] mb-1">
               {t('title.chip')}
             </span>
             <h1
@@ -169,14 +163,14 @@ const StartScreen: React.FC<StartScreenProps> = ({ onSelect, active = true }) =>
               <div style={{ width: CELL, height: CELL }}>
                 {getSprite(char.type)}
               </div>
-              <span className="text-xs font-bold tracking-wider text-cyan-300 mt-1 uppercase">{char.label}</span>
+              <span className="text-base font-bold tracking-wider text-cyan-300 mt-1 uppercase">{char.label}</span>
             </div>
           ))}
         </div>
 
         <div className="mt-3 flex flex-col items-center" style={{ minHeight: 440, opacity: showMenu ? 1 : 0, transition: 'opacity 300ms' }}>
           {showMenu && <MenuList items={items} onSelect={id => onSelect(id as StartChoice)} active={active} size={items.length > 7 ? 'sm' : 'md'} width={560} initialId={progress.run ? 'continue' : 'new'} />}
-          <p className="mt-4 text-sm font-bold tracking-[0.25em] text-gray-400">
+          <p className="mt-4 text-lg font-bold tracking-[0.2em] text-gray-400">
             {t('menu.hint')}
             {padConnected && <span className="ml-4 text-emerald-300">● GAMEPAD</span>}
           </p>
