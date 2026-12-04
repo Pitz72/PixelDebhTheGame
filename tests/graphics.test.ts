@@ -32,12 +32,9 @@ describe('graphics review of 4 December 2026', () => {
     }
   });
 
-  it('A2: Debh has a light outline, on the figure only', () => {
+  it("A2: no outline around Debh, by Simone's choice (tried at 4 px and 2 px, he prefers her without)", () => {
     const renderer = readFileSync('renderer/GameRenderer.ts', 'utf8');
-    expect(renderer).toMatch(/new OutlineFilter\(/);
-    expect(renderer).toMatch(/this\.rig\.root\.filters = \[outline\]/);
-    // without this, inside the bloom of the scene Pixi skipped the filter and no outline was drawn
-    expect(renderer).toMatch(/outline\.clipToViewport = false/);
+    expect(renderer).not.toMatch(/OutlineFilter/);
   });
 
   it('A5: the gear on the shelves of the vault is darker and greyer than the real items', () => {

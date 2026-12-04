@@ -2,7 +2,7 @@
 // uniform/shader sync code with `new Function`; this module swaps in CSP-safe implementations.
 import 'pixi.js/unsafe-eval';
 import { Application, Container, Graphics, Rectangle, Sprite, Text, Texture, TilingSprite } from 'pixi.js';
-import { AdvancedBloomFilter, OutlineFilter } from 'pixi-filters';
+import { AdvancedBloomFilter } from 'pixi-filters';
 import { Boss, Enemy, Item, ItemType, Platform, Projectile, PlayerProjectile, Player, Spring } from '../types';
 import { Frame } from '../engine/frame';
 import { GAME_HEIGHT, GAME_WIDTH } from '../constants';
@@ -356,15 +356,6 @@ class PlayerView {
     this.shifted.addChild(this.rig.root, this.handGlow);
     this.holder.scale.set(RIG_SCALE);
     this.holder.addChild(this.shifted);
-    // A thin light outline, so Debh stands out on the dark and busy worlds as the items do with their halo (graphics
-    // review of 4 Dec 2026). The filter works in game pixels: 2 px at 1920x1080, scaled with the rest on smaller screens
-    // (4 px was too heavy for Simone).
-    const outline = new OutlineFilter({ thickness: 2, color: 0xfff8ec, alpha: 0.75, quality: 0.25 });
-    outline.resolution = 1;
-    // Inside the bloom of the whole scene, clipping to the viewport measured the wrong area and Pixi skipped the filter
-    // without a word: Debh is always on screen, so the clip is not needed.
-    outline.clipToViewport = false;
-    this.rig.root.filters = [outline]; // on the figure only: the glow in her hand stays soft
     this.root.addChild(this.aura, this.holder, this.shield);
   }
 
