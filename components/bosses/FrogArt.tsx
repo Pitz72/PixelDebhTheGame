@@ -3,7 +3,7 @@ import React from 'react';
 /**
  * The Cyclops Frog, drawn in parts so the arms and legs can move: a glossy green sphere that is also
  * the single eye, with a slit pupil and a pale frog swimming inside it, the edge fading to red, two
- * spindly green arms and two small legs that fade from green to red. Everything is drawn in a
+ * green arms and two small legs that fade from green to red. Everything is drawn in a
  * 240 x 240 box, which the game scales to the 320 x 320 hitbox.
  *
  * The idea comes from the old Frogwares logo (a frog on an eye), as a wink: the drawing here is
@@ -126,12 +126,17 @@ export const FrogBodyGroup: React.FC = () => (
   </g>
 );
 
-/** A spindly arm. The shoulder is the origin, the arm points left; the right arm is the mirror image. */
+/**
+ * An arm. The shoulder is the origin, the arm points left; the right arm is the mirror image. Upper arm and forearm are
+ * rounded, with light and shadow like the legs; only the fingers stay thin (graphics review of 4 Dec 2026, B4).
+ */
 export const FrogArmShape: React.FC = () => (
   <g>
-    <Seg d="M 0 0 L -22 11" w={6} color={LIMB} light={LIMB_LIGHT} />
-    <Seg d="M -22 11 L -44 3" w={5} color={LIMB} light={LIMB_LIGHT} />
-    <Seg d="M -44 3 L -55 -6 M -44 3 L -57 4 M -44 3 L -54 13" w={2.6} color={LIMB} light={LIMB_LIGHT} />
+    <Seg d="M -44 3 L -55 -6 M -44 3 L -57 4 M -44 3 L -54 13" w={3} color={LIMB} light={LIMB_LIGHT} />
+    <ellipse cx="-33" cy="7" rx="4.8" ry="12.8" transform="rotate(110 -33 7)" fill={LIMB} stroke={OUT} strokeWidth="2.2" />
+    <ellipse cx="-33" cy="7" rx="4.8" ry="12.8" transform="rotate(110 -33 7)" fill="url(#fg-round)" />
+    <ellipse cx="-11" cy="5.5" rx="6" ry="13.6" transform="rotate(63.4 -11 5.5)" fill={LIMB} stroke={OUT} strokeWidth="2.2" />
+    <ellipse cx="-11" cy="5.5" rx="6" ry="13.6" transform="rotate(63.4 -11 5.5)" fill="url(#fg-round)" />
     <circle cx="-22" cy="11" r="4.4" fill={JOINT} stroke={OUT} strokeWidth="1.6" />
     <circle cx="0" cy="0" r="6.2" fill={LIMB} stroke={OUT} strokeWidth="2" />
   </g>

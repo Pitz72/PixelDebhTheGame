@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PALETTES } from '../renderer/palette';
 import { EnemySprite } from '../services/assetService';
 import GameoverScreen from '../components/GameoverScreen';
-import { FrogDefs, FrogLegShape } from '../components/bosses/FrogArt';
+import { FrogDefs, FrogLegShape, FrogArmShape } from '../components/bosses/FrogArt';
 import { ChickenEyeBossArt, EYE_REST } from '../components/bosses/ChickenEyeArt';
 import { setLanguage } from '../services/i18n';
 import { it as itTexts } from '../locales/it';
@@ -91,10 +91,12 @@ describe('graphics review of 4 December 2026', () => {
     expect(readFileSync('components/StartScreen.tsx', 'utf8')).toMatch(/<SynthBackdrop still dim=\{0\.\d+\} \/>/);
   });
 
-  it('B4: the frog has full, shaded legs and the closed eye of the hen has light and shadow', () => {
-    const leg = renderToStaticMarkup(React.createElement('svg', null, React.createElement(FrogDefs), React.createElement(FrogLegShape)));
-    expect(leg).toContain('url(#fg-round)');
-    expect(leg).toContain('<ellipse');
+  it('B4: the frog has full, shaded arms and legs and the closed eye of the hen has light and shadow', () => {
+    for (const limb of [FrogLegShape, FrogArmShape]) {
+      const svg = renderToStaticMarkup(React.createElement('svg', null, React.createElement(FrogDefs), React.createElement(limb)));
+      expect(svg).toContain('url(#fg-round)');
+      expect(svg).toContain('<ellipse');
+    }
     const closed = renderToStaticMarkup(React.createElement(ChickenEyeBossArt, { pose: { ...EYE_REST, blink: true } }));
     expect(closed).toContain('url(#ce-lid)');
     expect(closed).not.toContain('fill="#d9a066"');

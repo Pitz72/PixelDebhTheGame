@@ -25,7 +25,8 @@ Le decisioni del questionario (4 dicembre, notte):
   descrizione della pagina web).
 - B6: **l'HUD resta in inglese**, come nei giochi arcade.
 - A4: **scritte più grandi per tutti**, senza interruttore.
-- B4: **solo rana e gallina**; lo stile di Debh resta com'è. Le braccia della rana restano sottili: le zampe sì, piene.
+- B4: **solo rana e gallina**; lo stile di Debh resta com'è. Poi Simone ha chiesto anche le braccia della rana («finiamo
+  con le braccia della rana»): fatte nello stesso stile delle zampe.
 - B9 sì (sfondo appena visibile), B10 sì, piattaforme del mondo rosso più chiare sì.
 
 Fatto il 4 dicembre, notte (foto prima e dopo in `exe/grafica/confronti/`, nomi `a4-*`, `b1-*`, `b2-*`, `b4-*`, `b8-*`,
@@ -36,7 +37,7 @@ Fatto il 4 dicembre, notte (foto prima e dopo in `exe/grafica/confronti/`, nomi 
 - B1: il sottotitolo del menu ora è quello della schermata iniziale (`locales/`, `index.html`).
 - B2: il paesaggio della schermata iniziale è un componente unico (`components/SynthBackdrop.tsx`); il menu lo usa più
   scuro e con la griglia ferma.
-- B4: zampe della rana tonde, con luce e ombra (`components/bosses/FrogArt.tsx`); palpebra della gallina sfumata, con
+- B4: zampe e braccia della rana tonde, con luce e ombra (`components/bosses/FrogArt.tsx`; le dita restano sottili); palpebra della gallina sfumata, con
   un riflesso e la parte bassa in ombra (`components/bosses/ChickenEyeArt.tsx`).
 - B8: il game over mostra il punteggio e «LIVELLO n DI 14» (con il LOOP dal secondo in poi).
 - B9: il fondo del labirinto è una piastrella grande (512) con le piste di un circuito stampato, tenui
