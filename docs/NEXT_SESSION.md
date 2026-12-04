@@ -1,4 +1,10 @@
-# Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, verso la 1.20.0)
+# Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, 1.20.0 pronta da costruire)
+
+> **4 dicembre 2026, notte fonda: il progetto è chiuso e la versione è 1.20.0** (package.json, tauri.conf.json,
+> Cargo.toml, Cargo.lock) con il suo log `log/1.20.0.md`. Anche le braccia della rana sono fatte. Simone: «possiamo
+> chiudere il progetto e preoccuparci della distribuzione». Prossimo passo: la bozza della release
+> (`gh workflow run release.yml -f mode=draft`), **solo con l'OK di Simone**, poi la prova sul suo PC (aggiornamento
+> dalla 1.19.2), la pubblicazione con il suo OK, e la pagina di Itch.io insieme a Simone (`docs/ITCH.md`).
 
 > **4 dicembre 2026, notte: la revisione della grafica è chiusa.** Fatti C1, C3, A1, A3, A4, A5, B1, B2, B4 (solo rana
 > e gallina), B5, B7, B8, B9, B10 e le piattaforme del mondo rosso; decisi da Simone col questionario A2 (niente
