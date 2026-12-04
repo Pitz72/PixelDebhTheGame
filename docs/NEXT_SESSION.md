@@ -13,8 +13,10 @@
 > **Non provato:** l'aggiornamento vero dalla 1.19.2 sul PC di Simone, Linux nativo, il gamepad, Itch.io.
 > **Landing Ecosystem alla 1.20.0** su OK di Simone («Sì, aggiornala»): sito v0.38.1, commit `a22ede0`, deployato e
 > pushato; i 5 link `v1.20.0` rispondono 200, nelle pagine IT/EN non resta nessun «1.19.2», c'è il pulsante «Gioca nel
-> browser». **Da controllare:** www.pixeldebh.it/gioco (repo del sito); la release `v1.19.2` si può eliminare (senza
-> togliere il tag) solo dopo che anche pixeldebh.it mostra la 1.20.0, e su conferma di Simone. La pagina di Itch.io si
+> browser». **www.pixeldebh.it/gioco è alla 1.20.0** (legge da solo `latest.json` una volta l'ora; nessuna modifica al
+> suo codice): setup, AppImage, .deb e .rpm `v1.20.0` rispondono 200. Alla prima lettura mancava il portable (arriva
+> dall'API di GitHub, che dall'hosting a volte non risponde): dovrebbe comparire alla lettura successiva, da controllare.
+> La release `v1.19.2` ora si può eliminare (senza togliere il tag), su conferma di Simone. La pagina di Itch.io si
 > fa insieme a Simone (`docs/ITCH.md`).
 
 > **4 dicembre 2026, notte fonda: il progetto è chiuso e la versione è 1.20.0** (package.json, tauri.conf.json,
