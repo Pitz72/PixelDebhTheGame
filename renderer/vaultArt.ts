@@ -51,7 +51,7 @@ export function drawVaultWall(): HTMLCanvasElement {
 
 /**
  * Three shelves of giant collectibles, as one tile that repeats sideways (it starts and ends on a
- * divider). The gear is dimmed so the bosses and the shots stand out in front of it.
+ * divider). The gear is dimmed and greyed so the bosses and the shots stand out in front of it.
  */
 export function drawVaultShelves(gear: HTMLCanvasElement[]): HTMLCanvasElement {
   const W = GAME_WIDTH;
@@ -89,13 +89,17 @@ export function drawVaultShelves(gear: HTMLCanvasElement[]): HTMLCanvasElement {
       g.beginPath();
       g.ellipse(x + size / 2, y + 4, size * 0.46, 9, 0, 0, Math.PI * 2);
       g.fill();
-      // dim the piece itself, not its surroundings
+      // dim the piece itself, not its surroundings: darker and with less colour than the real items, so nobody takes
+      // them for pickups and the bosses, the shots and Debh stand out (graphics review of 4 Dec 2026; the filter is
+      // skipped where the 2D canvas has none, and the piece is then only darker)
       const [d, dg] = canvas(size, size);
+      dg.filter = 'saturate(45%)';
       dg.drawImage(item, 0, 0, size, size);
+      dg.filter = 'none';
       dg.globalCompositeOperation = 'source-atop';
-      dg.fillStyle = 'rgba(10,6,34,0.52)';
+      dg.fillStyle = 'rgba(10,6,34,0.68)';
       dg.fillRect(0, 0, size, size);
-      g.globalAlpha = 0.9;
+      g.globalAlpha = 0.82;
       g.drawImage(d, x, top);
       g.globalAlpha = 1;
     }

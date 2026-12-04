@@ -33,6 +33,7 @@ export interface ThemeTextures {
   starsNear: Texture;
   fog: Texture;
   platformBody: Texture;
+  wallBody: Texture;
   platformTruss: Texture;
   railGlow: Texture;
 }
@@ -222,6 +223,7 @@ function buildTheme(theme: MusicTheme): ThemeTextures {
     starsNear: tex(makeStarsNear(p.neon, seed + 3), { repeat: true }),
     fog: tex(makeFog(p.neon, seed + 4), { repeat: true }),
     platformBody: tex(makePlatformBody(p.platformTop, p.platformBot)),
+    wallBody: tex(makePlatformBody(p.wallTop, p.wallBot)),
     platformTruss: tex(makeTruss(p.border), { repeat: true }),
     railGlow: tex(makeRailGlow()),
   };

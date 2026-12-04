@@ -9,8 +9,15 @@ export interface ThemePalette {
   mountain: string;
   neon: string;
   neonHex: number;
+  /**
+   * The body of the platforms, top and bottom of its gradient. Kept clearly lighter than the sky behind (contrast about
+   * 2 to 2.5 at the top, see the graphics review of 4 Dec 2026): darker, they were seen only by their thin neon rail.
+   */
   platformTop: string;
   platformBot: string;
+  /** The walls of the labyrinth keep the darker body they always had: they are long, and their neon edge is enough. */
+  wallTop: string;
+  wallBot: string;
   rail: string;
   railHex: number;
   border: string;
@@ -30,8 +37,10 @@ export const PALETTES: Record<MusicTheme, ThemePalette> = {
     mountain: '#14072b',
     neon: '#00e5ff',
     neonHex: 0x00e5ff,
-    platformTop: '#1e1b4b',
-    platformBot: '#0f0a2c',
+    platformTop: '#5544b0',
+    platformBot: '#2a1f66',
+    wallTop: '#1e1b4b',
+    wallBot: '#0f0a2c',
     rail: '#00e5ff',
     railHex: 0x00e5ff,
     border: '#7c4dff',
@@ -47,8 +56,10 @@ export const PALETTES: Record<MusicTheme, ThemePalette> = {
     mountain: '#0d1520',
     neon: '#ff9100',
     neonHex: 0xff9100,
-    platformTop: '#263238',
-    platformBot: '#11171a',
+    platformTop: '#66757d',
+    platformBot: '#3a454c',
+    wallTop: '#263238',
+    wallBot: '#11171a',
     rail: '#ff9100',
     railHex: 0xff9100,
     border: '#546e7a',
@@ -64,8 +75,10 @@ export const PALETTES: Record<MusicTheme, ThemePalette> = {
     mountain: '#07162c',
     neon: '#84ffff',
     neonHex: 0x84ffff,
-    platformTop: '#0d3b66',
-    platformBot: '#061a33',
+    platformTop: '#3a8cc6',
+    platformBot: '#1d4f80',
+    wallTop: '#0d3b66',
+    wallBot: '#061a33',
     rail: '#84ffff',
     railHex: 0x84ffff,
     border: '#00b0ff',
@@ -81,8 +94,10 @@ export const PALETTES: Record<MusicTheme, ThemePalette> = {
     mountain: '#1a020c',
     neon: '#ff1744',
     neonHex: 0xff1744,
-    platformTop: '#3b0a1e',
-    platformBot: '#1a030c',
+    platformTop: '#963352',
+    platformBot: '#5a1430',
+    wallTop: '#3b0a1e',
+    wallBot: '#1a030c',
     rail: '#ff1744',
     railHex: 0xff1744,
     border: '#d50000',

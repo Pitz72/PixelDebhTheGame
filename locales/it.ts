@@ -77,7 +77,7 @@ export const it = {
   'options.gfx.high': 'ALTA',
   'options.gfx.low': 'BASSA',
   'options.gfx.auto': 'QUALITÀ AUTOMATICA',
-  'options.gfx.autoHelp': 'Scende da sola a BASSA se il gioco non regge i fotogrammi.',
+  'options.gfx.autoHelp': 'Scende da sola a BASSA, solo per la partita in corso, se il gioco non regge i fotogrammi.',
   'options.gfx.fullscreen': 'SCHERMO INTERO',
   'options.ctrl.left': 'MUOVI A SINISTRA',
   'options.ctrl.right': 'MUOVI A DESTRA',

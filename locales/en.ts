@@ -67,7 +67,7 @@ export const en: Record<TextKey, string> = {
   'options.gfx.high': 'HIGH',
   'options.gfx.low': 'LOW',
   'options.gfx.auto': 'AUTOMATIC QUALITY',
-  'options.gfx.autoHelp': 'Drops to LOW by itself if the game cannot hold the frame rate.',
+  'options.gfx.autoHelp': 'Drops to LOW by itself, for the current game only, if the game cannot hold the frame rate.',
   'options.gfx.fullscreen': 'FULLSCREEN',
   'options.ctrl.left': 'MOVE LEFT',
   'options.ctrl.right': 'MOVE RIGHT',

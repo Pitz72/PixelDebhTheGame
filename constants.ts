@@ -3,6 +3,11 @@ import type { CollectibleType, Difficulty } from './types';
 // Game dimensions (Viewport)
 export const GAME_WIDTH = 1920;
 export const GAME_HEIGHT = 1080;
+/**
+ * How much of the top of the screen the HUD covers (score bar and level name), in screen pixels. In a level taller than
+ * the screen the camera may rise this far above the top of the level, so whoever is at the very top is not under it.
+ */
+export const HUD_SAFE_TOP = 120;
 
 // Player physics
 export const PLAYER_WIDTH = 54;

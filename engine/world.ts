@@ -17,6 +17,7 @@ import {
 import {
   GAME_WIDTH,
   GAME_HEIGHT,
+  HUD_SAFE_TOP,
   DIFFICULTY,
   SPRING_HEIGHT,
   COMBO_WINDOW_MS,
@@ -285,8 +286,12 @@ export const emit = (w: World, e: EngineEvent): void => {
 export function cameraFor(w: World, cx: number, cy: number): { x: number; y: number } {
   const viewW = GAME_WIDTH / w.zoom;
   const viewH = GAME_HEIGHT / w.zoom;
+  // In a level taller than the screen the view may rise above the top of the level, up to the strip the HUD covers, so
+  // the player at the very top is not drawn under the score bar. A level one screen tall keeps its floor in view. The
+  // camera is only for drawing: nothing in the simulation reads it.
+  const top = 0 - Math.min(HUD_SAFE_TOP / w.zoom, Math.max(0, w.levelHeight - viewH)); // 0 - 0 is +0, not -0
   const x = Math.max(0, Math.min(cx - viewW / 2, w.levelWidth - viewW));
-  const y = Math.max(0, Math.min(cy - viewH / 2, w.levelHeight - viewH));
+  const y = Math.max(top, Math.min(cy - viewH / 2, w.levelHeight - viewH));
   return { x: x - (GAME_WIDTH - viewW) / 2, y: y - (GAME_HEIGHT - viewH) / 2 };
 }
 

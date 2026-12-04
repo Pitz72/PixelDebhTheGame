@@ -25,7 +25,7 @@ import {
   MAZE_PLAYER_HEIGHT,
   MAZE_PICKUP_MARGIN,
 } from '../constants';
-import { GAME_WIDTH, GAME_HEIGHT } from '../constants';
+import { GAME_WIDTH, GAME_HEIGHT, HUD_SAFE_TOP } from '../constants';
 import type { LevelData } from '../types';
 
 const SPEC: MazeSpec = {
@@ -280,7 +280,7 @@ describe('the labyrinth level', () => {
     }
   });
 
-  it('centres the zoomed view on the player and never shows outside the level', () => {
+  it('centres the zoomed view on the player and shows outside the level only the strip under the HUD', () => {
     const w = createWorld({ levels: [labyrinth], rng: mulberry32(1) });
     const zoom = w.zoom;
     const viewW = GAME_WIDTH / zoom;
@@ -290,12 +290,25 @@ describe('the labyrinth level', () => {
       const left = cam.x + (GAME_WIDTH - viewW) / 2;
       const top = cam.y + (GAME_HEIGHT - viewH) / 2;
       expect(left).toBeGreaterThanOrEqual(0);
-      expect(top).toBeGreaterThanOrEqual(0);
+      expect(top).toBeGreaterThanOrEqual(-HUD_SAFE_TOP / zoom - 1e-6);
       expect(left + viewW).toBeLessThanOrEqual(w.levelWidth + 1e-6);
       expect(top + viewH).toBeLessThanOrEqual(w.levelHeight + 1e-6);
     }
     const mid = cameraFor(w, w.levelWidth / 2, w.levelHeight / 2);
     expect(mid.x + (GAME_WIDTH - viewW) / 2 + viewW / 2).toBeCloseTo(w.levelWidth / 2, 3);
+  });
+
+  it('keeps the player at the top of a tall level out from under the HUD, and a one-screen level as it was', () => {
+    // the labyrinth is taller than the screen: at its top the player is drawn below the strip the HUD covers
+    const w = createWorld({ levels: [labyrinth], rng: mulberry32(1) });
+    const playerY = 60; // a player near the very top of the level
+    const cam = cameraFor(w, w.levelWidth / 2, playerY);
+    const onScreen = (playerY - cam.y - (GAME_HEIGHT - GAME_HEIGHT / w.zoom) / 2) * w.zoom;
+    expect(onScreen).toBeGreaterThanOrEqual(HUD_SAFE_TOP);
+    // level 1 is one screen tall: the camera stays at the top, the floor stays in view
+    const w1 = createWorld({ levels: [levels[0]], rng: mulberry32(1) });
+    expect(w1.levelHeight).toBe(GAME_HEIGHT);
+    expect(cameraFor(w1, 300, 40).y).toBe(0);
   });
 
   it('moves the player exactly with the keys, with no inertia, and stops at once', () => {

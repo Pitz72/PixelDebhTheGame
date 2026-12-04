@@ -204,10 +204,11 @@ const Hud: React.FC<HudProps> = React.memo(({
         </div>
       </div>
 
-      {/* Boss Vector Health Bars: one wide bar for a single boss, a row of compact ones when there are several */}
+      {/* Boss Vector Health Bars: one wide bar for a single boss, a row of compact ones when there are several, on a
+          dark strip of their own so the names read over a busy background (the shelves of the final vault) */}
       {bosses.length > 0 && (
         <div
-          className={`absolute top-28 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex ${
+          className={`absolute top-28 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex px-5 pt-2 pb-3 rounded-2xl bg-[#0c0726]/75 border border-red-500/25 ${
             bosses.length > 1 ? 'w-[90%] flex-row gap-6' : 'w-[46%] flex-col'
           }`}
         >

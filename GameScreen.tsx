@@ -275,16 +275,35 @@ const GameScreen: React.FC<GameScreenProps> = ({
     setMode(m);
   };
 
+  // A quality the player chose (Options, the Q key) is saved. A drop the renderer made by itself because the frame rate
+  // fell is not: it lasts while this screen is up, and the next game tries the chosen quality again. Saved, one slow
+  // moment (a laptop on battery, where the browser caps games at 30 frames) left the game on Low for good.
+  const autoLowRef = useRef(false);
+  const savedQualityRef = useRef<Quality>(quality);
+
   const applyQuality = (q: Quality) => {
+    autoLowRef.current = false;
     qualityRef.current = q;
     rendererRef.current?.setQuality(q);
     if (getSettings().quality !== q) updateSettings({ quality: q });
   };
 
+  /** The renderer has already switched itself to `q`: remember it for this game only. */
+  const qualityDroppedByItself = (q: Quality) => {
+    autoLowRef.current = q === 'low';
+    qualityRef.current = q;
+  };
+
   // The settings, live: quality, the comfort options (shake, flashes), and the keys.
   useEffect(() => {
-    qualityRef.current = settings.quality;
-    rendererRef.current?.setQuality(settings.quality);
+    if (settings.quality !== savedQualityRef.current) {
+      // the player picked a quality in Options: that one counts again, over a drop made by itself
+      savedQualityRef.current = settings.quality;
+      autoLowRef.current = false;
+    }
+    const q: Quality = autoLowRef.current ? 'low' : settings.quality;
+    qualityRef.current = q;
+    rendererRef.current?.setQuality(q);
     rendererRef.current?.setPreferences({
       autoQuality: settings.autoQuality,
       shake: settings.shake / 100,
@@ -335,7 +354,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
       : GameRenderer.create(mount, {
           quality: qualityRef.current,
           autoQuality: settingsRef.current.autoQuality,
-          onQualityChange: q => applyQuality(q),
+          onQualityChange: q => qualityDroppedByItself(q),
         })
     )
       .then(r => {

@@ -1,8 +1,19 @@
 # Revisione della grafica, 4 dicembre 2026
 
 Chiesta da Simone dopo la revisione del codice dello stesso giorno («un controllo di tutto il reparto grafico per vedere
-se qualcosa può essere rifinito»). **Niente è stato corretto:** questa è la relazione; si decide insieme cosa fare, un
-punto per volta.
+se qualcosa può essere rifinito»). Si decide insieme cosa fare, un punto per volta.
+
+**Stato (4 dicembre, sera tardi): FATTI C1, A1, A2, A3, A5** («inizia secondo logica»). Prove in `tests/graphics.test.ts`
+e `tests/maze.test.ts`. Le foto prima e dopo, a 1280×720 in qualità Alta, sono in `exe/grafica/confronti/`, fuori da git.
+- C1: l'abbassamento automatico della qualità vale solo per la partita in corso (`GameScreen.tsx`).
+- A1: corpo delle piattaforme più chiaro e filo luminoso di 6 px (`renderer/palette.ts`); i muri del labirinto
+  restano come prima.
+- A2: contorno bianco di 4 px intorno alla figura di Debh. Senza `clipToViewport = false`, dentro il bagliore della
+  scena il filtro veniva saltato senza errori.
+- A3: nei livelli più alti dello schermo, la camera sale fino a 120 px sopra il livello (`HUD_SAFE_TOP`).
+- A5: oggetti degli scaffali del caveau più scuri e meno colorati; barre dei boss su una striscia scura.
+
+Restano da fare A4 e tutto il gruppo B; da decidere B1, B6 e se il contorno di Debh deve poter essere spento.
 
 ## Come l'ho fatta
 
