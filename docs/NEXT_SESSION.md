@@ -16,7 +16,8 @@
 > browser». **www.pixeldebh.it/gioco è alla 1.20.0** (legge da solo `latest.json` una volta l'ora; nessuna modifica al
 > suo codice): setup, AppImage, .deb e .rpm `v1.20.0` rispondono 200. Alla prima lettura mancava il portable (arriva
 > dall'API di GitHub, che dall'hosting a volte non risponde): dovrebbe comparire alla lettura successiva, da controllare.
-> La release `v1.19.2` ora si può eliminare (senza togliere il tag), su conferma di Simone. La pagina di Itch.io si
+> La release `v1.19.2` è eliminata su OK di Simone («Sì, eliminala»; il tag `v1.19.2` resta, su `20a7420`): ora l'unica
+> release è la `v1.20.0`. La pagina di Itch.io si
 > fa insieme a Simone (`docs/ITCH.md`).
 
 > **4 dicembre 2026, notte fonda: il progetto è chiuso e la versione è 1.20.0** (package.json, tauri.conf.json,
