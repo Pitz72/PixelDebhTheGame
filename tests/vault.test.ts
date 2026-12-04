@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { levels } from '../levels';
 import { createWorld, loadLevel, step, makeFrame, mulberry32 } from '../engine';
 import type { World } from '../engine';
-import { BOSS_INITIAL_HP, BOSS_2_HP, BOSS_3_HP, FINAL_BOSS_HP_SHARE, INITIAL_LIVES, PLAYER_SHOOT_COOLDOWN } from '../constants';
+import { BOSS_INITIAL_HP, BOSS_2_HP, BOSS_3_HP, DIFFICULTY, FINAL_BOSS_HP_SHARE, INITIAL_LIVES, PLAYER_SHOOT_COOLDOWN } from '../constants';
 import type { Boss } from '../types';
 
 const vaultIndex = levels.length - 1;
@@ -49,6 +49,13 @@ describe('the final stage: the three bosses together', () => {
     expect(w.player.hasShield).toBe(true);
     const keep = vaultWorld({ lives: 5 });
     expect(keep.lives).toBe(5); // never fewer than she had
+  });
+
+  it('fills her lives up to what she starts with at her difficulty: 5 easy, 3 normal, 2 hard', () => {
+    for (const d of ['easy', 'normal', 'hard'] as const) {
+      const w = createWorld({ levelIndex: vaultIndex, difficulty: d, lives: 1, rng: mulberry32(7) });
+      expect(w.lives, d).toBe(DIFFICULTY[d].lives);
+    }
   });
 
   it('keeps each boss in its own part of the room', () => {

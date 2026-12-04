@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { levels } from '../levels';
-import { createWorld, createStats, step, mulberry32 } from '../engine';
+import { addScore, createWorld, createStats, livesCap, step, mulberry32 } from '../engine';
 import type { World, EngineEvent } from '../engine';
 import { BOSS_2_HP, BOSS_INITIAL_HP, DIFFICULTY, ENEMY_SPEED, FINAL_BOSS_HP_SHARE, HIGHSCORE_KEY, INITIAL_LIVES } from '../constants';
 import { readFileSync } from 'node:fs';
@@ -32,6 +32,25 @@ const sample = (over: Partial<SavedRun> = {}): SavedRun => ({
 });
 
 describe('difficulty', () => {
+  it('gives the extra life from points up to the lives she starts with at that difficulty, never past them', () => {
+    // Simone's choice (4 December 2026): the cap follows the difficulty (it was 3 for all)
+    for (const d of ['easy', 'normal', 'hard'] as const) {
+      const start = DIFFICULTY[d].lives;
+      const below = createWorld({ difficulty: d, lives: start - 1, rng: mulberry32(1) });
+      expect(livesCap(below)).toBe(start);
+      addScore(below, below.nextExtraLifeScore);
+      expect(below.lives, `${d}: one back`).toBe(start);
+      const full = createWorld({ difficulty: d, rng: mulberry32(1) });
+      addScore(full, full.nextExtraLifeScore);
+      expect(full.lives, `${d}: not past the start`).toBe(start);
+    }
+    // the threshold moves on in any case: no life is kept back for later
+    const w = createWorld({ difficulty: 'easy', rng: mulberry32(1) });
+    const first = w.nextExtraLifeScore;
+    addScore(w, first);
+    expect(w.nextExtraLifeScore).toBe(first * 2);
+  });
+
   it('sets the lives she starts with, the speed of the enemies and the life of the bosses', () => {
     const lives = (d: 'easy' | 'normal' | 'hard') => createWorld({ difficulty: d, rng: mulberry32(1) }).lives;
     expect(lives('easy')).toBe(DIFFICULTY.easy.lives);

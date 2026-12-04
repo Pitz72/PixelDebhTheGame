@@ -4,7 +4,8 @@
 > M5, M7, M8, M13, M14, N1, N2, N3, N7 (solo le librerie con avvisi: `cargo audit` e `npm audit` a zero falle), N8 e
 > tutti i lievi, compresa la musica in memoria (restano gli ultimi 3 brani). Itch.io: I1 (percorsi relativi, provata da
 > una sottocartella nel browser), I3 (`tools/itch/build_web.mjs`, guida in `docs/ITCH.md`), I4; I2: versione web senza
-> chiave del torneo, confermato da Simone. N4 deciso da Simone e fatto (il tempo scaduto costa una vita). N5: resta così. **Restano:** la decisione N6, la pagina di
+> chiave del torneo, confermato da Simone. N4 deciso da Simone e fatto (il tempo scaduto costa una vita). N5: resta così. N6 deciso e fatto (il tetto delle vite segue la difficoltà). Le tre decisioni sono
+> chiuse. **Restano:** la pagina di
 > Itch.io (I5, con Simone), il numero di versione e il log della 1.20.0, la release (con l'OK di Simone). Tauri 2.13 e il
 > nuovo gtk di Linux NON sono stati presi: troppo grandi da provare senza Linux, si fanno a parte.
 
@@ -94,7 +95,10 @@ Nuovi:
   `tests/maze.test.ts`). Prima: Nel labirinto, quando il tempo finisce la partita finisce, anche con vite ancora disponibili; e un game over cancella «Continua». Si perde una partita arrivata al livello 13 di 14. Il testo di Come si gioca dice solo «raccogli tutto prima che scada il tempo». Alternativa: il tempo scaduto costa una vita e ricomincia il labirinto. `engine/step.ts:158-164`. [CODICE]
 - **N5 — DECISO da Simone il 4 dicembre: resta così** (perdona un bordo mancato; due salti in tutto in ogni caso).
   Prima: Cadendo da un bordo senza saltare si hanno due salti in aria (invece di uno). Può essere voluto, per generosità. `engine/step.ts:219-225,532`. [CODICE]
-- **N6** La vita extra a punti arriva solo se le vite sono meno di 3: in Facile (5 vite) quasi mai. E il «pieno» prima dello scontro finale porta a 3 vite anche in Difficile, che parte da 2. `engine/world.ts:383-391,482-486`. [CODICE]
+- **N6 — DECISO da Simone il 4 dicembre: il tetto segue la difficoltà. FATTO** (`livesCap` in `engine/world.ts`: la
+  vita extra a punti e il pieno prima dello scontro finale arrivano alle vite di partenza, 5 Facile, 3 Normale, 2
+  Difficile; Normale e quindi il torneo non cambiano; prove in `tests/progress.test.ts` e `tests/vault.test.ts`).
+  Prima: La vita extra a punti arriva solo se le vite sono meno di 3: in Facile (5 vite) quasi mai. E il «pieno» prima dello scontro finale porta a 3 vite anche in Difficile, che parte da 2. `engine/world.ts:383-391,482-486`. [CODICE]
 
 ## 7. Controllato e pulito
 

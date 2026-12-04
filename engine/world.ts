@@ -17,7 +17,6 @@ import {
 import {
   GAME_WIDTH,
   GAME_HEIGHT,
-  INITIAL_LIVES,
   DIFFICULTY,
   SPRING_HEIGHT,
   COMBO_WINDOW_MS,
@@ -380,10 +379,17 @@ export function breakCombo(w: World): void {
   w.combo.timer = 0;
 }
 
+/**
+ * The most lives the game ever gives back: as many as she starts with at this difficulty (5 easy, 3 normal, 2 hard).
+ * The extra life from points and the refill before the final fight never go past it (Simone's choice, 4 December
+ * 2026: before, both stopped at 3 whatever the difficulty, so easy almost never had one and hard went above its 2).
+ */
+export const livesCap = (w: World): number => DIFFICULTY[w.difficulty].lives;
+
 export function addScore(w: World, points: number): void {
   w.score += points;
   if (w.score >= w.nextExtraLifeScore) {
-    if (w.lives < INITIAL_LIVES) {
+    if (w.lives < livesCap(w)) {
       w.lives += 1;
       emit(w, { type: 'jingle', name: 'extraLife' });
     }
@@ -480,8 +486,8 @@ export function loadLevel(w: World, levelIndex: number): void {
 
   w.player = { ...emptyPlayer(), x: spawn.x, y: spawn.y, width: spawn.width, height: spawn.height };
   if (levelData.refill) {
-    // before a big fight: all her lives back, and a shield
-    w.lives = Math.max(w.lives, INITIAL_LIVES);
+    // before a big fight: all her lives back (as many as she started with at this difficulty), and a shield
+    w.lives = Math.max(w.lives, livesCap(w));
     w.player.hasShield = true;
   }
 
