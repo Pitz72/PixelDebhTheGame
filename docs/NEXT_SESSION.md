@@ -11,9 +11,11 @@
 > sezione omonima, «Vector HD Edition · versione 1.20.0» e nove schermate nuove della 1.20.0. Provato dal vivo: intro,
 > menu e livello 1 partono, nessun errore, nessun file mancante, nessuna chiave nel codice pubblicato.
 > **Non provato:** l'aggiornamento vero dalla 1.19.2 sul PC di Simone, Linux nativo, il gamepad, Itch.io.
-> **Da chiedere a Simone prima di toccarle:** la landing Ecosystem (`products.json`, ancora alla 1.19.2: i suoi link
-> puntano ai file della `v1.19.2`) e www.pixeldebh.it/gioco; la `v1.19.2` va tenuta finché la landing non passa alla
-> 1.20.0. La pagina di Itch.io si fa insieme a Simone (`docs/ITCH.md`).
+> **Landing Ecosystem alla 1.20.0** su OK di Simone («Sì, aggiornala»): sito v0.38.1, commit `a22ede0`, deployato e
+> pushato; i 5 link `v1.20.0` rispondono 200, nelle pagine IT/EN non resta nessun «1.19.2», c'è il pulsante «Gioca nel
+> browser». **Da controllare:** www.pixeldebh.it/gioco (repo del sito); la release `v1.19.2` si può eliminare (senza
+> togliere il tag) solo dopo che anche pixeldebh.it mostra la 1.20.0, e su conferma di Simone. La pagina di Itch.io si
+> fa insieme a Simone (`docs/ITCH.md`).
 
 > **4 dicembre 2026, notte fonda: il progetto è chiuso e la versione è 1.20.0** (package.json, tauri.conf.json,
 > Cargo.toml, Cargo.lock) con il suo log `log/1.20.0.md`. Anche le braccia della rana sono fatte. Simone: «possiamo
