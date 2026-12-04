@@ -32,7 +32,7 @@ describe('graphics review of 4 December 2026', () => {
     }
   });
 
-  it("A2: no outline around Debh, by Simone's choice (tried at 4 px and 2 px, he prefers her without)", () => {
+  it("A2: no outline around Debh, by Simone's choice (tried at 4 px and 2 px, Simone prefers her without)", () => {
     const renderer = readFileSync('renderer/GameRenderer.ts', 'utf8');
     expect(renderer).not.toMatch(/OutlineFilter/);
   });
