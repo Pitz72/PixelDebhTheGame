@@ -1,5 +1,6 @@
 import * as storage from './storage';
 import { SAMPLE_RATE } from '../audio/chip';
+import { publicFile } from './publicFile';
 import { SFX, SFX_NAMES, isSfxName, renderSfx, type SfxName, type SfxRecipe } from '../audio/sfx';
 import { placeholderLoop } from '../audio/placeholderMusic';
 import { ONE_SHOT_TRACKS, parseManifest, trackForTheme, type Manifest, type TrackKey } from '../audio/tracks';
@@ -17,7 +18,7 @@ import { ONE_SHOT_TRACKS, parseManifest, trackForTheme, type Manifest, type Trac
 
 export type VolumeKind = 'master' | 'music' | 'sfx';
 
-const MUSIC_URL = '/audio/music/';
+const MUSIC_URL = publicFile('audio/music/');
 const CROSSFADE_S = 0.6;
 const MAX_VOICES = 24;
 
@@ -228,13 +229,33 @@ async function decodeTrack(key: TrackKey): Promise<TrackBuffer | null> {
   return { origin: 'placeholder', buffer, loopStart: 0, loopEnd: buffer.duration, gain: 1 };
 }
 
+/**
+ * How many decoded tracks stay in memory. A decoded track is big (a few minutes of stereo at 48 kHz in floats, tens of
+ * megabytes): keeping every one met in a game came to almost 300 MB, heavy for a modest PC and more so in a browser.
+ * The last ones used are kept (going from a level to the next of the same world, or to the boss and back, does not
+ * decode again); an older one is decoded again if it comes back.
+ */
+export const TRACKS_KEPT = 3;
+
 function loadTrack(key: TrackKey): Promise<TrackBuffer | null> {
   let p = trackCache.get(key);
-  if (!p) {
+  if (p) {
+    trackCache.delete(key); // to the end: the most recently used
+  } else {
     p = decodeTrack(key);
-    trackCache.set(key, p);
   }
+  trackCache.set(key, p);
+  forgetOldTracks();
   return p;
+}
+
+/** Lets go of the tracks used longest ago, never the one playing, paused or about to start. */
+function forgetOldTracks() {
+  for (const key of trackCache.keys()) {
+    if (trackCache.size <= TRACKS_KEPT) break;
+    if (key === current?.key || key === held?.key || key === wanted?.key) continue;
+    trackCache.delete(key);
+  }
 }
 
 function positionOf(p: Playing): number {

@@ -1,9 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import * as soundService from '../services/soundService';
 import { t } from '../services/i18n';
+import { publicFile } from '../services/publicFile';
 
 /** The 28-second animated intro of the Pixel Debh channel (rendered from the Remotion project, WebM VP9 + Opus). */
-export const INTRO_VIDEO = '/intro/pixeldebh-intro.webm';
+export const INTRO_FILE = 'intro/pixeldebh-intro.webm';
+export const INTRO_VIDEO = publicFile(INTRO_FILE);
 
 /**
  * The video lasts 28 s: past this the intro gives up and goes on, whatever happened (a decoder that stops without an

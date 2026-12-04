@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import * as soundService from '../services/soundService';
 import CreditLine from './CreditLine';
 import { t, useLanguage } from '../services/i18n';
+import { publicFile } from '../services/publicFile';
 
 interface PixelArcadeIntroProps {
   onIntroComplete: () => void;
@@ -180,7 +181,7 @@ const PixelArcadeIntro: React.FC<PixelArcadeIntroProps> = ({ onIntroComplete }) 
 
         {/* Official Uploaded Circular Logo */}
         <img
-          src="/pixeldebh-logo.png"
+          src={publicFile('pixeldebh-logo.png')}
           alt="PixelDebh Official Logo"
           className="w-[348px] h-[348px] object-contain relative z-10 select-none"
           style={{

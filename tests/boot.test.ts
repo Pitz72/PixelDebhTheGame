@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { it as italian } from '../locales/it';
 import { en } from '../locales/en';
 import { LANGUAGES, systemLanguage, t, getLanguage, setLanguage } from '../services/i18n';
-import { INTRO_VIDEO } from '../components/DebhIntroVideo';
+import { INTRO_FILE, INTRO_VIDEO } from '../components/DebhIntroVideo';
 import { DURATA_RUNTIME, REGIA_RUNTIME } from '../intro/LogoRuntime';
 import { NERO_MS } from '../intro/RuntimeIntro';
 import { GAP_MS } from '../components/BootIntros';
@@ -28,8 +28,9 @@ describe('what the game shows at start', () => {
   });
 
   it('ships the channel intro as a WebM file in public/', () => {
-    expect(INTRO_VIDEO).toBe('/intro/pixeldebh-intro.webm');
-    const file = `public${INTRO_VIDEO}`;
+    expect(INTRO_FILE).toBe('intro/pixeldebh-intro.webm');
+    expect(INTRO_VIDEO.endsWith(INTRO_FILE)).toBe(true);
+    const file = `public/${INTRO_FILE}`;
     expect(existsSync(file)).toBe(true);
     expect(statSync(file).size).toBeGreaterThan(1_000_000);
     // a WebM (EBML) file begins with 1A 45 DF A3

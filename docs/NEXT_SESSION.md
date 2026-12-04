@@ -1,5 +1,14 @@
 # Decisioni e cose da fare per arrivare al 100% (stato al 2026-10-18, v1.18.2)
 
+> **4 dicembre 2026, sera: le correzioni della revisione sono fatte (verso la 1.20.0).** Tutto il catalogo di
+> `docs/REVISIONE_2026-12-04.md` è corretto tranne le tre decisioni di Simone (N4 tempo del labirinto, N5 doppio salto dal
+> bordo, N6 vita extra), che lui ha chiesto di affrontare alla fine. Itch.io: versione web pronta e provata da una
+> sottocartella (`node tools/itch/build_web.mjs --serve`, guida in `docs/ITCH.md`), senza chiave del torneo; la pagina si
+> fa con Simone. Da fare: le tre decisioni, poi il numero di versione 1.20.0 con il suo log, la bozza della release
+> (`gh workflow run release.yml -f mode=draft`) e la prova sul PC di Simone, la pubblicazione solo con il suo OK. Le
+> librerie: prese solo le correzioni di sicurezza (falle a zero); Tauri 2.13 (porta gtk 0.19 su Linux) resta da fare a
+> parte, con una prova su Linux.
+
 > **4 dicembre 2026: revisione totale fatta, prossimo lavoro la 1.20.0 e Itch.io.** Catalogo in
 > `docs/REVISIONE_2026-12-04.md`. Le voci aperte del 18 novembre sono tutte ancora aperte (nessuna corretta di nascosto).
 > Nessun gravissimo; un grave (G3, `save.json` rovinato = tutto perso); medi M2, M3, M4, M5, M7, M8, M13, M14 più N1 (nessuna

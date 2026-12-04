@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "itch-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/itch/build_web.mjs", "--serve-only"],
+      "port": 8765
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # Revisione totale, 4 dicembre 2026 (v1.19.2)
 
+> **Stato delle correzioni, 4 dicembre 2026 sera (verso la 1.20.0).** Corretti nel codice, con le prove: G3, M2, M3, M4,
+> M5, M7, M8, M13, M14, N1, N2, N3, N7 (solo le librerie con avvisi: `cargo audit` e `npm audit` a zero falle), N8 e
+> tutti i lievi, compresa la musica in memoria (restano gli ultimi 3 brani). Itch.io: I1 (percorsi relativi, provata da
+> una sottocartella nel browser), I3 (`tools/itch/build_web.mjs`, guida in `docs/ITCH.md`), I4; I2 fatto nel modo
+> prudente (versione web senza chiave del torneo). **Restano:** le tre decisioni di Simone (N4, N5, N6), la pagina di
+> Itch.io (I5, con Simone), il numero di versione e il log della 1.20.0, la release (con l'OK di Simone). Tauri 2.13 e il
+> nuovo gtk di Linux NON sono stati presi: troppo grandi da provare senza Linux, si fanno a parte.
+
 Chiesta da Simone per correggere i problemi, fare una nuova versione e preparare il gioco per Itch.io (come Il Viaggiatore).
 Prima di tutto: verificare se le voci aperte della revisione del 18 novembre (`docs/REVISIONE_BUG_2026-11-18.md`) sono state
 corrette senza aggiornare i documenti.

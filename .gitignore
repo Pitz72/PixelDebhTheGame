@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Environment files: the tournament key (VITE_PIXELDEBH_TORNEO_CHIAVE) may be put in one for a local build, and must
+# never reach the repository
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -4,6 +4,7 @@ import { trophyProgress } from '../services/trophyService';
 import { loadProgress } from '../services/progress';
 import { usePadConnected } from '../services/gamepadService';
 import { isTauri } from '../services/platform';
+import { publicFile } from '../services/publicFile';
 import { t, useLanguage } from '../services/i18n';
 import CreditLine from './CreditLine';
 import MenuList, { type MenuItem } from './MenuList';
@@ -131,7 +132,7 @@ const StartScreen: React.FC<StartScreenProps> = ({ onSelect, active = true }) =>
         {/* Official Logo Badge + Title Header */}
         <div className="flex items-center space-x-6 mb-2">
           <img
-            src="/pixeldebh-logo.png"
+            src={publicFile('pixeldebh-logo.png')}
             alt="PixelDebh Official Logo"
             className="w-24 h-24 object-contain drop-shadow-[0_0_20px_rgba(255,145,0,0.65)]"
             draggable={false}
