@@ -1,5 +1,10 @@
 # Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, 1.20.0 pubblicata)
 
+> **Prossimo lavoro, al ritorno di Simone: la pagina di Itch.io**, come quella de Il Viaggiatore, ma come **gioco web**
+> (lo zip di `node tools/itch/build_web.mjs`, guida in `docs/ITCH.md`). Simone chiede che nelle descrizioni ci siano link
+> o pulsanti verso tutte le versioni e i siti dove giocarlo o scaricarlo: release GitHub (Windows e Linux), gioco nel
+> browser su GitHub Pages, sito del progetto, landing Ecosystem, www.pixeldebh.it/gioco con i tornei.
+
 > **4 dicembre 2026, sera tardi: 1.20.0 PUBBLICATA e gioco nel browser sul sito.** Su richiesta di Simone («niente
 > bozza. Passa direttamente al rilascio») la release è stata pubblicata subito con `mode = publish` (corsa
 > 47418139068): `v1.20.0` è la «Latest», tag su `c667d31`, 10 file, `latest.json` a 1.20.0 con 6 piattaforme
