@@ -1,6 +1,6 @@
 # PixelDebh: Retro-Rescue! - Un'Avventura Nata dalla Collaborazione tra Uomo e AI
 
-Benvenuti nella pagina di presentazione di **PixelDebh: Retro-Rescue!**, il videogioco ufficiale del canale YouTube di PixelDebh: un platform 2D in grafica vettoriale HD, per Windows e Linux, che parte sempre a schermo intero. Nasce da un dialogo creativo: quello tra la visione di un autore e le capacita' di un modello di intelligenza artificiale. Questo documento racconta il gioco, come e' stato fatto e che cosa c'e' dentro.
+Benvenuti nella pagina di presentazione di **PixelDebh: Retro-Rescue!**, il videogioco ufficiale del canale YouTube di PixelDebh: un platform 2D in grafica vettoriale HD, la **Vector HD Edition**: gratuito per Windows e Linux, dove parte sempre a schermo intero, e giocabile anche nel browser. Nasce da un dialogo creativo: quello tra la visione di un autore e le capacita' di un modello di intelligenza artificiale. Questo documento racconta il gioco, come e' stato fatto e che cosa c'e' dentro.
 
 *Di Simone Pizzi - Runtime Multimedia.*
 
@@ -84,12 +84,16 @@ Ogni boss, sotto meta' e sotto un quarto della vita, attacca e si muove piu' in 
 
 ## Sotto il cofano
 
-Il motore del gioco e' TypeScript puro con un passo fisso a 60 Hz, separato dal disegno e dal suono; il disegno e' PixiJS (WebGL); l'app desktop e' Tauri 2, con aggiornamento automatico per chi usa l'installatore. Ci sono oltre 580 test automatici (motore, livelli raggiungibili con un robot che li gioca, meccaniche, audio, caricamento delle schermate) e ogni versione e' provata nell'eseguibile vero prima di essere pubblicata.
+Il motore del gioco e' TypeScript puro con un passo fisso a 60 Hz, separato dal disegno e dal suono; il disegno e' PixiJS (WebGL); l'app desktop e' Tauri 2, con aggiornamento automatico per chi usa l'installatore. Ci sono quasi 900 test automatici (motore, livelli raggiungibili con un robot che li gioca, meccaniche, audio, caricamento delle schermate) e ogni versione e' provata nell'eseguibile vero prima di essere pubblicata.
 
 ---
 
 ## Dove siamo
 
-"PixelDebh: Retro-Rescue!" e' completo in tutte le sue parti e sara' gratuito. Restano da fare, con calma, la **messa a punto giocando** (difficolta', forza delle molle, tempi di ascensori e traghetti, durata delle catene di K.O.), la prima pubblicazione dei programmi di installazione e, forse, una classifica online.
+"PixelDebh: Retro-Rescue!" e' completo e gratuito. La versione attuale e' la **1.20.0** (dicembre 2026): una revisione completa del gioco e della grafica, con scritte piu' grandi, piattaforme piu' leggibili e la versione per il browser.
+
+-   **Scaricarlo per Windows e Linux:** [l'ultima release](https://github.com/Pitz72/PixelDebhTheGame/releases/latest). Chi ha l'installatore riceve gli aggiornamenti dal gioco, con il tasto `U`.
+-   **Giocarlo nel browser:** [pitz72.github.io/PixelDebhTheGame/gioca/](https://pitz72.github.io/PixelDebhTheGame/gioca/). E' lo stesso gioco; i salvataggi restano nel browser.
+-   **I tornei del canale:** dalla 1.19.0 le copie per Windows e Linux possono partecipare ai tornei di [www.pixeldebh.it](https://www.pixeldebh.it/gioco), se il giocatore lo sceglie nelle Opzioni. La versione per il browser non ha i tornei.
 
 Grazie per aver dedicato del tempo a scoprire il progetto. Speriamo che l'impegno e la passione messi in "PixelDebh: Retro-Rescue!" si vedano in ogni livello e si sentano in ogni nota.

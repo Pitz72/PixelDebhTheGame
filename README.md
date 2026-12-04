@@ -5,10 +5,11 @@
 
 A 2D retro platformer adventure where you control PixelDebh to capture and launch enemies, collect retro items, and clear challenging levels. Built with React and TypeScript.
 
-**Free for Windows and Linux.**
+**Free for Windows and Linux, and playable in the browser.** Latest version: **1.20.0** (December 2026), the Vector HD Edition.
 
 -   **Game page** (screenshots, download help, what to do if Windows shows a warning): [English](https://ecosystem.runtimeradio.com/en/multimedia/pixeldebh-retro-rescue/) · [Italiano](https://ecosystem.runtimeradio.com/it/multimedia/pixeldebh-retro-rescue/)
 -   **Website of the project:** [pitz72.github.io/PixelDebhTheGame](https://pitz72.github.io/PixelDebhTheGame/)
+-   **Play in the browser:** [pitz72.github.io/PixelDebhTheGame/gioca/](https://pitz72.github.io/PixelDebhTheGame/gioca/) (the same game, with saves kept in the browser; the PixelDebh tournaments are only in the Windows and Linux copies)
 -   **Download:** [latest release](https://github.com/Pitz72/PixelDebhTheGame/releases/latest)
 
 ## Gameplay
@@ -22,14 +23,14 @@ The core mechanic of **PixelDebh: Retro-Rescue!** is the ability to capture enem
 -   **Goal:** To complete a level, you must first collect all the retro-gaming items (joysticks, floppy disks and cartridges, then cassettes, arcade tokens, an Atari 2600, an Amiga 500, CRT televisions, CD-ROMs, an NES pad and a Mega Drive console, which arrive a few at a time as the game goes on). Once all items are collected, a goal door at the far right of the level becomes active. Reach the door to advance!
 -   **Boss Battles:**
     -   **Cyclops Frog (Level 4):** Face off against a mighty floating frog! It moves unpredictably and launches spinning CD-ROMs. Use your special shooting ability (`Left Shift`) to win this dynamic encounter. You can aim in 8 directions by holding the movement keys.
-    -   **LeGallineNellOcchi (Level 7):** A surreal giant eye with a chicken for a pupil. It moves in a hypnotic figure-8 pattern and unleashes bursts of egg projectiles. Timing and precision are key to avoiding the spread attacks. **Note:** For this endurance battle, you borrow extra lives equal to half the boss's health; they are handed back when the boss falls.
-    -   **CapocciaNelBuio (Level 11):** The ultimate boss. Gravity is disabled, turning the game into a space shooter. This giant boss fades in and out of the darkness, teleporting around the arena and launching rapid-fireballs. Activate **Rapid Fire** mode during this battle!
+    -   **LeGallineNellOcchi (Level 8):** A surreal giant eye with a chicken for a pupil. It moves in a hypnotic figure-8 pattern and unleashes bursts of egg projectiles. Timing and precision are key to avoiding the spread attacks. **Note:** For this endurance battle, you borrow extra lives equal to half the boss's health; they are handed back when the boss falls.
+    -   **CapocciaNelBuio (Level 12):** The ultimate boss. Gravity is disabled, turning the game into a space shooter. This giant boss fades in and out of the darkness, teleporting around the arena and launching rapid-fireballs. Activate **Rapid Fire** mode during this battle!
 
 ## Features
 
 -   **Infinite Loop (New Game+):** Beat the game to enter the next Loop! Each loop increases enemy and projectile speed by 20%. Your score and lives carry over; on the victory screen press `Enter` for the next loop or `Esc` to bank your score on the leaderboard.
 -   **Vertical Scrolling (v0.3.5):** The camera system now fully supports vertical scrolling, essential for the massive new Zero-G Labyrinth level.
--   **The Labyrinth:** The last level before the final stage is a real maze in the spirit of the Atari 2600: corridors on a grid, dead ends and loops, built from a fixed seed (`mazeGen.ts`). The camera is zoomed in (1.3x) on the player so you never see the whole map. Move in four directions with no inertia, collect **every** item on the map to open the exit, avoid the enemies that patrol the corridors, and beat the countdown (17 minutes at first). The labyrinth is always the same, but every LOOP brings a fifth more walkers and a minute less on the clock. Its exit leads to the final stage.
+-   **The Labyrinth:** The last level before the final stage is a real maze in the spirit of the Atari 2600: corridors on a grid, dead ends and loops, built from a fixed seed (`mazeGen.ts`). The camera is zoomed in (1.3x) on the player so you never see the whole map. Move in four directions with no inertia, collect **every** item on the map to open the exit, avoid the enemies that patrol the corridors, and beat the countdown (17 minutes at first): when time runs out it costs a life and the labyrinth starts again from its entrance, and on the last life it is game over. The labyrinth is always the same, but every LOOP brings a fifth more walkers and a minute less on the clock. Its exit leads to the final stage.
 -   **The Collector's Vault (final stage):** Behind the labyrinth's exit the three bosses wait for Debh **together**, in a museum hall whose shelves are full of giant retro consoles, each with a quarter of the life it has in its own level. Debh moves freely and arrives with all her lives and a shield; the game is won when all three have fallen.
 -   **Zero-G Mechanics:** The labyrinth, the last boss's arena and the final stage feature gravity-free movement: Debh walks in every direction, up and down included.
 -   **Revamped Level Design:** Advanced levels (The Gauntlet, The Ascent, The Drop) have been audited and redesigned to provide a fair, populated, and challenging experience.
@@ -64,7 +65,7 @@ The core mechanic of **PixelDebh: Retro-Rescue!** is the ability to capture enem
 -   Special power-ups: Speed Boost, Shield, and the powerful Super Throw!
 -   Chiptune sound effects and jingles synthesised by the code itself (pulse, triangle and noise channels, `audio/`), with an audio settings panel (`O`: master, music and effects volume, mute)
 -   Enhanced visual feedback (screen flash, fade-to-black transitions, particle effects)
--   Dynamic extra life system that rewards high scores (up to a maximum of 3 lives)
+-   Dynamic extra life system that rewards high scores, up to the lives you start with (5 on Easy, 3 on Normal, 2 on Hard)
 -   Score tracking and a lives system
 -   Enlarged HUD with level names for better readability
 
@@ -85,7 +86,7 @@ The keys below are the defaults; every control can be given other keys (two each
 -   **Trophies:** `T` on the title screen and in the pause menu (also in the menus)
 -   **Update:** `U` on the title screen when a new version is announced (updates an installed copy, opens the download page for a portable one)
 -   **Fullscreen / window:** `F`, `F11` or `Alt+Enter`
--   **Graphics quality:** `Q` switches between High (dynamic lights, bloom) and Low; the game drops to Low by itself if it cannot hold 40 fps
+-   **Graphics quality:** `Q` switches between High (dynamic lights, bloom) and Low; the game drops to Low by itself if it cannot hold 40 fps, for the current game only (a choice made in Options stays saved)
 -   **Performance overlay:** `F3` (renderer, fps, quality, particle count)
 
 ## Start-up
