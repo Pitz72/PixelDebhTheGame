@@ -10,6 +10,10 @@ Metadata (tastiera e pad, inglese e italiano, comandi configurabili) e link este
 gioco incorporato rispondono, tutti i link ci sono. I file per Windows e Linux non sono caricati su Itch.io: la pagina
 rimanda alla release di GitHub.
 
+Sfondo del riquadro del gioco (tema → Embed BG): `exe/itch/pagina/embed-bg-1920x1080.png`. Itch.io la mostra a grandezza
+naturale, quindi se ne vede solo il centro; `embed-bg-960x540.png` è la stessa immagine alla misura della finestra, per
+vederla intera con il titolo.
+
 Per una versione nuova: rifare lo zip con `node tools/itch/build_web.mjs` e sostituire il file in «Edit game» → Uploads.
 
 ## Cosa si carica
