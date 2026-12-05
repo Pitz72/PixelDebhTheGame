@@ -93,7 +93,7 @@ Il motore del gioco e' TypeScript puro con un passo fisso a 60 Hz, separato dal 
 "PixelDebh: Retro-Rescue!" e' completo e gratuito. La versione attuale e' la **1.20.0** (dicembre 2026): una revisione completa del gioco e della grafica, con scritte piu' grandi, piattaforme piu' leggibili e la versione per il browser.
 
 -   **Scaricarlo per Windows e Linux:** [l'ultima release](https://github.com/Pitz72/PixelDebhTheGame/releases/latest). Chi ha l'installatore riceve gli aggiornamenti dal gioco, con il tasto `U`.
--   **Giocarlo nel browser:** [pitz72.github.io/PixelDebhTheGame/gioca/](https://pitz72.github.io/PixelDebhTheGame/gioca/). E' lo stesso gioco; i salvataggi restano nel browser.
+-   **Giocarlo nel browser:** [pitz72.github.io/PixelDebhTheGame/gioca/](https://pitz72.github.io/PixelDebhTheGame/gioca/). E' lo stesso gioco; i salvataggi restano nel browser. Si gioca anche nella pagina di itch.io: [pitz72.itch.io/pixeldebh-retro-rescue](https://pitz72.itch.io/pixeldebh-retro-rescue).
 -   **I tornei del canale:** dalla 1.19.0 le copie per Windows e Linux possono partecipare ai tornei di [www.pixeldebh.it](https://www.pixeldebh.it/gioco), se il giocatore lo sceglie nelle Opzioni. La versione per il browser non ha i tornei.
 
 Grazie per aver dedicato del tempo a scoprire il progetto. Speriamo che l'impegno e la passione messi in "PixelDebh: Retro-Rescue!" si vedano in ogni livello e si sentano in ogni nota.

@@ -11,6 +11,7 @@ A 2D retro platformer adventure where you control PixelDebh to capture and launc
 -   **Website of the project:** [pitz72.github.io/PixelDebhTheGame](https://pitz72.github.io/PixelDebhTheGame/)
 -   **Play in the browser:** [pitz72.github.io/PixelDebhTheGame/gioca/](https://pitz72.github.io/PixelDebhTheGame/gioca/) (the same game, with saves kept in the browser; the PixelDebh tournaments are only in the Windows and Linux copies)
 -   **Download:** [latest release](https://github.com/Pitz72/PixelDebhTheGame/releases/latest)
+-   **itch.io:** [pitz72.itch.io/pixeldebh-retro-rescue](https://pitz72.itch.io/pixeldebh-retro-rescue) (the browser version, playable in the page)
 
 ## Gameplay
 
