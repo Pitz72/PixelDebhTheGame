@@ -1,7 +1,16 @@
 # PixelDebh: Retro-Rescue! su Itch.io
 
-Stato al 4 dicembre 2026: il gioco è pronto per la versione web; la pagina su Itch.io non è ancora fatta (la prepariamo con
-Simone, un passo per volta, e si pubblica solo con il suo OK).
+Stato al 5 dicembre 2026: **la pagina è online, https://pitz72.itch.io/pixeldebh-retro-rescue**, fatta con Simone passo
+per passo. Gioco web 1.20.0 (zip di `build_web.mjs`, finestra 1280×720 con pulsante dello schermo intero), «No payments»,
+descrizione in italiano e in inglese con i link a tutte le versioni e ai siti, copertina e banner nuovi senza scritte in
+una lingua sola (`exe/itch/pagina/`, copia in Download\PixelDebh-itch), cinque schermate della 1.20.0, tema con i colori
+del gioco (sfondo `#0b0620`, riquadro `#150a30`, testo `#ece6ff`, link `#5ee7ff`, titoli `#ffa43b`, pulsanti `#ff3d8b`;
+titoli in Press Start 2P, testo in Lato Large), dichiarazione IA (Graphics, Sounds, Code, con il testo dell'autore),
+Metadata (tastiera e pad, inglese e italiano, comandi configurabili) e link esterni. Controllata da fuori: la pagina e il
+gioco incorporato rispondono, tutti i link ci sono. I file per Windows e Linux non sono caricati su Itch.io: la pagina
+rimanda alla release di GitHub.
+
+Per una versione nuova: rifare lo zip con `node tools/itch/build_web.mjs` e sostituire il file in «Edit game» → Uploads.
 
 ## Cosa si carica
 

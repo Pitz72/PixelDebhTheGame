@@ -1,6 +1,7 @@
 # Decisioni e cose da fare per arrivare al 100% (stato al 2026-12-04, 1.20.0 pubblicata)
 
-> **Prossimo lavoro, al ritorno di Simone: la pagina di Itch.io**, come quella de Il Viaggiatore, ma come **gioco web**
+> **5 dicembre 2026: la pagina di Itch.io è online** (https://pitz72.itch.io/pixeldebh-retro-rescue, dettagli in
+> `docs/ITCH.md`). Nota del giorno prima: **la pagina di Itch.io**, come quella de Il Viaggiatore, ma come **gioco web**
 > (lo zip di `node tools/itch/build_web.mjs`, guida in `docs/ITCH.md`). Simone chiede che nelle descrizioni ci siano link
 > o pulsanti verso tutte le versioni e i siti dove giocarlo o scaricarlo: release GitHub (Windows e Linux), gioco nel
 > browser su GitHub Pages, sito del progetto, landing Ecosystem, www.pixeldebh.it/gioco con i tornei.
